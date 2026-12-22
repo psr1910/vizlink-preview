@@ -104,12 +104,90 @@ aside h2{font-size:13px;letter-spacing:.03em}
 @media(max-width:720px){header{height:auto}.canvas{grid-template-columns:1fr}.inspector{border-left:0;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:3px 8px}.inspector h2,.inspector p{grid-column:1/-1} .panel{padding-inline:8px}#shapeForm{grid-template-columns:1fr 1fr}#plot{height:330px}.rail div{flex-direction:column;gap:1px}}
 .time-map{display:grid;grid-template-columns:minmax(0,220px) 104px auto;justify-content:start;gap:5px;margin:0 0 5px}
 #shapeAddTime{background:#f0f3fb}
+
+:root{--accent:#2346a7;--accent-bg:#edf1ff;--ink:#1b202b;--muted:#566174;--line:#d8dee9}
+header{background:#181c27}
+main{grid-template-columns:clamp(219px,18vw,254px) minmax(0,1fr)}
+aside.inputs{background:#eaf0fa;border-right:1px solid #c5cfdf;padding:0 11px 11px}
+.zone-label{margin:0 -11px 0;padding:10px 11px;background:#dce6f8;color:#183775;font-weight:750;border-bottom:1px solid #c5d2e8;display:flex;align-items:center;gap:8px}
+.zone-label span,.kicker{font:750 10px/1.4 "Segoe UI",sans-serif;letter-spacing:.065em}
+.zone-label span{border:1px solid #8da2c9;background:#f0f4fc;display:grid;place-items:center;width:25px;height:20px}
+#evalForm,.input-sub,.diagnostics{padding:9px 0 8px;border-bottom:1px solid #c9d3e4}
+.form-title{display:flex;justify-content:space-between;align-items:center;gap:3px;margin:0 0 5px}
+.form-title h2{margin:0;padding:0;font-size:13px;color:#202f48}
+.form-title span{font-size:10px;color:#4a5c77;border:1px solid #b6c4db;padding:0 4px}
+#evalForm>label,fieldset label{display:block;margin:5px 0 2px;font-size:11px;color:#263c5b;font-weight:690}
+#evalForm :is(input,select){width:100%;max-width:100%;font-size:12px;border-color:#9aa9c3;min-height:29px}
+#evalForm fieldset{margin:8px 0 7px;padding:0;border:0;min-width:0}
+#evalForm legend{padding:0;font-size:11px;font-weight:700;color:#263c5b}
+.date-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}.date-fields label{min-width:0}.date-fields input{padding-inline:3px;font-size:11px!important}
+#evalFind{width:100%;text-align:left;min-height:32px;display:flex;justify-content:space-between;align-items:center}
+#evalForm p{margin:6px 0 0;font-size:10px}
+.datasets .flow{margin-top:5px;overflow-wrap:anywhere;color:#455776}
+.diagnostics{font-size:11px;color:#425370}.diagnostics summary{cursor:pointer}.diagnostics button{margin-top:4px}
+.statusline{background:#fff;padding-inline:14px}.statusline b{color:#233760}
+.nav button[aria-selected=true]{background:#f0f3fc}
+#results{padding:13px 15px 12px}
+.result-header{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:9px}
+.result-header h1{font-size:25px;margin:0 0 4px;letter-spacing:-.04em}
+.result-header p{margin-bottom:0}.result-header .kicker{margin-bottom:3px;color:#52648b}
+.synthetic-tag{border:1px solid #d0d8e9;background:#eff3fc;color:#3f5275;padding:3px 7px;font-size:11px}
+.result-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid #d7deeb;background:#fff;margin-bottom:10px}
+.result-summary>div{padding:6px 10px;min-width:0;display:grid;gap:1px}
+.result-summary div+div{border-left:1px solid #e1e5ed}
+.result-summary span{font-size:11px;color:#505c71}
+.result-summary b{font:700 20px/1.2 "Segoe UI",sans-serif;color:#202f51;font-variant-numeric:tabular-nums}
+.result-sheet{border:1px solid #d2dbe9;background:white}
+.result-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 9px;border-bottom:1px solid #d8e0ee}
+.result-toolbar h2{font-size:14px;margin:0 0 2px}.result-toolbar p{margin:0;overflow-wrap:anywhere}
+#evalGrid{border:0;max-height:max(136px,calc(100dvh - 331px))}
+#evalGrid th{background:#e9eef7;color:#253854}#evalEmpty{padding:12px}
+@media(max-width:720px){main{display:block}.inputs{display:block;border-bottom:1px solid #c5cfdf!important}.date-fields{max-width:350px}.inputs .form-title h2,.inputs #evalForm p{display:block}.inputs #sources{max-width:100%}.result-summary b{font-size:16px}.result-summary>div{padding-inline:6px}}
+aside.inputs{background:#f4f5f8}
+.inputs-zone{background:#eaf0fa;border-bottom:1px solid #b8c9e1;margin:0 -11px;padding:0 11px}
+.inputs-zone .input-sub{border-bottom:0}
+.datasets,.diagnostics{border-bottom-color:#dce1e9}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.5</b></small></header>
-<main><aside><p class="step">VIZLINK STUDIO / 01</p><h2>데이터 소스</h2><div id="sources"></div><p class="side-caption">LOCAL SESSION</p><button class="source" id="addSource">+ 수동 입력 / CSV</button><h3>사내 연결 예정</h3><p class="muted small">SQL 서버 · 분석 데이터셋 · DXP 변환<br>이 공개판에서는 연결하지 않습니다.</p><div class="card flow" id="lineage" aria-label="데이터 작업 이력"></div></aside>
-<div class="work"><div class="statusline"><span><b>분석 스튜디오</b> / <span id="datasetBadge">life_demo</span></span><button id="exportRecipe" title="현재 분석 조건을 JSON으로 저장">분석 설정 저장 ↓</button></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="shape">데이터 구조화</button>
-<button data-tab="data"><span class="navnum">01</span> 데이터 테이블</button><button data-tab="sql"><span class="navnum">02</span> SQL 편집기</button><button data-tab="chart"><span class="navnum">03</span> 시각화</button><button data-tab="statistics"><span class="navnum">04</span> 통계 분석</button>
+<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.6</b></small></header>
+<main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
+<div class="inputs-zone">
+<div class="zone-label"><span>01</span> 데이터 입력</div>
+<form id="evalForm" aria-label="평가 데이터 조회">
+ <div class="form-title"><h2>평가 조회</h2><span>예제</span></div>
+ <label for="evalKind">평가 종류</label>
+ <select id="evalKind"><option value="life">수명 평가</option><option value="reliability">신뢰성 평가</option></select>
+ <label for="evalRequest">의뢰번호</label>
+ <input id="evalRequest" autocomplete="off" placeholder="예: DEMO-2401" maxlength="40">
+ <fieldset><legend>의뢰 접수일</legend><div class="date-fields"><label>시작일 <input id="evalFrom" type="date" value="2026-12-01"></label><label>종료일 <input id="evalTo" type="date" value="2026-12-31"></label></div></fieldset>
+ <button class="primary" id="evalFind" type="submit">평가 데이터 조회 <span aria-hidden="true">→</span></button>
+ <p class="muted small">번호와 기간을 함께 넣으면 두 조건에 모두 맞는 데이터만 조회합니다.</p>
+</form>
+<div class="input-sub">
+ <div class="form-title"><h2>파일·수동 입력</h2></div><button class="source" id="addSource">＋ CSV / 직접 입력</button>
+</div>
+</div>
+<div class="input-sub datasets">
+ <div class="form-title"><h2>작업 중인 테이블</h2></div><div id="sources"></div>
+ <div class="flow" id="lineage" aria-label="데이터 작업 이력"></div>
+</div>
+<details class="diagnostics"><summary>고급 · 진단</summary><button id="sqlDiagnostics" type="button">로컬 SQL 확인</button></details>
+</aside>
+
+<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><button id="exportRecipe" title="현재 분석 조건을 JSON으로 저장">분석 설정 저장 ↓</button></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results">조회 결과</button><button data-tab="shape">데이터 구조화</button>
+<button data-tab="data"><span class="navnum">01</span> 데이터 테이블</button><button data-tab="chart"><span class="navnum">03</span> 시각화</button><button data-tab="statistics"><span class="navnum">04</span> 통계 분석</button>
 </nav><div class="banners muted" id="notice" role="status" aria-live="polite">작업 환경 불러오는 중…</div>
+<section class="panel" id="results" hidden aria-labelledby="resultsTitle">
+ <div class="result-header">
+  <div><p class="kicker">02 / WORKSPACE</p><h1 id="resultsTitle">평가 데이터</h1><p id="evalSubtitle" class="muted">왼쪽에서 조회할 평가 정보를 선택하세요.</p></div>
+  <span class="synthetic-tag">예제 데이터 · 실서버 미연결</span>
+ </div>
+ <div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
+ <div class="result-sheet">
+  <div class="result-toolbar"><div><h2>조회 결과</h2><p id="evalCriteria" class="muted small"></p></div><button class="primary" id="evalOpen" disabled>차트로 열기 <span aria-hidden="true">↗</span></button></div>
+  <p id="evalEmpty" class="muted" hidden></p>
+  <div class="table-wrap" id="evalGrid"></div>
+ </div>
+</section>
 <section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="analyse">현재 테이블 분석</button><button id="shapeFromData">데이터 구조화</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="table-wrap" id="grid"></div>
 <section class="card" id="manual" hidden><h2>수동 데이터 등록</h2><p class="muted small">예제나 합성 값만 넣으세요. CSV/탭 구분 붙여넣기 또는 파일을 사용합니다. 데이터는 이 탭의 메모리에서만 처리됩니다.</p><div class="bar"><input id="tableName" aria-label="테이블 이름" value="manual_trial"><input type="file" id="csvfile" accept=".csv,.tsv,text/plain" aria-label="CSV 파일"></div><textarea id="paste" aria-label="수동 데이터 입력"></textarea><button class="primary" id="import">테이블 추가</button></section></section>
 <section class="panel" id="sql" hidden><p class="step">02 / QUERY</p><h1>SQL 편집기</h1><p class="muted">현재 세션의 테이블에 읽기 쿼리를 실행합니다. Ctrl+Enter로 실행할 수 있어요.</p><div class="bar"><button id="rowsPreset">시험 행 조회</button><button id="groupPreset">조건별 집계</button></div><textarea id="query" aria-label="SQL 쿼리"></textarea><div class="bar"><button id="runSql" class="primary">SQL 실행</button><input id="resultName" aria-label="결과 테이블 이름" value="analysis_result"><button id="saveSql" disabled>결과를 테이블로 저장</button><span id="sqlInfo" class="muted"></span></div><div class="table-wrap" id="queryGrid"></div></section>
@@ -4017,8 +4095,9 @@ let dataset, last=null, active='data', labId=0, worker=null, jobTimer=null;
 function note(s,error=false){$('notice').textContent=s;$('notice').classList.toggle('warn',error);}
 function show(tab){
  active=tab;
+ $('datasetBadge').textContent=tab==='results'?'평가 조회':(dataset?.name??'');
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab));
- for(const name of ['data','sql','chart','statistics','shape'])$(name).hidden=name!==tab;
+ for(const name of ['data','sql','chart','statistics','shape','results'])$(name).hidden=name!==tab;
  if(tab==='chart')renderChart();
  if(tab==='shape')pickShape();
  if(tab==='statistics')stats();
@@ -4047,7 +4126,7 @@ function put(name, columns, values, source){
 function choose(name){
  dataset=objects.get(name);
  $('sources').replaceChildren(...[...objects.keys()].map(k=>{
-  const b=document.createElement('button');b.className='source';b.textContent=k+' · '+objects.get(k).values.length+'행';b.setAttribute('aria-pressed',String(k===name));b.onclick=()=>choose(k);return b;
+  const b=document.createElement('button');b.className='source';b.textContent=k+' · '+objects.get(k).values.length+'행';b.setAttribute('aria-pressed',String(k===name));b.onclick=()=>{choose(k);if(active==='results')show('data');};return b;
  }));
  $('activeTitle').textContent=name;$('tableInfo').textContent=dataset.values.length+'행 · '+dataset.columns.length+'열';
  $('lineage').textContent=dataset.source+' → '+name+' → 시각화 / 통계';
@@ -4244,7 +4323,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',filterGrid);
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.5',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.6',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -4345,8 +4424,60 @@ $('toggleInspector').onclick=()=>{
 };
 for(const id of ['cx','cy','cg','ct'])$(id).addEventListener('change',renderChart);
 
-const seed=JSON.parse($('seed').textContent);
-put('life_demo',seed.columns,seed.values,'합성 수명 시험');preset('rows');show('chart');
+const demoFields=['request_no','request_date','sample_id','condition','time_h','metric','unit','value','status','source_ref'];
+const demoHeads=['의뢰번호','접수일','샘플','시험 조건','경과(h)','측정 항목','단위','값','상태','원본 참조'];
+let evaluation=null,findRun=0;
+function catalogRows(seed){
+ return Object.freeze([
+  ...seed.values.slice(0,40).map((r,i)=>['life',['DEMO-2401','2026-12-08',...r.slice(1,8),'DEMO-2401 / '+(i+1)+'행']]),
+  ...seed.values.slice(40).map((r,i)=>['life',['DEMO-2402','2026-12-17',...r.slice(1,8),'DEMO-2402 / '+(i+1)+'행']]),
+  ...[0,24,48,72].flatMap((h,i)=>[[ 'reliability',['DEMO-3101','2026-12-15','R01','고온 보관',h,'색차','ΔE',[0,.35,.62,.91][i],'MEASURED','DEMO-3101 / '+(i+1)+'행']],['reliability',['DEMO-3101','2026-12-15','R02','고온 보관',h,'색차','ΔE',[0,.4,null,1.07][i],i===2?'NOT_RUN':'MEASURED','DEMO-3101 / '+(i+5)+'행']]])
+ ].map(([kind,row])=>Object.freeze({kind,row:Object.freeze(row)})));
+}
+function readEvaluationExample(filters){
+ return exampleCatalog.filter(x=>x.kind===filters.kind&&(!filters.number||x.row[0]===filters.number)&&(!filters.from||x.row[1]>=filters.from)&&(!filters.to||x.row[1]<=filters.to)).map(x=>[...x.row]);
+}
+function blankResults(){
+ evaluation=null; $('evalOpen').disabled=true;$('evalGrid').replaceChildren();
+ for(const id of ['evalRequests','evalSamples','evalRows','evalMissing'])$(id).textContent='—';
+ $('evalEmpty').hidden=true;
+}
+function findEvaluation(){
+ blankResults();show('results');
+ const f={kind:$('evalKind').value,number:$('evalRequest').value.trim().toUpperCase(),from:$('evalFrom').value,to:$('evalTo').value};
+ const kind=$('evalKind').selectedOptions[0].textContent;
+ $('evalSubtitle').textContent=kind+' · 예제 데이터';
+ $('evalCriteria').textContent=[f.number||'의뢰번호 전체',f.from||'시작일 제한 없음',f.to||'종료일 제한 없음'].join(' / ');
+ try{
+  if(f.from&&f.to&&f.from>f.to)throw Error('시작일이 종료일보다 늦습니다.');
+  if(!f.number&&(!f.from||!f.to))throw Error('의뢰번호 또는 접수일 시작·종료를 입력하세요.');
+  const rows=readEvaluationExample(f);
+  $('evalRequests').textContent=new Set(rows.map(r=>r[0])).size;
+  $('evalSamples').textContent=new Set(rows.map(r=>JSON.stringify([r[0],r[2]]))).size;
+  $('evalRows').textContent=rows.length;
+  $('evalMissing').textContent=rows.filter(r=>r[7]==null).length;
+  if(!rows.length){$('evalEmpty').textContent='일치하는 예제 의뢰가 없습니다. 의뢰번호나 기간을 확인하세요.';$('evalEmpty').hidden=false;return note('조회 결과 0행 · 이전 결과는 표시하지 않습니다.');}
+  table($('evalGrid'),demoHeads,rows);
+  evaluation={rows,kind,number:f.number,searchId:++findRun};$('evalOpen').disabled=false;
+  note('예제 조회 완료 · '+rows.length+'행');
+ }catch(e){$('evalEmpty').textContent=e.message;$('evalEmpty').hidden=false;note(e.message,true);}
+}
+$('evalForm').onsubmit=e=>{e.preventDefault();findEvaluation();};
+$('evalOpen').onclick=()=>{
+ if(!evaluation)return;
+ const {rows,kind,number,searchId}=evaluation;
+ const n='eval_'+searchId;
+ if(!objects.has(n)){
+  if(objects.size>=12)return note('세션 테이블 한도(12개)에 도달했습니다.',true);
+  const resultRows=rows.map(r=>{const item=[...r];item[2]=r[0]+'/'+r[2];return item;});
+  put(n,demoFields,resultRows,'예제 조회 · '+kind+(number?' · '+number:''));
+ }else choose(n);
+ $('ct').value='lines';show('chart');
+};
+$('sqlDiagnostics').onclick=()=>show('sql');
+
+const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
+put('life_demo',seed.columns,seed.values,'합성 수명 시험');preset('rows');findEvaluation();
 const endpoint=document.createElement('button');endpoint.textContent='마지막 시점 표본';endpoint.onclick=()=>preset('endpoint');$('groupPreset').after(endpoint);
 
 </script></body></html>
