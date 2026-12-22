@@ -261,8 +261,99 @@ aside.inputs{background:#f4f5f8}
 #multiGrid{max-height:235px}
 #multiHint{margin-top:5px}
 @media(max-width:740px){#multiForm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rel-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px}
+.rel-surface{min-width:0;background:#fff;border:1px solid #d8e1ed;padding:9px 10px}
+.rel-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 6px}
+.rel-heading h2{margin:0;color:#283f63;font-size:14px}
+.rel-heading .rel-marker{font-size:10px;letter-spacing:.06em;font-weight:700;color:#4b6283}
+.rel-keys{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 9px}
+.rel-keys label{display:grid;align-content:end;gap:2px;font-size:11px;color:#375071;min-width:0}
+.rel-keys select{width:100%;min-width:0;overflow:hidden}
+.rel-actions{margin-top:8px}
+.rel-scroll{max-height:210px}
+.rel-surface [hidden],.rel-table-tools[hidden],.rel-table-tools [hidden],#relOpenChart[hidden],#relOpenBoard[hidden]{display:none!important}
+.rel-surface p{margin:5px 0;line-height:1.45}
+.rel-surface details summary{cursor:pointer;color:#294473;font-size:11px;margin-block:4px}
+.rel-item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:5px 7px;border-top:1px solid #e2e8f2;padding:6px 0}
+.rel-item strong{font-size:12px;overflow-wrap:anywhere;color:#253d66}
+.rel-item small{display:block;overflow-wrap:anywhere;color:#506582;font-size:11px}
+.rel-item .actions{align-self:center;flex-wrap:wrap;justify-content:end}
+.rel-results{margin-top:10px}
+.rel-table-tools{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;margin:4px 0;padding:4px 7px;border:1px solid #dce4ef;background:#f2f5fa;font-size:11px}
+.rel-table-tools label{display:flex;align-items:center;gap:4px}
+.rel-table-tools input,#grid .rel-row-mark{accent-color:#244e9a;min-height:0}
+#grid .rel-row-mark{display:block;margin:auto}
+#grid tr.rel-row-selected td{background:#eaf1ff}
+#grid .rel-row-control{width:29px;text-align:center}
+@media(max-width:760px){.rel-layout{grid-template-columns:1fr}}
+
+</style><style id="vizlink-xh-console">
+:root{--vl-bg:#f4f5f7;--vl-panel:#fff;--vl-dark:#181d26;--vl-line:#d7dce3;--vl-rail:#f1f3f5;--vl-fg:#202734;--vl-blue:#345bed;--vl-soft:#edf1ff;--vl-gray:#596574;--accent:#294fd8;--accent-bg:var(--vl-soft);--line:var(--vl-line);--ink:var(--vl-fg);--muted:var(--vl-gray)}
+body{font-family:Inter,"Segoe UI","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;letter-spacing:-.012em;font-variant-numeric:tabular-nums;background:var(--vl-bg)}
+body>header{background:var(--vl-dark);height:46px;padding:0 17px;gap:14px;border:0}
+header strong{letter-spacing:.09em;font-weight:740;font-size:17px;gap:9px}header strong i{background:transparent;width:25px;height:24px;color:transparent;display:grid}
+.vl-logo svg{width:25px;height:24px}header strong+span{font-size:12px;color:#c5ccd8;border-left:1px solid #4a515d;padding-left:14px;letter-spacing:0}
+header small{font:600 10px/1.4 ui-monospace,Consolas,monospace;letter-spacing:.055em;color:#bfc9d7}.version{border-color:#596575;color:#eff3fc;font-weight:600}
+main{grid-template-columns:clamp(223px,17.75vw,270px) minmax(0,1fr)}
+aside.inputs{background:var(--vl-rail);border-color:#cfd6df;padding:0 13px 13px}.inputs-zone{background:transparent;margin:0 -13px;padding:0 13px;border-color:var(--vl-line)}
+.zone-label{height:38px;margin:0 -13px 2px;padding:0 13px;color:#263247;background:#e7ebf0;border-bottom:1px solid #cfd6df;font-size:13px;letter-spacing:-.015em}
+.zone-label span{border:0;width:auto;height:auto;background:none;color:#58677d;font:600 10px ui-monospace,monospace;letter-spacing:.05em}
+#evalForm,.input-sub,.diagnostics{padding-top:12px;padding-bottom:12px;border-color:#cfd6df}
+.form-title{margin-bottom:8px}.form-title h2,.inputs h2{font-size:13px;letter-spacing:-.025em;color:#202d40}
+.form-title span,.synthetic-tag{font-size:10px;font-weight:600;border-color:#c4ccd8;color:#526079;background:transparent}
+#evalForm>label,#evalForm legend,.date-fields label{color:#4b596d;font-size:11px;font-weight:600}
+button,input,textarea,select{border-color:#bec8d4;border-radius:0!important;color:#243144}
+input,select,textarea{box-shadow:none}button{font-weight:550}button:not(:disabled):hover{border-color:#8699b2;background:#e9eef7}
+button.primary,#evalFind,#drawChart{background:#294fd8;border-color:#294fd8;color:#fff}button.primary:not(:disabled):hover,#evalFind:hover,#drawChart:hover{background:#1e3eb7;border-color:#1e3eb7}
+button:disabled{cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #345bed;outline-offset:2px}
+#evalForm :is(input,select),.inspector select{border-color:#bfc8d4;background-color:#fff}
+#evalForm>label{margin-top:7px}#evalForm fieldset{margin:9px 0}
+#evalForm p,.diagnostics{color:#566478;line-height:1.45}
+#addSource,#dxpSource{background:#fff;border-color:#c3cbd6;padding:6px 9px;color:#344354;margin:0 0 5px;font-weight:600}#dxpSource{margin-bottom:0}
+.source-examples{margin-bottom:8px}.source-examples button{font-size:11px;padding:3px 8px}
+.datasets .source{background:#fff;color:#29384a;border-color:#ccd3dd}.datasets .source[aria-pressed=true]{background:#e9efff;color:#2245ad;box-shadow:inset 3px 0 #365adf}
+.datasets .flow{color:#526074;margin:8px 0 0;line-height:1.55}
+.work{background:#f6f7f9}.statusline{min-height:38px;background:#f5f6f8;border-color:var(--vl-line);font-size:11px}.statusline>b,.statusline span>b{color:#536171}
+.statusline .actions button{min-height:24px;padding:2px 8px;font-size:11px}.statusline .actions{gap:5px}
+#datasetBadge{color:#34465d;font-family:ui-monospace,Consolas,monospace}
+.nav{background:#fff;border-color:#cdd5df}.nav button{display:inline-flex;gap:7px;align-items:center;padding:9px 13px 8px;border:0;border-bottom:2px solid transparent;background:transparent;color:#3a4759;font-size:12px;line-height:17px}
+.nav button[aria-selected=true]{color:#2947bc;background:#eef2ff;border-bottom-color:#365cdd}.nav button:not(:disabled):hover{background:#edf0f5}
+.vl-icon{display:inline-flex;width:15px;height:15px;flex:none;align-items:center;justify-content:center;pointer-events:none}.vl-icon svg{width:15px;height:15px}
+.banners{padding:4px 14px;min-height:25px;background:#f1f3f6;color:#4a5a70;border-bottom:1px solid var(--vl-line);font-size:11px;line-height:16px}.banners:before{content:"";display:inline-block;width:5px;height:5px;margin:0 7px 1px 0;background:#738398}
+.banners.warn{color:#8a370f;background:#fff3e8}.banners.warn:before{background:#ab4b1e}
+#results,.panel,#chart{padding:14px 16px;min-width:0}
+.kicker,.result-header .kicker{color:#536589;font:650 10px/1.25 ui-monospace,Consolas,monospace;letter-spacing:.095em}
+.result-header,.work-head{margin-bottom:10px}.result-header h1,.work-head h1,#chart .work-head h1,.panel>h1{font-size:23px;line-height:1.25;letter-spacing:-.045em;color:#172332;font-weight:720}
+.result-header p:not(.kicker){font-size:12px;color:#596779}#results .synthetic-tag{align-self:center;border:1px solid #c4cedd;padding:3px 7px}
+#summaryEmpty{margin:0;border:1px solid #d2d8e1;padding:0;color:#536174;background:#fff}
+.vl-empty{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;padding:16px 18px;border-left:3px solid #6680dd}
+.vl-empty .vl-icon{width:38px;height:38px;border:1px solid #b8c6e8;color:#3657b5;background:#eff3ff}.vl-empty svg{width:22px;height:22px}
+.vl-empty b{display:block;color:#263349;font-size:15px;font-weight:670;margin-bottom:3px}.vl-empty span{font-size:12px}
+.vl-workflow{border-top:1px solid #e1e5eb;background:#f9fafc;list-style:none;margin:0;padding:11px 18px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.vl-workflow li{font-size:11px;color:#435268;line-height:1.5}.vl-workflow li>span{font:600 10px ui-monospace,monospace;color:#607497;margin-right:5px}
+#summaryRec,.result-sheet,.result-summary,.canvas,.analysis-dock,.board-source,.board-panel,.proj-grid,.km-result,.km-plot-wrap{border-color:var(--vl-line);background:#fff}
+#summaryRec summary,.advanced-shape,.dock-head,.result-toolbar,.board-panel-head,.data-drawer summary,.km-risk summary{background:#f2f4f7;color:#304055;border-color:#d9dfe7}
+#summaryRec summary{padding:6px 10px}#summaryRec{margin:8px 0 0}#results{display:flex;flex-direction:column}#results .result-header{order:0}#summaryEmpty,#sourceSummary,#requestPane{order:1}#summaryRec{order:2}
+#sourceSummary .result-toolbar,.result-toolbar{padding:8px 10px}.result-summary>div{padding:8px 12px}.result-summary b{color:#26344b;font-size:22px}
+.vl-profiles{padding:10px 12px 12px}.vl-profile-head{display:flex;align-items:baseline;gap:12px;justify-content:space-between;margin-bottom:6px}
+.vl-profile-head h2{color:#233047;font-size:13px;margin:0}.vl-profile-head span,.vl-profile-more{font-size:11px;color:#56657a}.vl-profile-grid{max-height:245px;overflow:auto;border:1px solid #dce1e8}
+.vl-profiles table{font-size:12px}.vl-profiles td,.vl-profiles th{padding:4px 9px}.vl-profiles td:first-child{font-family:ui-monospace,Consolas,"Malgun Gothic",monospace;font-size:11px}
+.vl-profiles tbody tr:nth-child(even){background:#f9fafc}.vl-quality{display:flex;gap:8px;align-items:center;font-variant-numeric:tabular-nums}.vl-quality i{display:block;width:70px;height:4px;background:#e4e8ee}.vl-quality i u{display:block;height:100%;background:#6482d8}.vl-quality span{width:45px;text-align:right}.vl-profile-more{margin:6px 0 0}
+th,.analysis-dock th,#evalGrid th{background:#eaf0f5;color:#37465a;font-weight:650}tbody tr:nth-child(even){background:#f7f8fa}td,th{border-bottom-color:#e5e8ed}
+#chart .rail{border-color:var(--vl-line);background:#eff2f5}.rail small{color:#637087}.workspace-tools,.analysis-dock,.proj-grid,.advanced-shape,.km-settings{border-color:var(--vl-line)}
+.canvas{grid-template-columns:minmax(0,1fr) clamp(183px,15vw,225px)}.canvas.no-inspector{grid-template-columns:1fr}.inspector{background:#f6f7f9;border-color:#d4dce6;padding:12px}.inspector h2{margin-bottom:10px;letter-spacing:-.025em}
+.workspace-tools{background:#fff}.inspector select{margin-top:1px}.workspace-tools .tools-hint{color:#5d6979}
+#chart .rail b,#chart .rail small{font-size:11px}#drawChart{width:100%;margin-top:4px}
+.board-panel-head{padding:6px 9px}.board-source{padding:9px}.proj-choices,.km-settings,#shapeForm,.quick-row,.dxp-box{background:#f4f6f9}.proj-result{padding:10px}#shapeForm{border-color:#d3dbe5}
+details > summary{cursor:pointer}button,summary{touch-action:manipulation}
+@media(min-width:1000px){#grid{max-height:max(200px,calc(100dvh - 255px))}#plot{height:clamp(290px,calc(100dvh - 440px),740px)}}
+@media(max-width:850px){.nav button{padding-inline:9px;gap:4px}.nav button .vl-icon{display:none}}
+@media(max-width:720px){main{display:block}body>header{min-height:42px;padding:6px 10px}header strong+span{display:none}aside.inputs{display:block;padding:0 10px 8px}.inputs-zone{margin:0 -10px;padding:0 10px}.zone-label{margin:0 -10px}.canvas{grid-template-columns:1fr}#results,.panel,#chart{padding:10px}.statusline{flex-wrap:wrap}.statusline .actions{flex-wrap:wrap}.vl-workflow{gap:5px 12px}.vl-quality i{width:28px}.vl-profiles th,.vl-profiles td{padding:3px 5px}.vl-profile-head{gap:5px;flex-wrap:wrap}.vl-empty{padding:12px}.source-examples{display:flex}}
+
+.inspector .legend-control{align-items:stretch;margin-right:0}.inspector label{margin:5px 0;gap:1px}.inspector .muted{margin:6px 0 0}.inspector #drawChart{margin-top:5px}.inspector h2{margin-bottom:6px}.inspector #chartGuide{margin:5px 0}.inspector{padding:10px 12px}.vl-quality i{background:#dbe1ea}
+@media(min-width:1000px) and (min-height:590px){main{height:calc(100dvh - 46px);min-height:0}main>.work{min-height:0;overflow:hidden}main>aside.inputs,.work>.panel{overflow:auto}.work>.panel{flex:1;min-height:0}.work :is(.nav,.banners,.statusline){flex-shrink:0}.analysis-dock .table-wrap{max-height:clamp(82px,calc(100dvh - 692px),220px)}}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.17</b></small></header>
+<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.18</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -287,8 +378,9 @@ aside.inputs{background:#f4f5f8}
 <details class="diagnostics"><summary>고급 · 진단</summary><button id="sqlDiagnostics" data-requires-table disabled type="button">로컬 SQL 확인</button></details>
 </aside>
 
-<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results">요약</button>
-<button data-tab="data" data-requires-table disabled><span class="navnum">01</span> 전체 테이블</button><button data-tab="shape" data-requires-table disabled>데이터 구조화</button><button data-tab="chart" data-requires-table disabled><span class="navnum">03</span> 시각화</button><button data-tab="board" data-requires-table disabled>비교 보드</button><button data-tab="statistics" data-requires-table disabled><span class="navnum">04</span> 통계 분석</button>
+<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results"><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h10v8H3zM5 9l2-2 2 1 2-2"/></svg></span>요약</button>
+<button data-tab="data" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6h12M6 6v7"/></svg></span><span class="navnum">01</span> 전체 테이블</button><button data-tab="shape" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12l-5 5v4l-2 1V8z"/></svg></span>데이터 구조화</button><button data-tab="chart" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2v11h12M4 10l3-4 3 2 4-5"/></svg></span><span class="navnum">03</span> 시각화</button><button data-tab="board" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h5v10H2zM9 3h5v4H9zM9 9h5v4H9z"/></svg></span>비교 보드</button><button data-tab="statistics" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h12M3 10c2 0 2-6 5-6s3 6 5 6"/></svg></span><span class="navnum">04</span> 통계 분석</button>
+<button data-tab="relationships"><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 2.5h4v4h-4zM10.5 9.5h4v4h-4zM5.5 4.5H9v7h1.5"/></svg></span>테이블 관계</button>
 </nav><div class="banners muted" id="notice" role="status" aria-live="polite">작업 환경 불러오는 중…</div>
 <section class="panel" id="home" hidden>
  <div class="entry-hero"><p class="kicker">VIZLINK / DATA WORKSPACE</p><h1>데이터 연결</h1><p>데이터를 불러온 다음 요약과 전체 테이블을 확인할 수 있습니다. 추천 분석은 원하는 경우에만 사용하세요.</p></div>
@@ -305,7 +397,7 @@ aside.inputs{background:#f4f5f8}
   <div><p class="kicker">02 / WORKSPACE</p><h1 id="resultsTitle">데이터 요약</h1><p id="evalSubtitle" class="muted">왼쪽에서 데이터를 불러오세요.</p></div>
   <span class="synthetic-tag" id="summaryType">데이터 없음</span>
  </div>
- <p id="summaryEmpty" class="summary-empty">아직 로딩한 데이터가 없습니다. 데이터를 불러오면 이곳에서 요약을 먼저 확인합니다.</p><details id="summaryRec" hidden><summary>분석 카테고리 추천 <span>선택 사항</span></summary><div id="summaryRecBody"><p id="summaryWhy" class="muted small"></p><div id="summaryRecCards"></div></div></details><section class="result-sheet" id="sourceSummary" hidden><div class="result-toolbar"><div><h2 id="sourceSummaryName"></h2><p class="muted small"><span id="sourceCount"></span> · 값이 비어 있는 셀 <span id="sourceNulls"></span></p></div><button id="sourceFull" class="primary">전체 테이블 열기 →</button></div></section><div id="requestPane" hidden><div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
+ <div id="summaryEmpty" class="summary-empty"><div class="vl-empty"><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6h12M6 6v7"/></svg></span><div><b>아직 불러온 테이블이 없습니다.</b><span>왼쪽에서 조회하거나 파일을 가져오세요. 먼저 요약에서 데이터의 구성과 빈 값을 확인할 수 있습니다.</span></div></div><ol class="vl-workflow" aria-label="분석 흐름"><li><span>01</span>데이터 요약</li><li><span>02</span>원본 테이블 확인</li><li><span>03</span>필요한 컬럼 선택 · 분석</li></ol></div><details id="summaryRec" hidden><summary>분석 카테고리 추천 <span>선택 사항</span></summary><div id="summaryRecBody"><p id="summaryWhy" class="muted small"></p><div id="summaryRecCards"></div></div></details><section class="result-sheet" id="sourceSummary" hidden><div class="result-toolbar"><div><h2 id="sourceSummaryName"></h2><p class="muted small"><span id="sourceCount"></span> · 값이 비어 있는 셀 <span id="sourceNulls"></span></p></div><button id="sourceFull" class="primary">전체 테이블 열기 →</button></div><section id="vlProfiles" class="vl-profiles" aria-labelledby="vlProfileTitle"><div class="vl-profile-head"><h2 id="vlProfileTitle">컬럼 구성</h2><span id="vlCoverage"></span></div><div id="vlProfileGrid" class="vl-profile-grid"></div></section></section><div id="requestPane" hidden><div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
  <div class="result-sheet">
   <div class="result-toolbar"><div><h2>의뢰 요약</h2><p id="evalCriteria" class="muted small"></p></div><button class="primary" id="evalOpen" disabled>전체 테이블 열기 <span aria-hidden="true">↗</span></button></div>
   <p id="evalEmpty" class="muted" hidden></p><div class="quick-row" hidden><label>전체 결과 분석 <select id="evalQuick" disabled><option value="">분석 선택</option></select></label><button id="evalQuickGo" type="button" disabled>적용 →</button><span id="evalQuickInfo" class="muted small"></span></div>
@@ -325,7 +417,37 @@ aside.inputs{background:#f4f5f8}
   <div class="table-wrap" id="dxpRows"></div>
  </div>
 </section>
-<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
+<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button type="button" id="relOpen">테이블 관계</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="rel-table-tools" id="relTableTools" hidden><span id="relTableState"></span><label><input id="relFilter" type="checkbox"> 연결 선택 행만</label><button id="relDataClear" type="button">선택 해제</button><span class="muted">화면에만 적용 · 원본 CSV는 전체 행</span></div><div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
+</section>
+<section class="panel" id="relationships" hidden aria-labelledby="relTitle">
+ <div class="work-head"><div><p class="kicker">VIZLINK / DATA MODEL</p><h1 id="relTitle">테이블 관계</h1><p class="muted small">원본 테이블은 그대로 두고, 선택한 행을 공통 키로 다른 테이블에 연결합니다.</p></div><button id="relExample" type="button">관계 예제 불러오기</button></div>
+ <div class="rel-layout">
+  <section class="rel-surface" aria-labelledby="relBuildTitle">
+   <div class="rel-heading"><h2 id="relBuildTitle">관계 만들기</h2><span class="rel-marker">N:1 / 1:1</span></div>
+   <div class="rel-keys">
+    <label>데이터 테이블<select id="relFact"></select></label>
+    <label>기준 테이블 · 키가 유일한 쪽<select id="relLookup"></select></label>
+    <label>데이터 키 1<select id="relFactKey1"></select></label><label>기준 키 1<select id="relLookupKey1"></select></label>
+    <label>데이터 키 2 (선택)<select id="relFactKey2"></select></label><label>기준 키 2 (선택)<select id="relLookupKey2"></select></label>
+   </div>
+   <div class="actions rel-actions"><button type="button" id="relPreview">관계 검증</button><button type="button" id="relAdd" class="primary" disabled>관계 추가</button></div>
+   <p id="relStatus" class="muted small" role="status">두 테이블과 키를 선택한 뒤 검증하세요.</p>
+   <div id="relDetails" hidden>
+    <div class="rel-scroll table-wrap" id="relDiagnostics"></div><p class="muted small" id="relTypes"></p>
+    <details id="relIssues" hidden><summary>누락·불일치·중복 키 예시</summary><div class="rel-scroll table-wrap" id="relIssueGrid"></div></details>
+   </div>
+  </section>
+  <section class="rel-surface" aria-labelledby="relLinksTitle">
+   <div class="rel-heading"><h2 id="relLinksTitle">등록된 관계</h2><span class="rel-marker" id="relLinkCount">0개</span></div>
+   <div id="relLinks"></div>
+   <p class="muted small">기준 키는 중복을 허용하지 않습니다. 숫자와 텍스트는 같아 보여도 연결하지 않습니다. 관계와 선택은 현재 세션에만 유지됩니다.</p>
+  </section>
+ </div>
+ <section class="rel-surface rel-results" aria-labelledby="relResultTitle">
+  <div class="rel-heading"><h2 id="relResultTitle">연결된 원본 행</h2><button type="button" id="relClear" disabled>모든 선택 해제</button></div>
+  <p class="muted small" id="relOrigin" role="status">전체 테이블에서 행을 체크하거나 시각화·비교 보드에서 점이나 막대 등을 선택하세요.</p>
+  <div id="relMatches"></div>
+ </section>
 </section>
 <section class="panel" id="sql" hidden><p class="step">02 / QUERY</p><h1>SQL 편집기</h1><p class="muted">현재 세션의 테이블에 읽기 쿼리를 실행합니다. Ctrl+Enter로 실행할 수 있어요.</p><div class="bar"><button id="rowsPreset">시험 행 조회</button><button id="groupPreset">조건별 집계</button></div><textarea id="query" aria-label="SQL 쿼리"></textarea><div class="bar"><button id="runSql" class="primary">SQL 실행</button><input id="resultName" aria-label="결과 테이블 이름" value="analysis_result"><button id="saveSql" disabled>결과를 테이블로 저장</button><span id="sqlInfo" class="muted"></span></div><div class="table-wrap" id="queryGrid"></div></section>
 <section class="panel" id="chart" hidden>
@@ -338,7 +460,7 @@ aside.inputs{background:#f4f5f8}
    <button type="button" id="dockRows" aria-pressed="true">원본 행</button>
    <button type="button" id="dockCompare" aria-pressed="false">조건 비교</button>
   </div>
-  <div class="dock-controls" id="dockRowControls"><span id="dockCount" role="status"></span><button id="dockClear" disabled>선택 해제</button><button id="dockCsv" disabled>선택 행 CSV</button></div>
+  <div class="dock-controls" id="dockRowControls"><span id="dockCount" role="status"></span><button id="dockClear" disabled>선택 해제</button><button type="button" id="relOpenChart" hidden>연결된 행</button><button id="dockCsv" disabled>선택 행 CSV</button></div>
  </div>
  <div id="dockRowsPane"><div id="chartGrid" class="table-wrap"></div></div>
  <div id="dockComparePane" hidden><div class="compare-head"><div><label for="compareTime">공통 비교 시점</label> <select id="compareTime"></select></div><span id="compareInfo" role="status"></span></div><div class="table-wrap" id="compareGrid"></div></div>
@@ -402,7 +524,7 @@ aside.inputs{background:#f4f5f8}
  </div>
 </section>
 <section class="panel" id="board" hidden aria-labelledby="boardTitle">
- <div class="work-head"><div><p class="kicker">VIZLINK / MULTI-VIEW</p><h1 id="boardTitle">시각화 비교 보드</h1></div><div class="actions"><button type="button" id="boardBack">시각화로 돌아가기</button><button type="button" id="boardClear" disabled>선택 해제</button></div></div>
+ <div class="work-head"><div><p class="kicker">VIZLINK / MULTI-VIEW</p><h1 id="boardTitle">시각화 비교 보드</h1></div><div class="actions"><button type="button" id="boardBack">시각화로 돌아가기</button><button type="button" id="relOpenBoard" hidden>연결된 행</button><button type="button" id="boardClear" disabled>선택 해제</button></div></div>
  <p class="muted small" id="boardStatus" role="status">현재 테이블의 차트를 보드에 추가하세요.</p>
  <div id="boardCards"></div>
  <div class="board-source"><h2>연결된 원본 행</h2><p class="muted small" id="boardRowCount"></p><div class="table-wrap" id="boardRows"></div></div>
@@ -4297,7 +4419,9 @@ function show(tab){
  active=tab;
  $('datasetBadge').textContent=tab==='home'?'데이터 연결':tab==='results'?'요약':(dataset?.name??'');
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab||tab==='lifetime'&&el.dataset.tab==='statistics'));
- for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime','home','manualPanel','board'])$(name).hidden=name!==tab;
+ for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime','home','manualPanel','board','relationships'])$(name).hidden=name!==tab;
+ if(tab==='relationships')relPopulate();
+ if(tab==='data'&&dataset)filterGrid();
  if(tab==='chart')renderChart();
  if(tab==='shape'){pickShape();setupMulti();}
  if(tab==='statistics')stats();
@@ -4527,11 +4651,14 @@ $('runStats').onclick=stats;
 
 function filterGrid(){
  const term=$('rowSearch').value.toLocaleLowerCase().trim();
- const rows=term?dataset.values.filter(r=>r.some(v=>v!=null&&String(v).toLocaleLowerCase().includes(term))):dataset.values;
+ const available=relGridIds(dataset);
+ const ids=term?available.filter(i=>dataset.values[i].some(v=>v!=null&&String(v).toLocaleLowerCase().includes(term))):available;
+ const rows=ids.map(i=>dataset.values[i]);
  const size=Number($('pageRows').value)||50;
  gridPage=Math.max(0,Math.min(gridPage,Math.ceil(rows.length/size)-1));
  const start=gridPage*size,end=Math.min(start+size,rows.length);
  table($('grid'),dataset.columns,rows.slice(start,end),size);
+ relGridControls(ids.slice(start,end));
  $('gridRange').textContent=rows.length?(start+1)+'–'+end+' / '+rows.length+'행':'일치하는 행 없음';
  $('gridPrev').disabled=gridPage===0;$('gridNext').disabled=end>=rows.length;
  $('tableInfo').textContent=rows.length+' / '+dataset.values.length+'행 · '+dataset.columns.length+'열';
@@ -4539,7 +4666,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',()=>{gridPage=0;filterGrid();});
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.17',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.18',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value,aggregation:$('aggregation').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -4742,7 +4869,7 @@ function updateSourceDock(){
 function brushPoints(points){
  const ids=[...new Set(points.flatMap(p=>Array.isArray(p.customdata)?p.customdata:[p.customdata]).filter(i=>Number.isInteger(i)&&i>=0&&i<dataset.values.length))].sort((a,b)=>a-b);
  if(!ids.length)return;
- markRows=ids;showDock('rows');updateSourceDock();
+ markRows=ids;showDock('rows');updateSourceDock();relMark(dataset.name,ids,'chart');
 }
 function resetBrush(clearGraph=true){
  markRows=null;updateSourceDock();
@@ -4755,10 +4882,11 @@ function setGraphMode(mode){
 }
 function attachGraphEvents(p,v){
  if(v!==graphDrawVersion||!p.on)return;
- for(const [event,fn] of [['plotly_selected',p=>{if(p?.points?.length)brushPoints(p.points);}],['plotly_click',p=>{if(p?.points?.length)brushPoints(p.points);}],['plotly_deselect',()=>resetBrush(false)]]){
+ for(const [event,fn] of [['plotly_selected',p=>{if(p?.points?.length)brushPoints(p.points);}],['plotly_click',p=>{if(p?.points?.length)brushPoints(p.points);}],['plotly_deselect',()=>{relClear('chart');resetBrush(false);}]]){
   if(p.linkedListeners?.[event])p.removeListener(event,p.linkedListeners[event]);
   p.linkedListeners??={};p.linkedListeners[event]=fn;p.on(event,fn);
  }
+ relChartRestore(p);
 }
 function prepareCompare(){
  const c=dataset.columns,t=c.indexOf('time_h'),yi=c.indexOf($('cy').value),ci=c.indexOf($('cg').value),input=dataset.guard??dataset,mi=input.columns.indexOf('metric');
@@ -4801,7 +4929,7 @@ function renderCompare(){
 $('dockRows').onclick=()=>showDock('rows');
 $('dockCompare').onclick=()=>showDock('compare');
 $('compareTime').onchange=renderCompare;
-$('dockClear').onclick=()=>resetBrush();
+$('dockClear').onclick=()=>{relClear();resetBrush();relMarkPlot($('plot'),null);};
 $('graphZoom').onclick=()=>setGraphMode('zoom');
 $('graphSelect').onclick=()=>setGraphMode('select');
 $('dockCsv').onclick=()=>{
@@ -5243,6 +5371,30 @@ function refreshSummaryRecommendations(profile,evalMode){
   pane.append(b);
  }
 }
+
+function vlDrawProfile(d){
+ const root=document.getElementById('vlProfileGrid'), info=document.getElementById('vlCoverage');
+ if(!root||!info||!d)return;
+ const cols=d.columns, rows=d.values,total=rows.length;
+ const fail=v=>v==null || (typeof v==='string' && !v.trim());
+ const dateText=v=>typeof v==='string' && /^\d{4}-\d{2}-\d{2}(?:[T ][0-9:.+-]+Z?)?$/.test(v);
+ const kinds=cols.map(()=>({n:0,t:0,dt:0,b:0,other:0,empty:0}));
+ for(const row of rows)for(let i=0;i<cols.length;i++){
+  const v=row[i],a=kinds[i];if(fail(v)){a.empty++;continue}
+  if(typeof v==='number'&&Number.isFinite(v))a.n++;else if(typeof v==='boolean')a.b++;else if(dateText(v))a.dt++;else if(typeof v==='string')a.t++;else a.other++;
+ }
+ const nulls=kinds.reduce((s,a)=>s+a.empty,0),cells=total*cols.length;const missing=document.getElementById('sourceNulls');if(missing)missing.textContent=nulls.toLocaleString('ko-KR')+'개';
+ info.textContent='전체 '+total.toLocaleString('ko-KR')+'행 · '+cols.length+'열'+(cells?' · 입력률 '+((cells-nulls)/cells*100).toFixed(1)+'%':'');
+ const table=document.createElement('table');table.setAttribute('aria-label','컬럼별 값 유형과 입력률');
+ const hr=table.createTHead().insertRow();['컬럼명','값 유형','빈 값','입력률'].forEach(label=>{const th=document.createElement('th');th.scope='col';th.textContent=label;hr.append(th)});
+ const tbody=table.createTBody();kinds.forEach((a,i)=>{
+  const rr=tbody.insertRow(),nonempty=total-a.empty, types=[['n','수치'],['t','텍스트'],['dt','날짜 형식'],['b','논리'],['other','기타']].filter(x=>a[x[0]]>0);
+  rr.insertCell().textContent=String(cols[i]);rr.insertCell().textContent=!types.length?'값 없음':types.length===1?types[0][1]:'혼합';rr.insertCell().textContent=a.empty.toLocaleString('ko-KR');
+  const div=document.createElement('div');div.className='vl-quality';const bar=document.createElement('i'),fill=document.createElement('u'),pct=document.createElement('span');bar.setAttribute('aria-hidden','true');
+  const p=total?nonempty/total*100:0;fill.style.width=p+'%';bar.append(fill);pct.textContent=total?p.toFixed(1)+'%':'—';div.append(bar,pct);rr.insertCell().append(div);
+ });root.replaceChildren(table);
+}
+
 function showSourceSummary(){
  if(!dataset)return;
  summaryMode='data';$('summaryEmpty').hidden=true;$('summaryRec').hidden=false;
@@ -5253,7 +5405,7 @@ function showSourceSummary(){
  $('summaryType').textContent='테이블 기준';
  $('sourceCount').textContent=dataset.values.length+'행 × '+dataset.columns.length+'열';
  $('sourceNulls').textContent=dataset.values.reduce((n,r)=>n+r.filter(v=>v==null).length,0)+'개';
- $('sourceSummaryName').textContent=dataset.name;
+ $('sourceSummaryName').textContent=dataset.name;vlDrawProfile(dataset);
  const profile=profileOf(dataset.columns,dataset.values);
  $('summaryRec').open=false;refreshSummaryRecommendations(profile,false);
  show('results');note('데이터를 불러왔습니다. 추천은 선택이며 전체 테이블부터 볼 수 있습니다.');
@@ -5318,11 +5470,11 @@ function boardApply(ids){
 }
 function boardSelection(ev){
  const ids=new Set((ev?.points??[]).flatMap(p=>pointIds(p.customdata)));
- if(ids.size)boardApply(ids);
+ if(ids.size){boardApply(ids);relMark(dataset.name,ids,'board');}
 }
 function boardRender(){
  if(!dataset)return;
- const version=++boardGeneration;boardIds=null;
+ const version=++boardGeneration;boardIds=relEntries(dataset.name)??null;
  activeBoardPlots.forEach(p=>Plotly.purge(p));activeBoardPlots=[];
  $('boardCards').replaceChildren();const cards=currentCards();
  $('boardStatus').textContent=dataset.name+' · '+cards.length+' / 4개 차트 · 같은 테이블의 원본 행으로 마킹합니다. 보드는 현재 탭에서 유지됩니다.';
@@ -5338,7 +5490,8 @@ function boardRender(){
   delete details.width;delete details.height;
   Plotly.newPlot(plot,structuredClone(card.data),{...details,autosize:true},{responsive:true,displaylogo:false}).then(p=>{
    if(version!==boardGeneration)return;
-   p.on('plotly_selected',boardSelection);p.on('plotly_click',boardSelection);p.on('plotly_deselect',()=>boardApply(null));
+   p.on('plotly_selected',boardSelection);p.on('plotly_click',boardSelection);p.on('plotly_deselect',()=>{relClear('board');boardApply(null);});
+   relBoardRestore(p);
   }).catch(()=>note('비교 보드의 일부 차트를 그리지 못했습니다.',true));
  }
 }
@@ -5350,7 +5503,7 @@ $('pinChart').onclick=()=>{
  show('board');
 };
 $('boardBack').onclick=()=>show('chart');
-$('boardClear').onclick=()=>boardApply(null);
+$('boardClear').onclick=()=>{relClear();boardApply(null);};
 
 let multiDraft=null;
 function resetMulti(){
@@ -5467,6 +5620,275 @@ $('multiExample').onclick=()=>{
  note('예제를 준비했습니다. 행 합치기는 두 측정 테이블, 키 연결은 sample_catalog를 오른쪽에 선택하세요.');
 };
 $('openMulti').onclick=()=>openMulti();
+
+const VzlRelationships=(()=>{
+ const names={number:'숫자',string:'텍스트',boolean:'논리값'};
+ function valueType(v) {
+  if(v==null||typeof v==='string'&&!v.trim())return null;
+  if(typeof v==='number')return Number.isFinite(v)?'number':'invalid';
+  return typeof v==='string'||typeof v==='boolean'?typeof v:'invalid';
+ }
+ function buildIndex(table,fields){
+  const cols=fields.map(k=>table.columns.indexOf(k));
+  const types=cols.map(()=>new Map()), idsByKey=new Map(), keys=[], missing=[], invalid=[];
+  table.values.forEach((row,i)=>{
+   const values=cols.map(c=>row[c]), kinds=values.map(valueType);
+   kinds.forEach((kind,j)=>{const t=types[j];if(kind&&kind!=='invalid')t.set(kind,(t.get(kind)??0)+1);});
+   let key=null;
+   if(kinds.includes(null))missing.push(i);
+   else if(kinds.includes('invalid'))invalid.push(i);
+   else {
+    key=JSON.stringify(kinds.map((kind,j)=>[kind,values[j]]));
+    if(!idsByKey.has(key))idsByKey.set(key,[]);
+    idsByKey.get(key).push(i);
+   }
+   keys.push(key);
+  });
+  return {table,fields,cols,types,idsByKey,keys,missing,invalid};
+ }
+ function inspect(fact,fk,lookup,lk) {
+  if(!fact||!lookup||fact===lookup||fact.name===lookup.name)throw Error('서로 다른 두 테이블을 선택하세요.');
+  if(!fk.length||fk.length>2||fk.length!==lk.length||new Set(fk).size!==fk.length||new Set(lk).size!==lk.length||
+     fk.some(k=>!fact.columns.includes(k))||lk.some(k=>!lookup.columns.includes(k)))throw Error('양쪽에 1개 또는 2개의 키를 같은 순서로 지정하세요.');
+  const f=buildIndex(fact,fk),l=buildIndex(lookup,lk);
+  const absent=(x,y)=>x.keys.flatMap((v,i)=>v!==null&&!y.idsByKey.has(v)?[i]:[]);
+  const noF=absent(f,l),noL=absent(l,f);
+  const duplicates=x=>[...x.idsByKey.values()].filter(a=>a.length>1);
+  const dupF=duplicates(f),dupL=duplicates(l);
+  const warnings=[];
+  let typeConflict=false;
+  f.types.forEach((x,i)=>{
+   const y=l.types[i];
+   if(x.size&&y.size&&![...x.keys()].some(k=>y.has(k))) {
+    typeConflict=true;warnings.push((i+1)+'번 키의 값 유형이 양쪽에서 다릅니다.');
+   }else if(x.size>1||y.size>1)warnings.push((i+1)+'번 키에 여러 유형이 있습니다. 서로 다른 유형의 값은 연결하지 않습니다.');
+  });
+  const matchedF=fact.values.length-noF.length-f.missing.length-f.invalid.length;
+  const matchedL=lookup.values.length-noL.length-l.missing.length-l.invalid.length;
+  let error='';
+  if(dupL.length)error='기준 테이블의 키가 중복됩니다. 기준 키는 한 행만 가리켜야 합니다.';
+  else if(typeConflict)error='공통 값 유형이 없어 연결할 수 없습니다. 원본의 키 유형을 확인하세요.';
+  else if(!matchedF)error='일치하는 키가 없어 연결할 수 없습니다. 값과 키 지정 순서를 확인하세요.';
+  return {f,l,noF,noL,dupF,dupL,matchedF,matchedL,warnings,error,kind:dupF.length?'N:1':'1:1'};
+ }
+ function walk(links,origin,ids,exclude=undefined){
+  const first=new Set(ids), map=new Map([[origin,first]]), route=new Map();
+  const queue=[origin];
+  for(let i=0;i<queue.length;i++){
+   const at=queue[i], rows=map.get(at);
+   for(const link of links){
+    if(link===exclude)continue;
+    const {f,l}=link;
+    const pair=at===f.table.name?[f,l]:at===l.table.name?[l,f]:null;
+    if(!pair)continue;
+    const [a,b]=pair,target=b.table.name;
+    if(map.has(target))continue;
+    const targetSet=new Set(), chosenKeys=new Set();
+    for(const id of rows){
+     const key=a.keys[id];
+     if(key==null||chosenKeys.has(key))continue;
+     chosenKeys.add(key);
+     for(const rowId of b.idsByKey.get(key)??[])targetSet.add(rowId);
+    }
+    map.set(target,targetSet);route.set(target,at);queue.push(target);
+   }
+  }
+  return {map,route};
+ }
+ const printable=v=>v==null||typeof v==='string'&&!v.trim()?'빈 값':typeof v==='string'?JSON.stringify(v):String(v);
+ const typeLabel=kind=>names[kind]??'지원하지 않는 유형';
+ return {inspect,walk,printable,typeLabel};
+})();
+
+let relDraft=null,relSerial=0,relOrigin=null;
+const relLinks=[];
+const relFiltered=new Set();
+const relOriginLabels={table:'전체 테이블',chart:'시각화',board:'비교 보드'};
+let relWalk={map:new Map(),route:new Map()};
+function relEntries(name){return relWalk.map.get(name);}
+function relIsLinked(name){return relLinks.some(r=>r.f.table.name===name||r.l.table.name===name);}
+function relButton(text,handler){
+ const b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=handler;return b;
+}
+function relSelect(id,choices,preferred){
+ const s=$(id);s.replaceChildren(new Option('선택…',''),...choices.map(k=>new Option(k,k)));
+ if(choices.includes(preferred))s.value=preferred;
+}
+function relPopulate(){
+ const names=[...objects.keys()],oldF=$('relFact').value,oldL=$('relLookup').value;
+ relSelect('relFact',names,oldF||dataset?.name);relSelect('relLookup',names,oldL);
+ relKeys();relRefresh();relList();
+}
+function relKeys(){
+ for(const [t,k] of [['relFact','relFactKey'],['relLookup','relLookupKey']]){
+  const cs=objects.get($(t).value)?.columns??[];
+  for(const i of [1,2]){const id=k+i;relSelect(id,cs,$(id).value);}
+ }
+ relReset();
+}
+function relReset(){relDraft=null;$('relAdd').disabled=true;$('relDetails').hidden=true;$('relStatus').textContent='두 테이블과 키를 선택한 뒤 검증하세요.';}
+function relInspect(){
+ const f=objects.get($('relFact').value),l=objects.get($('relLookup').value);
+ const [f1,f2,l1,l2]=['relFactKey1','relFactKey2','relLookupKey1','relLookupKey2'].map(id=>$(id).value);
+ if(!f1||!l1||Boolean(f2)!==Boolean(l2))throw Error('1번 키를 양쪽에 지정하고, 2번 키는 양쪽 모두 선택하거나 비워 두세요.');
+ return VzlRelationships.inspect(f,[f1,f2].filter(Boolean),l,[l1,l2].filter(Boolean));
+}
+function relCheck(d,exclude){
+ if(d.error)return d.error;
+ if(VzlRelationships.walk(relLinks,d.f.table.name,[],exclude).map.has(d.l.table.name))
+  return '이미 두 테이블이 연결되어 있습니다. 동일하거나 순환하는 관계는 추가할 수 없습니다.';
+ return '';
+}
+function relShowCheck(d,error=''){
+ const {f,l}=d,formatTypes=(x,i)=>x.types[i].size?[...x.types[i]].map(([kind,n])=>VzlRelationships.typeLabel(kind)+' '+n+'행').join(', '):'값 없음';
+ $('relDetails').hidden=false;
+ table($('relDiagnostics'),['테이블','전체','일치','빈 키','미일치','미지원 유형','중복 키'],[
+  [f.table.name,f.table.values.length,d.matchedF,f.missing.length,d.noF.length,f.invalid.length,d.dupF.length],
+  [l.table.name,l.table.values.length,d.matchedL,l.missing.length,d.noL.length,l.invalid.length,d.dupL.length]
+ ]);
+ const msg=f.fields.map((name,i)=>name+' ('+formatTypes(f,i)+') ↔ '+l.fields[i]+' ('+formatTypes(l,i)+')');
+ $('relTypes').textContent=[...msg,...d.warnings].join(' · ');
+ const issue=[];
+ const add=(side,ids,status)=>ids.slice(0,3).forEach(i=>issue.push([side.table.name,i+1,
+  side.cols.map(j=>VzlRelationships.printable(side.table.values[i][j])).join(' / '),
+  side.cols.map(j=>{const v=side.table.values[i][j];return v==null||typeof v==='string'&&!v.trim()?'빈 값':VzlRelationships.typeLabel(typeof v);}).join(' / '),status]));
+ for(const [side,miss,dup] of [[f,d.noF,[]],[l,d.noL,d.dupL]]){
+  add(side,side.missing,'키 누락');add(side,miss,'일치하지 않음');add(side,side.invalid,'지원하지 않는 유형');add(side,dup.slice(0,2).flatMap(rows=>rows.slice(0,2)),'기준 키 중복');
+ }
+ $('relIssues').hidden=!issue.length;$('relIssues').open=false;
+ table($('relIssueGrid'),['테이블','원본 행','키 값','값 유형','상태 (각 유형 최대 3행)'],issue);
+ $('relStatus').textContent=error||'검증 완료 · '+d.kind+' 관계 · 일치한 데이터 '+d.matchedF+'행. 누락되거나 일치하지 않는 행은 연결하지 않습니다.';
+}
+function relList(){
+ const target=$('relLinks');target.replaceChildren();$('relLinkCount').textContent=relLinks.length+'개';
+ if(!relLinks.length){target.textContent='등록된 관계가 없습니다.';return;}
+ for(const d of relLinks){
+  const line=document.createElement('div');line.className='rel-item';
+  const info=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');
+  title.textContent=d.f.table.name+'  '+d.kind+'  '+d.l.table.name;
+  sub.textContent=d.f.fields.join(' + ')+' ↔ '+d.l.fields.join(' + ');
+  info.append(title,sub);line.append(info);
+  const controls=document.createElement('div');controls.className='actions';
+  controls.append(relButton('검증 결과',()=>{relDraft=null;$('relAdd').disabled=true;relShowCheck(d);}),
+   relButton('제거',()=>{const i=relLinks.indexOf(d);if(i<0)return;relLinks.splice(i,1);relRecompute();relList();relReset();}));
+  line.append(controls);target.append(line);
+ }
+}
+function relRefresh(){
+ const name=dataset?.name,enabled=Boolean(name&&relIsLinked(name)),ids=name&&relEntries(name);
+ $('relTableTools').hidden=!enabled;
+ $('relFilter').checked=Boolean(ids&&relFiltered.has(name));$('relFilter').disabled=!ids;
+ $('relDataClear').disabled=!relOrigin;
+ $('relTableState').textContent=ids?(relOrigin?.name===name?'직접 선택 ':'연결된 선택 ')+ids.size+'행':'체크박스로 행을 선택하세요.';
+ $('relOpenChart').hidden=!enabled;$('relOpenBoard').hidden=!enabled;
+ $('relOpenChart').textContent=$('relOpenBoard').textContent=enabled?'연결된 행'+(ids?' · '+ids.size+'행':''):'테이블 관계';
+ $('relClear').disabled=!relOrigin;
+ $('relOrigin').textContent=relOrigin?relOriginLabels[relOrigin.channel]+' · '+relOrigin.name+'에서 '+relOrigin.ids.size+'행 선택. 다른 테이블에서도 같은 키를 가진 원본 행을 확인할 수 있습니다.':'전체 테이블에서 행을 체크하거나 시각화·비교 보드에서 점이나 막대 등을 선택하세요.';
+ const out=$('relMatches');out.replaceChildren();
+ if(!relOrigin)return;
+ for(const [target,rows] of relWalk.map){
+  if(target===relOrigin.name)continue;
+  const item=document.createElement('div');item.className='rel-item';
+  const info=document.createElement('div'),title=document.createElement('strong'),sub=document.createElement('small');
+  title.textContent=target+' · '+rows.size+' / '+objects.get(target).values.length+'행';
+  const hop=relWalk.route.get(target);
+  sub.textContent=(hop===relOrigin.name?'직접 연결':'경유: '+hop)+(rows.size?'':' · 연결되는 키 없음');
+  info.append(title,sub);item.append(info,relButton('연결 행 열기',()=>{
+   relFiltered.add(target);choose(target);show('data');$('relFilter').focus();
+  }));
+  out.append(item);
+ }
+ if(!out.childElementCount)out.textContent='이 테이블에 연결된 다른 테이블이 없습니다.';
+}
+function relRecompute(){
+ if(relOrigin&&!relIsLinked(relOrigin.name))relOrigin=null;
+ relWalk=relOrigin?VzlRelationships.walk(relLinks,relOrigin.name,relOrigin.ids):{map:new Map(),route:new Map()};
+ for(const n of relFiltered)if(!relWalk.map.has(n))relFiltered.delete(n);
+ if(dataset&&active==='data')filterGrid();else relRefresh();
+}
+function relMark(name,ids,channel){
+ if(!relIsLinked(name))return;
+ const count=objects.get(name).values.length;
+ const valid=new Set([...ids].filter(i=>Number.isInteger(i)&&i>=0&&i<count));
+ relOrigin=valid.size?{name,ids:valid,channel}:null;relRecompute();
+}
+function relClear(channel){
+ if(channel&&(relOrigin?.channel!==channel||relOrigin.name!==dataset?.name))return;
+ relOrigin=null;relRecompute();
+}
+function relGridIds(ds){
+ const selected=relEntries(ds.name),ids=Array.from({length:ds.values.length},(_,i)=>i);
+ return selected&&relFiltered.has(ds.name)?ids.filter(i=>selected.has(i)):ids;
+}
+function relGridControls(visible){
+ relRefresh();
+ if(!relIsLinked(dataset.name))return;
+ const grid=$('grid').querySelector('table'),selected=relEntries(dataset.name),name=dataset.name;
+ if(!grid)return;
+ const th=document.createElement('th');th.className='rel-row-control';th.scope='col';th.textContent='선택';grid.tHead.rows[0].prepend(th);
+ [...grid.tBodies[0].rows].forEach((tr,index)=>{
+  const id=visible[index];tr.classList.toggle('rel-row-selected',Boolean(selected?.has(id)));
+  const td=document.createElement('td'),c=document.createElement('input');
+  c.type='checkbox';c.className='rel-row-mark';c.setAttribute('aria-label','원본 '+(id+1)+'행 선택');
+  c.checked=relOrigin?.name===name&&relOrigin.ids.has(id);
+  c.onchange=()=>{
+   const ids=new Set(relOrigin?.name===name?relOrigin.ids:[]);
+   if(c.checked)ids.add(id);else ids.delete(id);
+   relMark(name,ids,'table');
+   const focus=$('grid').querySelector('[aria-label="원본 '+(id+1)+'행 선택"]');
+   (focus??$('relFilter')).focus({preventScroll:true});
+  };
+  td.append(c);tr.prepend(td);
+ });
+}
+function relMarkPlot(plot,ids){
+ if(!plot?.data)return;
+ const traces=[],selection=[];
+ for(const [i,t] of plot.data.entries()){
+  if(!['scatter','scattergl','bar'].includes(t.type)||!Array.isArray(t.customdata))continue;
+  traces.push(i);selection.push(ids===null?null:t.customdata.flatMap((ref,j)=>(Array.isArray(ref)?ref:[ref]).some(r=>ids.has(r))?[j]:[]));
+ }
+ if(traces.length)Plotly.restyle(plot,{selectedpoints:selection},traces).catch(()=>{});
+}
+function relChartRestore(plot){
+ const ids=relEntries(dataset?.name);if(!ids)return;
+ markRows=[...ids].sort((a,b)=>a-b);updateSourceDock();relMarkPlot(plot,ids);
+}
+function relBoardRestore(plot){
+ const ids=relEntries(dataset?.name);if(ids)relMarkPlot(plot,ids);
+}
+$('relPreview').onclick=()=>{
+ relReset();
+ try{
+  const d=relInspect(),error=relCheck(d);
+  relShowCheck(d,error);
+  if(!error){relDraft=d;$('relAdd').disabled=false;}
+ }catch(e){$('relStatus').textContent=e.message;}
+};
+$('relAdd').onclick=()=>{
+ if(!relDraft||relCheck(relDraft))return;
+ const d=relDraft;relLinks.push({...d,id:++relSerial});
+ relDraft=null;$('relAdd').disabled=true;$('relStatus').textContent='관계를 추가했습니다. 원본 테이블은 변경하지 않았습니다.';
+ relList();relRecompute();
+};
+for(const id of ['relFact','relLookup'])$(id).onchange=relKeys;
+for(const id of ['relFactKey1','relFactKey2','relLookupKey1','relLookupKey2'])$(id).onchange=relReset;
+$('relOpen').onclick=$('relOpenChart').onclick=$('relOpenBoard').onclick=()=>show('relationships');
+$('relClear').onclick=$('relDataClear').onclick=()=>relClear();
+$('relFilter').onchange=()=>{if($('relFilter').checked)relFiltered.add(dataset.name);else relFiltered.delete(dataset.name);gridPage=0;filterGrid();};
+$('relExample').onclick=()=>{
+ const demo=[
+  ['rel_measurements',['sample_id','condition','time_h','value'],[['S01','기준',0,99],['S01','기준',100,96],['S02','비교',100,94],['S404','비교',100,91],[null,'비교',100,98],[7,'기준',100,90],['7','기준',100,92]]],
+  ['rel_samples',['sample_id','line','lot'],[['S01','M01','L01'],['S02','M02','L02'],['S03','M02','L03'],['7','M03','L04'],[null,'M04','L05']]]
+ ];
+ if(objects.size+demo.filter(e=>!objects.has(e[0])).length>12)return note('예제를 불러오려면 세션에 빈 테이블 슬롯이 필요합니다.',true);
+ if(demo.some(e=>objects.has(e[0])&&objects.get(e[0]).source!=='테이블 관계 · 합성 예제'))return note('예제와 이름이 같은 테이블이 있습니다. 입력 데이터는 그대로 두었습니다.',true);
+ for(const [n,c,r] of demo)if(!objects.has(n))put(n,c,r,'테이블 관계 · 합성 예제');
+ choose('rel_measurements');show('relationships');
+ $('relFact').value='rel_measurements';$('relLookup').value='rel_samples';relKeys();
+ $('relFactKey1').value=$('relLookupKey1').value='sample_id';
+ $('relPreview').click();
+};
 
 const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
 show('results');note('왼쪽에서 데이터를 불러오면 요약이 여기에 표시됩니다.');
