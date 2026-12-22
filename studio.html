@@ -218,8 +218,29 @@ aside.inputs{background:#f4f5f8}
 .nav button[hidden],#workingFile[hidden]{display:none!important}
 .legend-control{display:flex;align-items:center;gap:4px;margin-right:7px;color:#273751;font-size:11px}.legend-control select{font-size:12px;min-height:26px}
 .quick-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:5px 7px;background:#f1f4fa;border-block:1px solid #dae2ee;margin-bottom:5px}.quick-row label{font-size:11px}
+
+.entry-hero{background:#f0f4fc;border:1px solid #d7e0ef;padding:12px 14px;margin:0 0 9px}
+.entry-hero h1{margin:0 0 4px;font-size:24px;font-weight:730}.entry-hero p:last-child{margin-bottom:0;color:#465978}
+.entry-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.entry-actions button{display:grid;text-align:left;align-content:center;gap:3px;min-width:0;min-height:59px;background:#fff;border-color:#cbd7e8;padding:6px 10px}
+.entry-actions button:hover{background:#eaf0ff}.entry-actions button b{font-size:13px;color:#203d76}.entry-actions button span{font-size:11px;color:#536780}
+.entry-examples{display:flex;align-items:center;flex-wrap:wrap;gap:5px;margin-top:9px}
+#summaryRec{border:1px solid #d1dbee;background:#fff;margin:0 0 9px}
+#summaryRec summary{padding:5px 8px;background:#edf2fa;font-weight:650;cursor:pointer}
+#summaryRec summary span{font-size:11px;font-weight:500;color:#52647c;margin-left:5px}
+#summaryRecBody{padding:6px 8px}
+#summaryRecCards{display:flex;flex-wrap:wrap;gap:5px}
+#summaryRecCards button{display:grid;text-align:left;gap:1px;padding:5px 8px;border-color:#bdcce4}
+#summaryRecCards small{font-size:10px;color:#4b6490}
+#summaryRecCards b{font-size:12px;color:#1c3a79}
+#gridPager{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding:5px 0}
+#gridPager .actions{align-items:center}
+#manualPanel #manual{max-width:900px}
+#results [hidden],#data [hidden],#manualPanel [hidden]{display:none!important}
+@media(max-width:900px){.entry-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.chart-detail-settings{margin:0 0 7px;font-size:11px}.chart-detail-settings summary{cursor:pointer;color:#435a7e}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.13</b></small></header>
+<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.14</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -239,26 +260,36 @@ aside.inputs{background:#f4f5f8}
 </div>
 <div class="input-sub datasets">
  <div class="form-title"><h2>작업 중인 테이블</h2></div><div id="sources"></div>
- <div class="flow" id="lineage" aria-label="데이터 작업 이력"></div>
+ <div class="flow" id="lineage" aria-label="데이터 작업 이력">아직 불러온 테이블이 없습니다.</div>
 </div>
-<details class="diagnostics"><summary>고급 · 진단</summary><button id="sqlDiagnostics" type="button">로컬 SQL 확인</button></details>
+<details class="diagnostics"><summary>고급 · 진단</summary><button id="sqlDiagnostics" data-requires-table disabled type="button">로컬 SQL 확인</button></details>
 </aside>
 
-<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" type="button">분석 파일 저장</button><button id="exportRecipe" title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results" hidden>조회 결과</button>
-<button data-tab="data"><span class="navnum">01</span> 데이터 테이블</button><button data-tab="shape">데이터 구조화</button><button data-tab="chart"><span class="navnum">03</span> 시각화</button><button data-tab="statistics"><span class="navnum">04</span> 통계 분석</button>
+<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="home">데이터 연결</button><button data-tab="results" hidden>요약</button>
+<button data-tab="data" data-requires-table disabled><span class="navnum">01</span> 전체 테이블</button><button data-tab="shape" data-requires-table disabled>데이터 구조화</button><button data-tab="chart" data-requires-table disabled><span class="navnum">03</span> 시각화</button><button data-tab="statistics" data-requires-table disabled><span class="navnum">04</span> 통계 분석</button>
 </nav><div class="banners muted" id="notice" role="status" aria-live="polite">작업 환경 불러오는 중…</div>
-<section class="panel" id="results" hidden aria-labelledby="resultsTitle">
+<section class="panel" id="home" hidden>
+ <div class="entry-hero"><p class="kicker">VIZLINK / DATA WORKSPACE</p><h1>데이터 연결</h1><p>데이터를 불러온 다음 요약과 전체 테이블을 확인할 수 있습니다. 추천 분석은 원하는 경우에만 사용하세요.</p></div>
+ <div class="entry-actions">
+  <button id="homeCsv"><b>파일 · 수동 입력</b><span>CSV·TSV 또는 복사한 데이터</span></button>
+  <button id="homeEval"><b>평가 데이터 조회</b><span>평가 종류·의뢰번호·기간으로 조회</span></button>
+  <button id="homeProject"><b>분석 파일 열기</b><span>저장된 VIZLINK 분석 이어서 열기</span></button>
+  <button id="homeDxp"><b>DXP 가져오기</b><span>지원 환경 확인 · 공개판은 합성 이관 예제</span></button>
+ </div>
+ <div class="entry-examples"><span class="muted">예제부터 보기</span> <button id="homeOps">업무 데이터</button> <button id="homeLife">신뢰성 측정 데이터</button></div>
+</section>
+<section class="panel" id="manualPanel" hidden><div class="work-head"><h1>파일 · 수동 입력</h1></div><section class="card" id="manual"><h2>수동 데이터 등록</h2><p class="muted small">예제나 합성 값만 넣으세요. CSV/탭 구분 붙여넣기 또는 파일을 사용합니다. 데이터는 이 탭의 메모리에서만 처리됩니다.</p><div class="bar"><input id="tableName" aria-label="테이블 이름" value="manual_trial"><input type="file" id="csvfile" accept=".csv,.tsv,text/plain" aria-label="CSV 파일"></div><textarea id="paste" aria-label="수동 데이터 입력"></textarea><button class="primary" id="import">테이블 추가</button></section></section><section class="panel" id="results" hidden aria-labelledby="resultsTitle">
  <div class="result-header">
   <div><p class="kicker">02 / WORKSPACE</p><h1 id="resultsTitle">평가 데이터</h1><p id="evalSubtitle" class="muted">왼쪽에서 조회할 평가 정보를 선택하세요.</p></div>
-  <span class="synthetic-tag">예제 데이터 · 실서버 미연결</span>
+  <span class="synthetic-tag" id="summaryType">예제 데이터 · 실서버 미연결</span>
  </div>
- <div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
+ <details id="summaryRec"><summary>분석 카테고리 추천 <span>선택 사항</span></summary><div id="summaryRecBody"><p id="summaryWhy" class="muted small"></p><div id="summaryRecCards"></div></div></details><section class="result-sheet" id="sourceSummary" hidden><div class="result-toolbar"><div><h2 id="sourceSummaryName"></h2><p class="muted small"><span id="sourceCount"></span> · 값이 비어 있는 셀 <span id="sourceNulls"></span></p></div><button id="sourceFull" class="primary">전체 테이블 열기 →</button></div></section><div id="requestPane"><div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
  <div class="result-sheet">
   <div class="result-toolbar"><div><h2>의뢰 요약</h2><p id="evalCriteria" class="muted small"></p></div><button class="primary" id="evalOpen" disabled>전체 테이블 열기 <span aria-hidden="true">↗</span></button></div>
-  <p id="evalEmpty" class="muted" hidden></p><div class="quick-row"><label>전체 결과 분석 <select id="evalQuick" disabled><option value="">분석 선택</option></select></label><button id="evalQuickGo" type="button" disabled>적용 →</button><span id="evalQuickInfo" class="muted small"></span></div>
+  <p id="evalEmpty" class="muted" hidden></p><div class="quick-row" hidden><label>전체 결과 분석 <select id="evalQuick" disabled><option value="">분석 선택</option></select></label><button id="evalQuickGo" type="button" disabled>적용 →</button><span id="evalQuickInfo" class="muted small"></span></div>
   <div class="table-wrap" id="evalGrid"></div>
  </div>
- <p class="result-caption">의뢰당 한 줄만 표시합니다. 시점별 측정값과 원본 참조는 데이터 테이블에서 확인합니다.</p>
+ <p class="result-caption">의뢰당 한 줄입니다. 측정값과 원본 참조는 전체 테이블에서 확인합니다.</p></div>
 </section>
 <section class="panel" id="dxp" hidden aria-labelledby="dxpTitle">
  <div class="work-head"><div><p class="kicker">VIZLINK / IMPORT</p><h1 id="dxpTitle">DXP 가져오기</h1></div><button id="dxpExample" type="button">합성 변환 예제 열기</button></div>
@@ -272,13 +303,13 @@ aside.inputs{background:#f4f5f8}
   <div class="table-wrap" id="dxpRows"></div>
  </div>
 </section>
-<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row"><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="table-wrap" id="grid"></div>
-<section class="card" id="manual" hidden><h2>수동 데이터 등록</h2><p class="muted small">예제나 합성 값만 넣으세요. CSV/탭 구분 붙여넣기 또는 파일을 사용합니다. 데이터는 이 탭의 메모리에서만 처리됩니다.</p><div class="bar"><input id="tableName" aria-label="테이블 이름" value="manual_trial"><input type="file" id="csvfile" accept=".csv,.tsv,text/plain" aria-label="CSV 파일"></div><textarea id="paste" aria-label="수동 데이터 입력"></textarea><button class="primary" id="import">테이블 추가</button></section></section>
+<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
+</section>
 <section class="panel" id="sql" hidden><p class="step">02 / QUERY</p><h1>SQL 편집기</h1><p class="muted">현재 세션의 테이블에 읽기 쿼리를 실행합니다. Ctrl+Enter로 실행할 수 있어요.</p><div class="bar"><button id="rowsPreset">시험 행 조회</button><button id="groupPreset">조건별 집계</button></div><textarea id="query" aria-label="SQL 쿼리"></textarea><div class="bar"><button id="runSql" class="primary">SQL 실행</button><input id="resultName" aria-label="결과 테이블 이름" value="analysis_result"><button id="saveSql" disabled>결과를 테이블로 저장</button><span id="sqlInfo" class="muted"></span></div><div class="table-wrap" id="queryGrid"></div></section>
 <section class="panel" id="chart" hidden>
 <div class="work-head"><div><p class="kicker">VIZLINK / EXPLORE</p><h1 id="chartTitle">수명 데이터 탐색</h1></div><div class="actions"><button id="chartShape">데이터 구조화</button><button id="toggleInspector" aria-controls="inspector" aria-expanded="true">설정 접기</button></div></div>
 <div class="rail"><div><small>테이블</small><b id="chartSource">–</b></div><div><small>원본 행</small><b id="chartRows">–</b></div><div><small>차트 유형</small><b id="chartKind">–</b></div></div>
-<div class="workspace-tools" aria-label="그래프 탐색 도구"><label class="legend-control">그래프 유형 <select id="ct"><option value="lines">추이</option><option value="markers">산점도</option><option value="box">상자그림</option><option value="histogram">히스토그램</option><option value="violin">바이올린 · 분포</option><option value="ecdf">누적분포 · ECDF</option><option value="bar">비교 막대 · 집계</option><option value="heatmap">히트맵 · 집계</option></select></label><label class="legend-control">범례 <select id="legendPosition"><option value="top">위</option><option value="right">오른쪽</option><option value="bottom">아래</option><option value="off">숨김</option></select></label><div class="toolset"><button type="button" id="graphZoom" aria-pressed="true">확대</button><button type="button" id="graphSelect" aria-pressed="false">영역 선택</button></div><span class="tools-hint" id="linkHint">점을 클릭하거나 영역을 그리면 원본 행이 따라옵니다.</span></div><div class="canvas" id="chartCanvas"><div class="graph"><div id="plot"></div></div><div id="inspector" class="inspector"><h2>시각화 설정</h2><label id="axisX">X축 <select id="cx"></select></label><label>Y축 <select id="cy"></select></label><label>그룹 / 시리즈 <select id="cg"></select></label><label id="aggregateField" hidden>집계 방식 <select id="aggregation"><option value="mean">평균</option><option value="median">중앙값</option><option value="count">측정 행 수</option></select></label><p class="muted small" id="chartGuide"></p><button class="primary" id="drawChart">차트 갱신</button><p class="muted small">범례를 누르면 해당 조건을 숨기거나 다시 표시할 수 있습니다.</p></div></div>
+<div class="workspace-tools" aria-label="그래프 탐색 도구"><label class="legend-control">범례 <select id="legendPosition"><option value="top">위</option><option value="right">오른쪽</option><option value="bottom">아래</option><option value="off">숨김</option></select></label><div class="toolset"><button type="button" id="graphZoom" aria-pressed="true">확대</button><button type="button" id="graphSelect" aria-pressed="false">영역 선택</button></div><span class="tools-hint" id="linkHint">점을 클릭하거나 영역을 그리면 원본 행이 따라옵니다.</span></div><div class="canvas" id="chartCanvas"><div class="graph"><div id="plot"></div></div><div id="inspector" class="inspector"><h2>시각화 설정</h2><details class="chart-detail-settings"><summary>그래프 세부 설정</summary><label class="legend-control">그래프 유형 <select id="ct"><option value="lines">추이</option><option value="markers">산점도</option><option value="box">상자그림</option><option value="histogram">히스토그램</option><option value="violin">바이올린 · 분포</option><option value="ecdf">누적분포 · ECDF</option><option value="bar">비교 막대 · 집계</option><option value="heatmap">히트맵 · 집계</option></select></label></details><label id="axisX">X축 <select id="cx"></select></label><label>Y축 <select id="cy"></select></label><label>그룹 / 시리즈 <select id="cg"></select></label><label id="aggregateField" hidden>집계 방식 <select id="aggregation"><option value="mean">평균</option><option value="median">중앙값</option><option value="count">측정 행 수</option></select></label><p class="muted small" id="chartGuide"></p><button class="primary" id="drawChart">차트 갱신</button><p class="muted small">범례를 누르면 해당 조건을 숨기거나 다시 표시할 수 있습니다.</p></div></div>
 <section class="analysis-dock" aria-label="분석 결과 및 근거">
  <div class="dock-head">
   <div class="dock-tabs" aria-label="그래프 하단 패널">
@@ -4220,9 +4251,9 @@ let dataset, last=null, active='data', labId=0, worker=null, jobTimer=null;
 function note(s,error=false){$('notice').textContent=s;$('notice').classList.toggle('warn',error);}
 function show(tab){
  active=tab;
- $('datasetBadge').textContent=tab==='results'?'평가 조회':(dataset?.name??'');
+ $('datasetBadge').textContent=tab==='home'?'데이터 연결':tab==='results'?'요약':(dataset?.name??'');
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab||tab==='lifetime'&&el.dataset.tab==='statistics'));
- for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime'])$(name).hidden=name!==tab;
+ for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime','home','manualPanel'])$(name).hidden=name!==tab;
  if(tab==='chart')renderChart();
  if(tab==='shape')pickShape();
  if(tab==='statistics')stats();
@@ -4250,14 +4281,16 @@ function put(name, columns, values, source, guard=null){
  objects.set(name,{name,columns,values,source,guard}); choose(name);
 }
 function choose(name){
- dataset=objects.get(name);
+ const first=!dataset;dataset=objects.get(name);
+ for(const e of document.querySelectorAll('[data-requires-table]'))e.disabled=false;
+ if(first)preset('rows');
  $('dxpChart').hidden=!dataset.dxp;
  $('sources').replaceChildren(...[...objects.keys()].map(k=>{
-  const b=document.createElement('button');b.className='source';b.textContent=k+' · '+objects.get(k).values.length+'행';b.setAttribute('aria-pressed',String(k===name));b.onclick=()=>{choose(k);if(active==='results')show('data');};return b;
+  const b=document.createElement('button');b.className='source';b.textContent=k+' · '+objects.get(k).values.length+'행';b.setAttribute('aria-pressed',String(k===name));b.onclick=()=>{choose(k);showSourceSummary();};return b;
  }));
  $('activeTitle').textContent=name;$('tableInfo').textContent=dataset.values.length+'행 · '+dataset.columns.length+'열';
  $('lineage').textContent=dataset.source+' → '+name+' → 시각화 / 통계';
- $('datasetBadge').textContent=name; $('rowSearch').value=''; filterGrid();
+ $('datasetBadge').textContent=name; $('rowSearch').value=''; gridPage=0;filterGrid();
  const cols=dataset.columns, numeric=cols.filter((_,i)=>dataset.values.some(r=>typeof r[i]==='number'));
  select('cx',cols,cols.includes('time_h')?'time_h':'period');select('cy',numeric,'value');select('cg',['',...cols],cols.includes('condition')?'condition':'group');
  select('sy',numeric,'value');select('sg',['',...cols],cols.includes('condition')?'condition':'group');
@@ -4287,9 +4320,9 @@ function parse(input){
  return [headers,all.map(r=>r.map((v,i)=>!v.trim()?null:schema[i]?Number(v):v))];
 }
 $('paste').value='sample_id,condition,time_h,value,unit\nS01,A,100,92,%\nS02,A,100,94,%\nS03,B,100,90,%\nS04,B,100,93,%';
-$('addSource').onclick=()=>{show('data');$('manual').hidden=false;$('tableName').focus();};
+$('addSource').onclick=()=>{show('manualPanel');$('tableName').focus();};
 $('csvfile').onchange=async()=>{const f=$('csvfile').files[0];if(!f)return;if(f.size>1e6)return note('CSV 파일은 1 MB 이하여야 합니다.',true);$('paste').value=await f.text();};
-$('import').onclick=()=>{try{if($('paste').value.length>1e6)throw Error('입력을 1 MB 이내로 줄여 주세요.');const n=cleanName($('tableName').value);put(n,...parse($('paste').value),'수동 입력 · 현재 세션');$('manual').hidden=true;note(n+' 테이블을 만들었습니다.');}catch(e){note(e.message,true);}};
+$('import').onclick=()=>{try{if($('paste').value.length>1e6)throw Error('입력을 1 MB 이내로 줄여 주세요.');const n=cleanName($('tableName').value);put(n,...parse($('paste').value),'수동 입력 · 현재 세션');showSourceSummary();note(n+' 테이블을 만들었습니다. 전체 테이블이나 추천 분석을 열 수 있습니다.');}catch(e){note(e.message,true);}};
 $('export').onclick=()=>{
  const csv=v=>{if(v==null)return '""';let s=String(v);if(typeof v==='string'&&/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff',[dataset.columns,...dataset.values].map(r=>r.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
@@ -4449,13 +4482,18 @@ $('runStats').onclick=stats;
 function filterGrid(){
  const term=$('rowSearch').value.toLocaleLowerCase().trim();
  const rows=term?dataset.values.filter(r=>r.some(v=>v!=null&&String(v).toLocaleLowerCase().includes(term))):dataset.values;
- table($('grid'),dataset.columns,rows);
+ const size=Number($('pageRows').value)||50;
+ gridPage=Math.max(0,Math.min(gridPage,Math.ceil(rows.length/size)-1));
+ const start=gridPage*size,end=Math.min(start+size,rows.length);
+ table($('grid'),dataset.columns,rows.slice(start,end),size);
+ $('gridRange').textContent=rows.length?(start+1)+'–'+end+' / '+rows.length+'행':'일치하는 행 없음';
+ $('gridPrev').disabled=gridPage===0;$('gridNext').disabled=end>=rows.length;
  $('tableInfo').textContent=rows.length+' / '+dataset.values.length+'행 · '+dataset.columns.length+'열';
 }
-$('rowSearch').addEventListener('input',filterGrid);
+$('rowSearch').addEventListener('input',()=>{gridPage=0;filterGrid();});
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.13',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.14',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value,aggregation:$('aggregation').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -4576,6 +4614,7 @@ function blankResults(){
  $('evalEmpty').hidden=true;
 }
 function findEvaluation(){
+ showEvaluationSummary();
  document.querySelector('[data-tab="results"]').hidden=false;
  blankResults();show('results');
  const f={kind:$('evalKind').value,number:$('evalRequest').value.trim().toUpperCase(),from:$('evalFrom').value,to:$('evalTo').value};
@@ -4592,7 +4631,7 @@ function findEvaluation(){
   $('evalMissing').textContent=rows.filter(r=>r[7]==null).length;
   if(!rows.length){$('evalEmpty').textContent='일치하는 예제 의뢰가 없습니다. 의뢰번호나 기간을 확인하세요.';$('evalEmpty').hidden=false;return note('조회 결과 0행 · 이전 결과는 표시하지 않습니다.');}
   const groups=requestGroups(rows);
-  evaluation={rows,groups,kind,number:f.number,searchId:++findRun};renderRequestSummary(groups);$('evalOpen').disabled=false;updateQuick('evalQuick','evalQuickGo','evalQuickInfo',profileOf(demoFields,rows));
+  evaluation={rows,groups,kind,number:f.number,searchId:++findRun};renderRequestSummary(groups);$('evalOpen').disabled=false;refreshSummaryRecommendations(profileOf(demoFields,rows),true);updateQuick('evalQuick','evalQuickGo','evalQuickInfo',profileOf(demoFields,rows));
   note('예제 조회 완료 · '+groups.length+'개 의뢰 · 상세 측정 행 '+rows.length+'건');
  }catch(e){$('evalEmpty').textContent=e.message;$('evalEmpty').hidden=false;note(e.message,true);}
 }
@@ -4837,7 +4876,7 @@ $('dxpUse').onclick=()=>{
   let name='dxp_'+(++bridgeCounter);while(objects.has(name))name='dxp_'+(++bridgeCounter);
   const idx=$('dxpVisual').value, selected=idx===''?null:bridge.visuals[Number(idx)];
   show('data');put(name,bridgeKeys,bridge.partitions.get($('dxpMetric').value),'DXP 변환 형식 · 원본 참조 유지');
-  dataset.dxp=selected;$('dxpChart').hidden=!selected;
+  dataset.dxp=selected;$('dxpChart').hidden=!selected;showSourceSummary();
   note(name+' · 변환 결과 테이블입니다. '+(selected?'이관 차트 설정을 적용할 수 있습니다.':'차트 설정은 직접 지정하세요.'));
  }catch(e){note(e.message,true);}
 };
@@ -5075,7 +5114,7 @@ $('workingFile').onchange=async()=>{
   const nativeMarks={units:t.marks.units,metrics:t.marks.metrics,censoredSchema:t.marks.censoredSchema};
   show('data');put(n,t.columns,t.rows,'VIZLINK 분석 파일 · 독립 스냅샷',{columns:t.columns,values:t.rows,marks:nativeMarks});
   for(const [id,v] of [['ct',c.type],['cx',c.x],['cy',c.y],['cg',c.group],['aggregation',c.aggregation],['legendPosition',c.legend],['sy',st.measure],['sg',st.group],['method',st.method]])$(id).value=v;
-  note('테이블과 차트·통계 설정을 복원했습니다. Spotfire 연결 없이 사용할 수 있습니다.');
+  showSourceSummary();note('테이블과 차트·통계 설정을 복원했습니다. Spotfire 연결 없이 사용할 수 있습니다.');
  }catch(e){note(e.message,true);}
 };
 function legendPlacement(){
@@ -5138,8 +5177,72 @@ $('evalQuickGo').onclick=()=>{
  const loaded=openEvaluationRows();if(loaded)runQuick(task,p);
 };
 
+let summaryMode=null,gridPage=0;
+const summaryCategories={
+ trend:['변화·추세','추이 분석'],
+ compare:['조건 비교','동일 시점 비교'],
+ distribution:['분포·변동','분포 분석'],
+ heat:['패턴 탐색','그룹별 패턴'],
+ survival:['신뢰성·수명','수명 분석']
+};
+function refreshSummaryRecommendations(profile,evalMode){
+ const pane=$('summaryRecCards');pane.replaceChildren();
+ $('summaryWhy').textContent=profile.description+(profile.choices.length?' · 선택하면 축과 그룹이 적용됩니다.':' · 전체 테이블은 추천 없이도 열 수 있습니다.');
+ if(!profile.choices.length)return;
+ for(const [task] of profile.choices){
+  const [category,caption]=summaryCategories[task];
+  const b=document.createElement('button');b.type='button';b.dataset.analysis=task;const small=document.createElement('small'),strong=document.createElement('b');
+  small.textContent=category;strong.textContent=caption;b.append(small,strong);
+  b.onclick=()=>{if(evalMode){if(!openEvaluationRows())return;}runQuick(task,profile);};
+  pane.append(b);
+ }
+}
+function showSourceSummary(){
+ if(!dataset)return;
+ summaryMode='data';
+ document.querySelector('[data-tab="results"]').hidden=false;
+ $('requestPane').hidden=true;$('sourceSummary').hidden=false;
+ $('resultsTitle').textContent='데이터 요약';
+ $('evalSubtitle').textContent='현재 소스: '+dataset.name;
+ $('summaryType').textContent='테이블 기준';
+ $('sourceCount').textContent=dataset.values.length+'행 × '+dataset.columns.length+'열';
+ $('sourceNulls').textContent=dataset.values.reduce((n,r)=>n+r.filter(v=>v==null).length,0)+'개';
+ $('sourceSummaryName').textContent=dataset.name;
+ const profile=profileOf(dataset.columns,dataset.values);
+ $('summaryRec').open=false;refreshSummaryRecommendations(profile,false);
+ show('results');note('데이터를 불러왔습니다. 추천은 선택이며 전체 테이블부터 볼 수 있습니다.');
+}
+function showEvaluationSummary(){
+ summaryMode='evaluation';
+ document.querySelector('[data-tab="results"]').hidden=false;
+ $('requestPane').hidden=false;$('sourceSummary').hidden=true;
+ $('resultsTitle').textContent='조회 요약';
+ $('summaryType').textContent='예제 데이터 · 실서버 미연결';
+ $('summaryRec').open=false;refreshSummaryRecommendations({choices:[],description:'조회 결과 없음'},true);
+}
+$('sourceFull').onclick=()=>show('data');
+$('homeCsv').onclick=()=>$('addSource').click();
+$('homeDxp').onclick=()=>$('dxpSource').click();
+$('homeProject').onclick=()=>$('openWorking').click();
+$('homeEval').onclick=()=>{
+ $('evalForm').scrollIntoView({block:'nearest'});
+ $('evalKind').focus();
+ note('왼쪽에서 평가 종류와 의뢰번호 또는 기간을 선택한 뒤 조회하세요.');
+};
+$('homeOps').onclick=()=>{
+ if(!objects.has('operations_demo'))analysisExamples();else choose('operations_demo');
+ showSourceSummary();
+};
+$('homeLife').onclick=()=>{
+ if(!objects.has('life_demo'))put('life_demo',seed.columns,seed.values,'합성 수명 시험');else choose('life_demo');
+ showSourceSummary();
+};
+$('gridPrev').onclick=()=>{gridPage=Math.max(0,gridPage-1);filterGrid()};
+$('gridNext').onclick=()=>{gridPage++;filterGrid()};
+$('pageRows').onchange=()=>{gridPage=0;filterGrid()};
+
 const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
-put('life_demo',seed.columns,seed.values,'합성 수명 시험');analysisExamples();preset('rows');show('data');note('CSV나 분석 파일을 열거나, 예제 테이블에서 데이터 분석을 시작하세요.');
+show('home');note('데이터 소스를 선택하세요. 처음부터 데이터 테이블을 열지 않습니다.');
 const endpoint=document.createElement('button');endpoint.textContent='마지막 시점 표본';endpoint.onclick=()=>preset('endpoint');$('groupPreset').after(endpoint);
 
 </script></body></html>
