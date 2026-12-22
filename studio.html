@@ -1,38 +1,68 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIZLINK | 분석 워크벤치</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#edf2f6;color:#192f44;font:14px system-ui,sans-serif}button,input,textarea,select{font:inherit}button,select,input{padding:9px 11px;border:1px solid #bcccdc;background:white;border-radius:8px;color:#173650}button{cursor:pointer}button:hover{background:#e1f2f1}button.primary{background:#146665;border-color:#146665;color:white;font-weight:700}button[disabled]{opacity:.5;cursor:not-allowed}header{padding:15px 25px;background:#0e2237;color:#e3edf5;display:flex;align-items:center;gap:18px;flex-wrap:wrap}header strong{color:#90ebe0;letter-spacing:.15em;font-size:18px}header small{margin-left:auto;color:#b8c8d5}main{max-width:1540px;margin:auto;padding:22px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:17px}aside,.work{border:1px solid #d5dfe8;background:#fff;border-radius:14px;min-width:0}aside{padding:15px}h1,h2,h3,p{margin:0 0 10px}h1{font-size:23px}h2{font-size:18px}h3{font-size:14px;margin-top:13px}.muted{color:#546b82}.step{font-size:12px;font-weight:700;color:#146665;letter-spacing:.09em}.nav{display:flex;gap:7px;flex-wrap:wrap;padding:12px 18px;border-bottom:1px solid #e3e9f0}.nav button[aria-selected=true]{border-color:#146665;background:#e6f3f2;color:#0d5a59;font-weight:700}.panel{padding:18px}.bar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin:10px 0}.card{border:1px solid #e0e7ef;border-radius:9px;background:#f7fafc;padding:12px;margin:12px 0}.table-wrap{overflow:auto;max-height:325px;border:1px solid #e0e7ef;border-radius:8px}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e8edf3;white-space:nowrap}th{position:sticky;top:0;background:#eaf1f6}textarea{width:100%;min-height:140px;padding:10px;border:1px solid #cbd8e3;border-radius:8px;resize:vertical;font:13px ui-monospace,monospace;color:#102f47}code{font-size:12px}#plot,#statplot{height:370px}.source{display:block;width:100%;text-align:left;margin-bottom:7px}.source[aria-pressed=true]{border-color:#146665;background:#e6f3f2}.warn{color:#a03422}.banners{border-bottom:1px solid #e3e9f0;padding:12px 18px;min-height:48px}.flow{font-size:12px;line-height:1.75}.pill{padding:3px 8px;border-radius:20px;background:#e3f1ef;color:#125c59}section[hidden]{display:none!important}label{font-weight:650}.small{font-size:12px}@media(max-width:750px){main{grid-template-columns:1fr;padding:10px}.nav,.panel{padding:10px}header{padding:12px}.table-wrap{max-height:260px}}
-
-:root{--navy:#111c2b;--ink:#142434;--line:#dce5ea;--accent:#17766a}
-body{background:radial-gradient(ellipse at 77% -18%,#cfe2e4 0%,#edf2f4 52%,#eaf0f2 100%);color:var(--ink)}
-header{background:#0b1420;border-bottom:1px solid #27394a;padding:18px clamp(16px,3.4vw,46px);font-weight:620}
-header strong{display:flex;align-items:center;gap:9px;color:#f0faf8;letter-spacing:.16em;font-weight:850}
-header strong i{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;color:#0b241d;background:linear-gradient(135deg,#adf3cc,#53bcaa);font-style:normal;letter-spacing:0;font-size:16px}
-header small{letter-spacing:.11em;display:flex;align-items:center;gap:9px}
-.live-dot{width:7px;height:7px;border-radius:50%;background:#7cd7b6;box-shadow:0 0 10px #7cd7b677}.version{padding:4px 6px;border-radius:5px;background:#233649;font-size:11px}
-main{max-width:1480px;grid-template-columns:235px minmax(0,1fr);gap:16px}
-aside{background:linear-gradient(170deg,#132335,#0c1724);color:#eaf2fa;border:1px solid #263a4d;padding:18px 14px;box-shadow:0 16px 35px #13243830}
-aside h2{margin:6px 0 10px;font-size:20px} aside h3{color:#dceffa;font-size:13px;margin-top:24px}aside .muted{color:#b0c1cf}
-aside .step{color:#8ee0c8;font-size:10px}.side-caption{font-size:9px;font-weight:750;letter-spacing:.14em;color:#88a9bc;margin:13px 0 7px}
-aside button.source{background:#18293a;color:#dceff5;border-color:#2b4555;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-aside button.source:hover{background:#214056}aside button.source[aria-pressed=true]{background:#163c3e;color:#c2f9e4;border-color:#337f72;box-shadow:inset 3px 0 #74daca}
-aside .card{background:#132b39;border-color:#294b5d;color:#bde4df;overflow-wrap:anywhere}
-.work{border:1px solid #d0dce2;box-shadow:0 14px 40px #26374316;background:#fcfefe}
-.statusline{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:11px 16px;color:#496374;border-bottom:1px solid #e5ecef;background:#f8fbfc;border-radius:14px 14px 0 0;font-size:12px}
-.statusline b{color:#172f40}.statusline button{font-size:11px;font-weight:700;padding:6px 9px;background:#fff}
-.nav{padding:8px 14px;gap:5px;background:#fff}.nav button{display:flex;align-items:center;gap:6px;border-color:transparent;font-weight:650;white-space:nowrap}.navnum{font:10px ui-monospace,monospace;color:#4c716e}
-.nav button[aria-selected=true]{background:#e3f3ee;border-color:#bdded4;color:#07574e}
-.panel{padding:19px}.step{color:var(--accent);font-size:10px;letter-spacing:.15em}h1{font-size:clamp(21px,3vw,29px);letter-spacing:-.04em}
-.banners{padding:9px 16px;font-size:12px;background:#f5f8fa;min-height:37px}.banners.warn{background:#fff0e8;color:#96391e}
-th{background:#edf4f6;color:#476577;font-size:11px;letter-spacing:.03em}
-tbody tr:nth-child(even){background:#f7fafb}tbody tr:hover{background:#e8f4f0}td{font-variant-numeric:tabular-nums}
-table{font-size:12px}.rowsearch{margin-left:auto;max-width:220px}.table-wrap{max-height:430px}
-textarea#query{background:#101d2a;color:#e0f4ef;border:1px solid #284054;line-height:1.65;min-height:175px}
-button.primary{background:var(--accent);border-color:var(--accent)}button.primary:hover{background:#125f55;color:#fff}
-button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #48ae95;outline-offset:2px}
-@media(max-width:750px){main{grid-template-columns:1fr}.rowsearch{margin-left:0}header small{margin-left:0}.nav{overflow-x:auto;flex-wrap:nowrap}.panel{padding:12px}}
+:root{color-scheme:light;--ink:#20242a;--muted:#505761;--line:#d4d7db;--paper:#fff;--accent:#234d9a;--accent-bg:#edf2fc}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:#f3f4f6;color:var(--ink);font:13px/1.45 "Segoe UI","Malgun Gothic",system-ui,sans-serif}
+header{height:44px;display:flex;align-items:center;gap:14px;padding:0 14px;background:#22252b;color:#edeef0;border-bottom:1px solid #1b1d22}
+header strong{display:flex;align-items:center;gap:8px;letter-spacing:.14em;font-size:16px;white-space:nowrap}
+header strong i{display:grid;place-items:center;width:22px;height:22px;background:#d7dbe2;color:#20242b;font:800 13px system-ui}
+header small{margin-left:auto;white-space:nowrap;color:#d5d8de}
+.version{display:inline-block;margin-left:4px;padding:1px 5px;border:1px solid #656a74}
+.live-dot,.navnum,.panel>.step,aside>.step,aside>p.muted:first-of-type{display:none}
+main{display:grid;grid-template-columns:clamp(158px,15vw,208px) minmax(0,1fr);min-height:calc(100vh - 44px);align-items:stretch}
+aside,.work,.panel{min-width:0}
+aside{padding:12px 9px;background:#eceef1;border-right:1px solid var(--line)}
+aside h2{margin:0 0 7px;padding:0 3px;font-size:14px}
+aside h3{margin:16px 3px 4px;font-size:12px}
+aside p{margin:0 3px 7px}
+.side-caption{margin-top:10px;font-size:10px;letter-spacing:.07em;color:var(--muted)}
+.work{background:#fafbfc;display:flex;flex-direction:column}
+.statusline{display:flex;justify-content:space-between;align-items:center;gap:6px;border-bottom:1px solid var(--line);padding:4px 10px;background:#f4f5f7;min-height:36px;font-size:12px}
+.nav{display:flex;gap:0;border-bottom:1px solid var(--line);background:#fff;overflow-x:auto}
+.nav button{border:0;border-bottom:2px solid transparent;padding:6px 12px;white-space:nowrap}
+.nav button[aria-selected=true]{color:var(--accent);border-bottom-color:var(--accent);background:var(--accent-bg);font-weight:700}
+.banners{padding:4px 10px;background:#f1f2f4;border-bottom:1px solid var(--line);min-height:26px;font-size:11px;overflow-wrap:anywhere}
+.banners.warn{background:#fff2ec;color:#852c16}
+.panel{padding:8px 10px 10px}
+section[hidden]{display:none!important}
+h1,h2,h3,p{margin:0 0 6px}h1{font-size:19px;letter-spacing:-.015em}
+button,input,textarea,select{font:inherit;border:1px solid #bfc4cb;background:var(--paper);color:var(--ink);border-radius:0;padding:4px 7px;min-height:27px;max-width:100%}
+button{cursor:pointer}button:hover{background:#e9edf3}button.primary{background:var(--accent);border-color:var(--accent);color:white;font-weight:650}button.primary:hover{background:#1a3974}button[disabled]{opacity:.55;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.bar{display:flex;flex-wrap:wrap;gap:5px 7px;align-items:center;margin:5px 0 6px}
+label{font-weight:650;max-width:100%}label select{max-width:min(260px,64vw)}
+.muted{color:var(--muted)}.small{font-size:12px}
+.card{border:1px solid var(--line);padding:7px 8px;background:#f3f4f6;margin:6px 0}.flow{font-size:11px;overflow-wrap:anywhere}
+button.source{width:100%;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:4px}
+.source[aria-pressed=true]{border-color:#a0b2d4;background:var(--accent-bg);color:#1b407e;box-shadow:inset 2px 0 var(--accent)}
+.rowsearch{margin-left:auto;width:min(188px,100%)}
+.table-wrap{overflow:auto;border:1px solid var(--line);background:#fff;max-height:max(120px,calc(100dvh - 365px))}
+#grid{max-height:max(156px,calc(100dvh - 205px))}
+.table-wrap:empty{display:none}
+table{border-collapse:separate;border-spacing:0;width:100%;font-size:12px;line-height:17px}
+th,td{padding:3px 8px;border-bottom:1px solid #e4e6e9;text-align:left;white-space:nowrap}
+th{position:sticky;top:0;z-index:1;background:#e8ebef;font-weight:650}
+tbody tr:nth-child(even){background:#f5f6f8}tbody tr:hover{background:#edf2fc}
+td{font-variant-numeric:tabular-nums}
+textarea{display:block;width:100%;min-height:105px;resize:vertical;font:13px/1.5 ui-monospace,Consolas,monospace}
+#query{background:#252930;color:#fafafa;height:clamp(108px,21vh,215px)}
+#plot{height:max(225px,calc(100dvh - 204px))}
+#statplot{height:max(225px,calc(100dvh - 351px))}
+@media(max-width:720px){
+header{height:auto;min-height:42px;flex-wrap:wrap;padding:6px 9px;gap:4px 10px}
+header small{font-size:10px}
+main{display:block;min-height:0}
+aside{border-right:0;border-bottom:1px solid var(--line);padding:5px 8px;display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+aside h2{font-size:12px;margin:0}aside :is(h3,p,.flow){display:none}
+#sources{display:flex;gap:4px;overflow-x:auto;max-width:100%}
+button.source{width:auto;margin:0;max-width:100%}
+#grid{max-height:max(195px,calc(100dvh - 268px))}
+.panel{padding:6px 8px}
+.rowsearch{margin-left:0}
+}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.3</b></small></header>
-<main><aside><p class="step">VIZLINK STUDIO / 01</p><h2>데이터 소스</h2><p class="muted small">소스를 고르고 결과 테이블을 만들어 분석에 연결합니다.</p><div id="sources"></div><p class="side-caption">LOCAL SESSION</p><button class="source" id="addSource">+ 수동 입력 / CSV</button><h3>사내 연결 예정</h3><p class="muted small">SQL 서버 · 분석 데이터셋 · DXP 변환<br>이 공개판에서는 연결하지 않습니다.</p><div class="card flow" id="lineage" aria-label="데이터 작업 이력"></div></aside>
+<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.4</b></small></header>
+<main><aside><p class="step">VIZLINK STUDIO / 01</p><h2>데이터 소스</h2><div id="sources"></div><p class="side-caption">LOCAL SESSION</p><button class="source" id="addSource">+ 수동 입력 / CSV</button><h3>사내 연결 예정</h3><p class="muted small">SQL 서버 · 분석 데이터셋 · DXP 변환<br>이 공개판에서는 연결하지 않습니다.</p><div class="card flow" id="lineage" aria-label="데이터 작업 이력"></div></aside>
 <div class="work"><div class="statusline"><span><b>분석 스튜디오</b> / <span id="datasetBadge">life_demo</span></span><button id="exportRecipe" title="현재 분석 조건을 JSON으로 저장">분석 설정 저장 ↓</button></div><nav class="nav" aria-label="분석 메뉴">
 <button data-tab="data"><span class="navnum">01</span> 데이터 테이블</button><button data-tab="sql"><span class="navnum">02</span> SQL 편집기</button><button data-tab="chart"><span class="navnum">03</span> 시각화</button><button data-tab="statistics"><span class="navnum">04</span> 통계 분석</button>
 </nav><div class="banners muted" id="notice" role="status" aria-live="polite">작업 환경 불러오는 중…</div>
@@ -4072,7 +4102,7 @@ function renderChart(){
   return {type:'scatter',mode:k==='lines'?'lines+markers':'markers',
    x:rows.map(r=>typeof r[xi]==='string'?label(r[xi]):r[xi]),y:rows.map(r=>typeof r[yi]==='number'?r[yi]:null),name,connectgaps:false};
  });
- Plotly.react('plot',traces,{margin:{l:55,r:24,t:14,b:68},paper_bgcolor:'#fff',plot_bgcolor:'#f6f9fc',colorway:['#007c70','#5966ba','#be6a4b','#437bb8','#c79630','#7d4f8d'],font:{color:'#304b60'},barmode:'overlay',xaxis:{title:{text:label(k==='histogram'?y:k==='box'?'그룹':x)}},yaxis:{title:{text:label(k==='histogram'?'빈도':y)}}},{responsive:true,displaylogo:false});
+ Plotly.react('plot',traces,{margin:{l:54,r:16,t:14,b:49},paper_bgcolor:'#fff',plot_bgcolor:'#f6f7f9',colorway:['#24509b','#965619','#764da1','#557492','#a24056','#555d68'],font:{color:'#30353d'},legend:{orientation:'h',y:1.0,yanchor:'bottom',maxheight:.27},barmode:'overlay',xaxis:{title:{text:label(k==='histogram'?y:k==='box'?'그룹':x)}},yaxis:{title:{text:label(k==='histogram'?'빈도':y)}}},{responsive:true,displaylogo:false});
  note(dataset.name+' · 원본 행 '+dataset.values.length+'건 · 빈 값 보간 없음');
 }
 $('drawChart').onclick=renderChart;
@@ -4121,7 +4151,7 @@ function stats(){
  const entries=[...group].map(([name,raw])=>({name,raw,d:describe(raw.map(x=>x.v))}));
  table($('statResult'),['그룹','n','평균','표본 표준편차','최솟값','Q1','중앙값','Q3','최댓값'],
  entries.map(({name,d})=>[name,d.n,d.m,d.sd,d.lo,d.p25,d.median,d.p75,d.hi]));
- Plotly.react('statplot',entries.map(e=>({type:'box',name:label(e.name),y:e.raw.map(x=>x.v),boxpoints:'outliers'})),{margin:{l:48,r:15,t:10,b:45},plot_bgcolor:'#f6f9fc',showlegend:false},{responsive:true,displaylogo:false});
+ Plotly.react('statplot',entries.map(e=>({type:'box',name:label(e.name),y:e.raw.map(x=>x.v),boxpoints:'outliers'})),{margin:{l:48,r:15,t:10,b:45},plot_bgcolor:'#f6f7f9',colorway:['#24509b','#965619'],showlegend:false},{responsive:true,displaylogo:false});
  if($('method').value==='welch'){
   try{
    if(entries.length!==2||entries.some(x=>x.d.n<2))throw Error('두 그룹에 각각 2개 이상의 값이 있어야 합니다.');
@@ -4145,7 +4175,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',filterGrid);
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.3',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.4',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
