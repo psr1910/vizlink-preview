@@ -250,8 +250,19 @@ aside.inputs{background:#f4f5f8}
 #boardRows{max-height:178px}
 @media(max-width:850px){#boardCards{grid-template-columns:1fr}.board-plot{height:280px}}
 .summary-empty{border:1px solid #dce2eb;background:#fff;padding:10px 12px;color:#4c607c}.source-examples{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.source-examples button{font-size:11px;padding:3px 6px}.inputs #manual input{width:100%;font-size:11px}.inputs #manual h2{font-size:12px}.inputs #manual textarea{min-height:92px;font-size:11px}.inputs #manual p{display:block}
+
+#multiPanel .multi-head{margin:7px 0 4px}
+#multiPanel .multi-head h2{font-size:15px}
+#multiForm{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px 8px;padding:7px 8px;border:1px solid #d6deec;background:white}
+#multiForm label{display:grid;gap:2px;font-size:11px;min-width:0;color:#415576}
+#multiForm label[hidden]{display:none!important}
+#multiForm select{width:100%}
+#multiForm .multi-actions{grid-column:1/-1;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+#multiGrid{max-height:235px}
+#multiHint{margin-top:5px}
+@media(max-width:740px){#multiForm{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.16</b></small></header>
+<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.17</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -314,7 +325,7 @@ aside.inputs{background:#f4f5f8}
   <div class="table-wrap" id="dxpRows"></div>
  </div>
 </section>
-<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
+<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
 </section>
 <section class="panel" id="sql" hidden><p class="step">02 / QUERY</p><h1>SQL 편집기</h1><p class="muted">현재 세션의 테이블에 읽기 쿼리를 실행합니다. Ctrl+Enter로 실행할 수 있어요.</p><div class="bar"><button id="rowsPreset">시험 행 조회</button><button id="groupPreset">조건별 집계</button></div><textarea id="query" aria-label="SQL 쿼리"></textarea><div class="bar"><button id="runSql" class="primary">SQL 실행</button><input id="resultName" aria-label="결과 테이블 이름" value="analysis_result"><button id="saveSql" disabled>결과를 테이블로 저장</button><span id="sqlInfo" class="muted"></span></div><div class="table-wrap" id="queryGrid"></div></section>
 <section class="panel" id="chart" hidden>
@@ -347,6 +358,22 @@ aside.inputs{background:#f4f5f8}
   <div id="projPreview" class="table-wrap"></div>
  </section>
 </div>
+<details class="advanced-shape" id="multiPanel">
+ <summary>여러 테이블 결합</summary>
+ <div class="work-head multi-head"><div><h2>여러 데이터 연결</h2><p class="muted small">원본은 유지하고, 결합 결과를 별도 분석용 테이블로 만듭니다.</p></div><button id="multiExample" type="button">결합 예제 준비</button></div>
+ <div id="multiForm">
+  <label>결합 방식 <select id="multiMode"><option value="append">행 합치기 · 같은 컬럼</option><option value="left">키로 연결 · 왼쪽 행 유지</option><option value="inner">키로 연결 · 일치 행만</option></select></label>
+  <label>왼쪽 테이블 <select id="multiLeft"></select></label>
+  <label>오른쪽 테이블 <select id="multiRight"></select></label>
+  <label class="multi-key" hidden>왼쪽 키 1 <select id="multiL1"></select></label>
+  <label class="multi-key" hidden>오른쪽 키 1 <select id="multiR1"></select></label>
+  <label class="multi-key" hidden>왼쪽 키 2 (선택) <select id="multiL2"></select></label>
+  <label class="multi-key" hidden>오른쪽 키 2 (선택) <select id="multiR2"></select></label>
+  <div class="multi-actions"><button class="primary" id="multiPreview" type="button">결과 미리보기</button><button id="multiApply" type="button" disabled>분석용 테이블 만들기</button><span id="multiStatus" class="muted small" role="status"></span></div>
+ </div>
+ <p class="muted small" id="multiHint">컬럼 이름과 호환되는 값 유형을 확인한 뒤 합칩니다. 출처를 표시합니다.</p>
+ <div id="multiGrid" class="table-wrap"></div>
+</details>
 <details class="advanced-shape"><summary>고급 변환 · 가로형 데이터 펼치기 / 열 역할 지정</summary><button id="wideExample">가로형 예제 불러오기</button>
 <div id="shapeForm"><label>원본 형식<select id="shapeMode"><option value="long">시간·측정값이 각각 한 열</option><option value="wide">시점마다 측정 열이 있음</option></select></label><label>샘플 ID 열<select id="shapeId"></select></label><label>시험 조건 열<select id="shapeGroup"></select></label>
 <label id="shapeTimeField">시간 열 (h)<select id="shapeTime"></select></label><label id="shapeValueField">측정값 열<select id="shapeValue"></select></label><label>단위 열<select id="shapeUnit"></select></label>
@@ -4272,7 +4299,7 @@ function show(tab){
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab||tab==='lifetime'&&el.dataset.tab==='statistics'));
  for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime','home','manualPanel','board'])$(name).hidden=name!==tab;
  if(tab==='chart')renderChart();
- if(tab==='shape')pickShape();
+ if(tab==='shape'){pickShape();setupMulti();}
  if(tab==='statistics')stats();
  if(tab==='lifetime')prepareKm();
  if(tab==='board')boardRender();
@@ -4313,7 +4340,7 @@ function choose(name){
  select('cx',cols,cols.includes('time_h')?'time_h':'period');select('cy',numeric,'value');select('cg',['',...cols],cols.includes('condition')?'condition':'group');
  select('sy',numeric,'value');select('sg',['',...cols],cols.includes('condition')?'condition':'group');
  updateQuick('dataQuick','dataQuickGo','dataQuickInfo',profileOf(cols,dataset.values));
- if(active==='chart')renderChart();if(active==='statistics')stats();if(active==='shape')pickShape();if(active==='lifetime')prepareKm();
+ if(active==='chart')renderChart();if(active==='statistics')stats();if(active==='shape'){pickShape();setupMulti();}if(active==='lifetime')prepareKm();
 }
 function parse(input){
  const s=input.replace(/^\uFEFF/,'').trimEnd(), sep=s.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
@@ -4414,7 +4441,8 @@ function renderChart(){
  const panels=new Map(), rowIndex=new Map(dataset.values.map((r,i)=>[r,i]));
  for(const r of dataset.values){
   const group=gi<0?'전체':String(r[gi]??NIL);
-  const tag=k==='lines'&&si>=0?JSON.stringify([group,testi<0?null:r[testi],r[si]]):group;
+  const srci=dataset.combineTag?dataset.columns.indexOf(dataset.combineTag):dataset.columns.indexOf('viz_source');
+  const tag=k==='lines'&&si>=0?JSON.stringify([group,testi<0?null:r[testi],srci<0?null:r[srci],r[si]]):group;
   if(!panels.has(tag))panels.set(tag,[]);panels.get(tag).push(r);
  }
  if(panels.size>120){Plotly.purge('plot');return note('그래프 시리즈가 120개를 넘습니다. SQL에서 조건·샘플을 좁혀 주세요.',true);}
@@ -4511,7 +4539,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',()=>{gridPage=0;filterGrid();});
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.16',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.17',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value,aggregation:$('aggregation').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -5183,7 +5211,7 @@ function runQuick(task,profile){
   runKm();return;
  }
  $('ct').value=task==='distribution'?'violin':task==='heat'?'heatmap':'lines';
- if(profile.x)$('cx').value=profile.x;$('cy').value=profile.y;$('cg').value=profile.group;
+ if(profile.x)$('cx').value=profile.x;$('cy').value=profile.y;$('cg').value=task==='trend'&&dataset.combineTag?dataset.combineTag:profile.group;
  show('chart');if(task==='compare')showDock('compare');
 }
 $('dataQuick').onchange=()=>$('dataQuickGo').disabled=!$('dataQuick').value;
@@ -5323,6 +5351,122 @@ $('pinChart').onclick=()=>{
 };
 $('boardBack').onclick=()=>show('chart');
 $('boardClear').onclick=()=>boardApply(null);
+
+let multiDraft=null;
+function resetMulti(){
+ multiDraft=null;$('multiApply').disabled=true;$('multiStatus').textContent='';$('multiGrid').replaceChildren();
+}
+function openMulti(usePanel=true){
+ show('shape');
+ if(usePanel){$('multiPanel').open=true;$('multiPanel').scrollIntoView({block:'nearest'});}
+}
+function setupMulti(){
+ const names=[...objects.keys()], oldL=$('multiLeft').value, oldR=$('multiRight').value;
+ select('multiLeft',['',...names],oldL&&names.includes(oldL)?oldL:dataset.name);
+ select('multiRight',['',...names],oldR&&names.includes(oldR)?oldR:'');
+ multiKeys();
+}
+function multiKeys(){
+ const L=objects.get($('multiLeft').value),R=objects.get($('multiRight').value);
+ const shared=['sample_id','request_no','test_id','id'].find(k=>L?.columns.includes(k)&&R?.columns.includes(k))??'';
+ for(const [id,d] of [['multiL1',L],['multiR1',R],['multiL2',L],['multiR2',R]]){
+  const prev=$(id).value,cs=d?.columns??[];
+  select(id,['',...cs],cs.includes(prev)?prev:id.endsWith('1')?shared:'');
+ }
+ resetMulti();
+}
+function multiModeChange(){
+ const append=$('multiMode').value==='append';for(const e of document.querySelectorAll('.multi-key'))e.hidden=append;
+ $('multiHint').textContent=append?'왼쪽 컬럼 순서로 합치고 출처를 붙입니다. 컬럼 이름이나 값 유형이 다르면 중단합니다.':'같은 값과 형식의 키만 연결합니다. 오른쪽 키가 중복되면 행 뻥튀기를 막기 위해 중단합니다.';
+ resetMulti();
+}
+function uniqueCol(cols,base){
+ const used=new Set(cols.map(c=>c.toLowerCase()));let n=base,i=1;
+ while(used.has(n.toLowerCase()))n=base+'_'+(++i);
+ return n;
+}
+const kindOf=vals=>new Set(vals.filter(x=>x!=null).map(x=>typeof x));
+function compatible(a,b){return !a.size||!b.size||a.size===1&&b.size===1&&[...a][0]===[...b][0];}
+function mergeMarks(L,R){
+ const a=schemaMarks(L),b=schemaMarks(R);
+ const union=(x,y)=>[...new Set([...x,...y])].slice(0,2);
+ return {units:union(a.units,b.units),metrics:union(a.metrics,b.metrics),censoredSchema:a.censoredSchema||b.censoredSchema};
+}
+function lineageCols(c,list){for(const n of list)c.push(uniqueCol(c,n));}
+function appendMulti(L,R){
+ const cols=[...L.columns], ri=cols.map(c=>R.columns.indexOf(c));
+ if(ri.some(i=>i<0)||cols.length!==R.columns.length)throw Error('행 합치기는 같은 이름의 컬럼 세트가 필요합니다. 컬럼 선택 또는 구조화로 먼저 맞춰 주세요.');
+ for(const [i,k] of ri.entries())if(!compatible(kindOf(L.values.map(r=>r[i])),kindOf(R.values.map(r=>r[k]))))throw Error('값 유형이 다른 컬럼: '+cols[i]);
+ if(L.values.length+R.values.length>5000||cols.length+2>50)throw Error('결합 결과가 5,000행 또는 50컬럼을 초과합니다.');
+ const tag=uniqueCol(cols,'viz_source');cols.push(tag);const ref=uniqueCol(cols,'viz_source_row');cols.push(ref);
+ const rows=[...L.values.map((r,i)=>[...r,L.name,i+1]),...R.values.map((r,i)=>[...ri.map(k=>r[k]),R.name,i+1])];
+ return {cols,rows,tag,marks:mergeMarks(L,R),description:L.values.length+'행 + '+R.values.length+'행 → '+rows.length+'행. '+tag+'에 출처를 표시합니다.'};
+}
+function joinMulti(L,R,mode){
+ const lk=[$('multiL1').value,$('multiL2').value],rk=[$('multiR1').value,$('multiR2').value];
+ if(!lk[0]||!rk[0]||Boolean(lk[1])!==Boolean(rk[1])||lk[0]===lk[1]||rk[0]===rk[1])throw Error('양쪽에 같은 개수의 서로 다른 키 컬럼을 지정하세요.');
+ const li=lk.filter(Boolean).map(c=>L.columns.indexOf(c)),ri=rk.filter(Boolean).map(c=>R.columns.indexOf(c));
+ if([...li,...ri].some(i=>i<0))throw Error('키 컬럼을 다시 확인하세요.');
+ for(let i=0;i<li.length;i++)if(!compatible(kindOf(L.values.map(row=>row[li[i]])),kindOf(R.values.map(row=>row[ri[i]]))))throw Error('키 값 유형이 다릅니다. 숫자·텍스트 키는 자동 변환하지 않습니다.');
+ const key=(r,indices)=>{const v=indices.map(i=>r[i]);return v.some(x=>x==null||typeof x==='string'&&!x.trim())?null:JSON.stringify(v);};
+ const index=new Map();let dup=0,rightNull=0;
+ R.values.forEach((r,i)=>{const k=key(r,ri);if(k===null)rightNull++;else if(index.has(k))dup++;else index.set(k,[r,i]);});
+ if(dup)throw Error('오른쪽에 중복 키 행 '+dup+'개가 있습니다. 유일한 기준 테이블을 사용하거나 키 2를 더 지정하세요.');
+ const extra=R.columns.map((_,i)=>i).filter(i=>!ri.includes(i)),cols=[...L.columns];
+ for(const i of extra){
+  const n=R.columns[i], collision=cols.some(c=>c.toLowerCase()===n.toLowerCase());
+  cols.push(uniqueCol(cols,collision?'우측_'+n.slice(0,72):n));
+ }
+ lineageCols(cols,['viz_left_row','viz_right_row','viz_match']);
+ if(cols.length>50)throw Error('결합 결과가 50컬럼을 초과합니다. 기준 테이블에서 필요한 컬럼만 선택하세요.');
+ const rows=[],seen=new Set();let matched=0,unmatched=0,leftNull=0;
+ L.values.forEach((l,i)=>{
+  const k=key(l,li);if(k===null)leftNull++;
+  const found=k===null?null:index.get(k);
+  if(found){matched++;seen.add(k);rows.push([...l,...extra.map(j=>found[0][j]),i+1,found[1]+1,'MATCH']);}
+  else {unmatched++;if(mode==='left')rows.push([...l,...extra.map(()=>null),i+1,null,k===null?'KEY_MISSING':'NO_MATCH']);}
+ });
+ if(rows.length>5000)throw Error('결합 결과가 5,000행을 초과합니다.');
+ return {cols,rows,tag:null,marks:schemaMarks(L),description:'일치 '+matched+'행 · 왼쪽 불일치 '+unmatched+'행(빈 키 '+leftNull+') · 오른쪽 미사용 '+(index.size-seen.size+rightNull)+'행(빈 키 '+rightNull+') · 결과 '+rows.length+'행'};
+}
+$('multiMode').onchange=multiModeChange;
+for(const id of ['multiLeft','multiRight'])$(id).onchange=multiKeys;
+for(const id of ['multiL1','multiR1','multiL2','multiR2'])$(id).onchange=resetMulti;
+$('multiPreview').onclick=()=>{
+ resetMulti();
+ try{
+  const L=objects.get($('multiLeft').value),R=objects.get($('multiRight').value),mode=$('multiMode').value;
+  if(!L||!R||L===R)throw Error('서로 다른 두 테이블을 선택하세요.');
+  const out=mode==='append'?appendMulti(L,R):joinMulti(L,R,mode);
+  multiDraft={...out,mode,left:L.name,right:R.name};
+  $('multiStatus').textContent=out.description;
+  if(out.rows.length)table($('multiGrid'),out.cols,out.rows,16);
+  $('multiApply').disabled=!out.rows.length;note(out.description);
+ }catch(e){$('multiStatus').textContent=e.message;note(e.message,true);}
+};
+$('multiApply').onclick=()=>{
+ if(!multiDraft)return;
+ const d=multiDraft;
+ if(objects.size>=12)return note('세션 테이블이 12개에 도달했습니다.',true);
+ const base=d.left.slice(0,27)+(d.mode==='append'?'_union':'_join');let name=base,i=1;
+ while(objects.has(name))name=base+'_'+(++i);
+ put(name,d.cols,d.rows,'테이블 결합 · '+d.left+' + '+d.right,{columns:d.cols,values:d.rows,marks:d.marks});
+ dataset.combineTag=d.tag;
+ showSourceSummary();note(name+' · '+d.description+' · 원본 테이블은 그대로입니다.');
+};
+$('multiExample').onclick=()=>{
+ const cs=['sample_id','condition','time_h','value','metric','unit'];
+ const specs=[
+ ['measure_run_a',cs,[['S01','기준',0,20,'처리 시간','분'],['S01','기준',100,19,'처리 시간','분'],['S02','비교',100,null,'처리 시간','분']]],
+ ['measure_run_b',cs,[['S01','기준',0,23,'처리 시간','분'],['S01','기준',100,21,'처리 시간','분']]],
+ ['sample_catalog',['sample_id','설비','로트'],[['S01','M01','L04'],['S03','M02','L05']]]
+ ];
+ if(objects.size+specs.filter(x=>!objects.has(x[0])).length>12)return note('예제 로딩은 세션의 테이블 한도를 초과합니다.',true);
+ for(const [n,c,r] of specs)if(!objects.has(n))put(n,c,r,'여러 테이블 결합 · 합성 예제');
+ choose('measure_run_a');$('multiLeft').value='measure_run_a';$('multiRight').value='measure_run_b';$('multiMode').value='append';multiKeys();multiModeChange();
+ note('예제를 준비했습니다. 행 합치기는 두 측정 테이블, 키 연결은 sample_catalog를 오른쪽에 선택하세요.');
+};
+$('openMulti').onclick=()=>openMulti();
 
 const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
 show('results');note('왼쪽에서 데이터를 불러오면 요약이 여기에 표시됩니다.');
