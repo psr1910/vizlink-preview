@@ -462,8 +462,91 @@ details > summary{cursor:pointer}button,summary{touch-action:manipulation}
  #vzx{margin-top:4px;padding-top:4px}
  #plot{height:clamp(327px,calc(100dvh - 375px),740px)}
 }
+</style><style id="vzl-dimensions-22">
+/* Workbench dimensions: paired controls share a baseline; utilities stay compact. */
+:root{--vzl-control:30px;--vzl-compact:26px;--vzl-gutter:16px;--vzl-gap:8px;--vzl-surface-inset:10px}
+body>header .vzl-project-tools button{height:30px}
+.vzl-ws-toolbar button,.statusline .actions button,.nav button{box-sizing:border-box}
+.vzl-ws-toolbar button,.statusline .actions button{min-height:var(--vzl-compact);line-height:16px}
+.vzl-ws-dialog-actions>button{min-height:var(--vzl-control);min-width:64px}
+.statusline,.nav{padding-inline:var(--vzl-gutter)}
+.statusline>span:first-child{min-width:0;overflow-wrap:anywhere}
+.work>.panel,#chart{padding-inline:var(--vzl-gutter)}
+.work>.panel,.work-head>div,.result-header>div,.result-toolbar>div,.proj-head>div,.rel-heading>*,.dock-head>*{min-width:0}
+.work-head h1,.result-header h1,#chart .work-head h1,.work>.panel>h1{line-height:1.24;font-size:23px}
+.work-head,.result-header,.result-toolbar,.proj-head,.rel-heading,.statusline,.analysis-dock .dock-head{column-gap:var(--vzl-gap)}
+main :is(button,input,select,textarea){max-width:100%}
+main :is(input,select,textarea){min-width:0}
+main :is(input,select,textarea):not([type=checkbox],[type=radio]){border-radius:0}
+main :is(.bar,.actions,.dxp-box,.quick-row,.km-settings,.vt-actions,.vzp-actions,.multi-actions,.work-head,.result-toolbar) button:not(.source),main :is(.bar,.dxp-box,.quick-row,.km-settings) :is(select,input:not([type=checkbox],[type=radio])){
+ min-height:var(--vzl-control);margin-block:0
+}
+.statusline .actions>button{min-height:var(--vzl-compact)}
+#evalForm :is(input,select,button),.input-sub>.source{min-height:var(--vzl-control)}
+.input-sub>.source{width:100%;min-height:32px;box-sizing:border-box;line-height:16px}
+.source-examples{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+.source-examples button{min-height:var(--vzl-compact);margin:0}
+#manual,#vzlExcelBox{padding:var(--vzl-surface-inset);box-sizing:border-box;min-width:0;border:1px solid var(--vl-line)}
+#manual .bar{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;margin-block:7px}
+#manual :is(input,textarea,button),#vzlExcelBox :is(input,select,button){width:100%;min-height:var(--vzl-control);margin-inline:0;box-sizing:border-box}
+#manual textarea{display:block;min-height:86px;margin-bottom:7px}
+#vzlExcelBox label{margin-block:6px}
+#evalForm label,.rel-keys label,#multiForm label,#shapeForm label,#vzpEditor label,.st20-inputs label,.km-settings label{min-width:0}
+#multiForm,#shapeForm,#vzpEditor{column-gap:var(--vzl-gap);row-gap:7px;align-items:end}
+#multiForm :is(select,input),#shapeForm :is(select,input),#vzpEditor :is(select,input),.rel-keys select,.st20-inputs :is(input,select),.km-settings :is(input,select),.vt-rule :is(select,input){width:100%;max-width:100%;box-sizing:border-box;min-height:var(--vzl-control);margin:0}
+#vzpEditor select[multiple]{min-height:86px}
+.vt-rule{align-items:end;column-gap:var(--vzl-gap)}
+.vt-rule button,.st20-inputs>button,.st20-methods select{min-height:var(--vzl-control);margin:0}
+.st20-inputs>button{align-self:end}
+.st20-methods select{min-width:min(232px,100%)}
+.st20-methods label,.st20-metrics>div,.st20-tables>section,.st20-plots>section,.board-panel,.rel-surface{min-width:0}
+.st20-metrics>div{align-content:start}
+#gridPager{column-gap:var(--vzl-gap);flex-wrap:wrap}
+#gridPager :is(select,button){min-height:var(--vzl-compact)}
+#rowSearch,#projFind{min-height:var(--vzl-control)}
+#chart .rail>div,.result-summary>div{overflow-wrap:anywhere}
+#chart .rail>div{min-height:30px;align-items:center}
+.workspace-tools :is(select,button),.analysis-dock .dock-head button{min-height:var(--vzl-compact);margin-block:0}
+.workspace-tools .toolset{max-width:100%;flex-wrap:wrap}
+#inspector{min-width:0}
+#inspector :is(select,input:not([type=checkbox])){width:100%;max-width:100%;box-sizing:border-box;min-height:var(--vzl-compact);margin:0}
+#inspector>label:has(#cg),#inspector>label:has(#ct){grid-column:1/-1}
+#inspector :is(#drawChart,#vzxApply,#vzxReset){min-height:var(--vzl-compact)}
+#vzx .vzx-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px}
+#vzx :is(label:not(.vzx-scope),select,input:not([type=checkbox])){min-width:0}
+@media(max-width:940px){:root{--vzl-gutter:12px}}
+@media(max-width:720px){
+ :root{--vzl-gutter:10px;--vzl-gap:6px}
+ .work-head h1,.result-header h1,#chart .work-head h1,.work>.panel>h1{font-size:21px}
+ .work-head .actions,.statusline .actions,.dock-controls{max-width:100%}
+ .canvas:not(.no-inspector){grid-template-columns:minmax(0,1fr)}
+ .inspector>*{min-width:0}
+ .km-settings{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .km-settings :is(select,button){min-width:0;max-width:100%}
+}
+@media(max-width:430px){
+ .result-summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .result-summary>div:nth-child(n+3){border-top:1px solid var(--vl-line)}
+ .result-summary>div:nth-child(3){border-left:0}
+ #multiForm,#shapeForm,#vzpEditor{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #chart .rail>div{align-items:flex-start}
+ #dxpReview>.dxp-box{display:grid;grid-template-columns:minmax(0,1fr)}
+}
+/* Grid labels explicitly respect the app's method/series visibility flags. */
+#statistics .st20-inputs [hidden],#inspector [hidden]{display:none!important}
+.st20-inputs{grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+@media(max-width:1100px){.st20-inputs{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){.st20-inputs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:530px){.st20-inputs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#inspector :is(select,input:not([type=checkbox])){height:var(--vzl-compact)}
+@media(max-width:900px){
+ #chart .canvas:not(.no-inspector){grid-template-columns:minmax(0,1fr)}
+ #inspector:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:4px 8px;border-left:0;border-top:1px solid var(--vl-line)}
+ #inspector>label{margin:0;gap:2px}
+ #inspector>:is(h2,p,button,#vzx){grid-column:1/-1}
+}
 </style></head><body>
-<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><div class="vzl-project-tools" role="group" aria-label="프로젝트 파일"><button id="vzl-workspace-project-open" title="이 기기에 저장한 프로젝트 파일 열기" type="button">프로젝트 열기</button><input id="vzl-workspace-project-file" type="file" accept=".json,application/json" hidden><button id="vzl-workspace-project-save" title="모든 작업공간을 이 기기에 파일로 저장 · 합성 데이터 전용 · DRM 없음" type="button">프로젝트 저장</button></div><small class="vzl-header-build"><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.21</b></small></header>
+<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><div class="vzl-project-tools" role="group" aria-label="프로젝트 파일"><button id="vzl-workspace-project-open" title="이 기기에 저장한 프로젝트 파일 열기" type="button">프로젝트 열기</button><input id="vzl-workspace-project-file" type="file" accept=".json,application/json" hidden><button id="vzl-workspace-project-save" title="모든 작업공간을 이 기기에 파일로 저장 · 합성 데이터 전용 · DRM 없음" type="button">프로젝트 저장</button></div><small class="vzl-header-build"><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.22</b></small></header>
 
 <div id="vzl-workspace-shell" hidden>
  <div id="vzl-workspace-strip">
