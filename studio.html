@@ -192,8 +192,14 @@ aside.inputs{background:#f4f5f8}
 #dxpRows{max-height:clamp(140px,calc(100dvh - 405px),460px)}
 #dxpSource{margin-top:4px}
 #dxpChart{background:#e9eefb;border-color:#abbde8;color:#25468c}
+
+#evalGrid .request-id{font-weight:700;color:#21498e;font-variant-numeric:tabular-nums}
+#evalGrid th,#evalGrid td{padding:5px 9px}
+#evalGrid td:nth-last-child(2){text-align:right}
+#evalGrid .result-open{padding:3px 8px;min-height:25px;color:#2346a7;border-color:#a9bad8;font-weight:650}
+.result-caption{margin:7px 2px 0;color:#556176;font-size:11px}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.9</b></small></header>
+<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.10</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -228,10 +234,11 @@ aside.inputs{background:#f4f5f8}
  </div>
  <div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
  <div class="result-sheet">
-  <div class="result-toolbar"><div><h2>조회 결과</h2><p id="evalCriteria" class="muted small"></p></div><button class="primary" id="evalOpen" disabled>데이터 테이블 열기 <span aria-hidden="true">↗</span></button></div>
+  <div class="result-toolbar"><div><h2>의뢰 요약</h2><p id="evalCriteria" class="muted small"></p></div><button class="primary" id="evalOpen" disabled>전체 테이블 열기 <span aria-hidden="true">↗</span></button></div>
   <p id="evalEmpty" class="muted" hidden></p>
   <div class="table-wrap" id="evalGrid"></div>
  </div>
+ <p class="result-caption">의뢰당 한 줄만 표시합니다. 시점별 측정값과 원본 참조는 데이터 테이블에서 확인합니다.</p>
 </section>
 <section class="panel" id="dxp" hidden aria-labelledby="dxpTitle">
  <div class="work-head"><div><p class="kicker">VIZLINK / IMPORT</p><h1 id="dxpTitle">DXP 변환 결과 가져오기</h1></div><button id="dxpExample" type="button">합성 변환 예제 열기</button></div>
@@ -4405,7 +4412,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',filterGrid);
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.9',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.10',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -4540,23 +4547,52 @@ function findEvaluation(){
   $('evalRows').textContent=rows.length;
   $('evalMissing').textContent=rows.filter(r=>r[7]==null).length;
   if(!rows.length){$('evalEmpty').textContent='일치하는 예제 의뢰가 없습니다. 의뢰번호나 기간을 확인하세요.';$('evalEmpty').hidden=false;return note('조회 결과 0행 · 이전 결과는 표시하지 않습니다.');}
-  table($('evalGrid'),demoHeads,rows);
-  evaluation={rows,kind,number:f.number,searchId:++findRun};$('evalOpen').disabled=false;
-  note('예제 조회 완료 · '+rows.length+'행');
+  const groups=requestGroups(rows);
+  evaluation={rows,groups,kind,number:f.number,searchId:++findRun};renderRequestSummary(groups);$('evalOpen').disabled=false;
+  note('예제 조회 완료 · '+groups.length+'개 의뢰 · 상세 측정 행 '+rows.length+'건');
  }catch(e){$('evalEmpty').textContent=e.message;$('evalEmpty').hidden=false;note(e.message,true);}
 }
 $('evalForm').onsubmit=e=>{e.preventDefault();findEvaluation();};
-$('evalOpen').onclick=()=>{
+function requestGroups(rows){
+ const m=new Map();
+ for(const r of rows){
+  const key=JSON.stringify([r[0],r[1]]);if(!m.has(key))m.set(key,[]);
+  m.get(key).push(r);
+ }
+ return [...m.values()].sort((a,b)=>b[0][1].localeCompare(a[0][1])||a[0][0].localeCompare(b[0][0]));
+}
+function renderRequestSummary(groups){
+ const root=$('evalGrid'),t=document.createElement('table'),h=t.createTHead().insertRow(), b=t.createTBody();
+ for(const s of ['의뢰번호','접수일','측정 항목','샘플','경과 범위','측정값 있음 / 기록','값 없음','']){
+  const th=document.createElement('th');th.scope='col';th.textContent=s||'상세';h.append(th);
+ }
+ groups.forEach((rows,i)=>{
+  const r=b.insertRow(), observed=rows.filter(x=>x[7]!=null).length, hours=rows.map(x=>x[4]).filter(finite), lo=Math.min(...hours), hi=Math.max(...hours);
+  const span=hours.length?(lo===hi?fmt(lo):fmt(lo)+'–'+fmt(hi))+' h':'—';
+  const metrics=[...new Set(rows.map(x=>x[5]))];
+  const fields=[rows[0][0],rows[0][1],metrics.slice(0,2).join(', ')+(metrics.length>2?' 외 '+(metrics.length-2)+'개':''),new Set(rows.map(x=>x[2])).size,span,observed+' / '+rows.length,rows.length-observed];
+  fields.forEach((v,j)=>{const c=r.insertCell();c.textContent=v;if(j===0)c.className='request-id';});
+  const btn=document.createElement('button');btn.type='button';btn.className='result-open';btn.textContent='테이블 열기 →';btn.setAttribute('aria-label',rows[0][0]+' 데이터 테이블 열기');btn.onclick=()=>openEvaluationRows(i);
+  r.insertCell().append(btn);
+ });
+ root.replaceChildren(t);
+}
+function openEvaluationRows(groupIndex=null){
  if(!evaluation)return;
- const {rows,kind,number,searchId}=evaluation;
- const n='eval_'+searchId;
+ const {kind,searchId,groups}=evaluation;
+ const match=groupIndex===null?null:groups[groupIndex];if(groupIndex!==null&&!match)return;
+ const rows=match??evaluation.rows, number=match?match[0][0]:evaluation.number;
+ const n='eval_'+searchId+(match?'_r'+(groupIndex+1):'');
  if(!objects.has(n)){
   if(objects.size>=12)return note('세션 테이블 한도(12개)에 도달했습니다.',true);
   const resultRows=rows.map(r=>{const item=[...r];item[2]=r[0]+'/'+r[2];return item;});
-  put(n,demoFields,resultRows,'예제 조회 · '+kind+(number?' · '+number:''));
+  put(n,demoFields,resultRows,'예제 조회 · '+kind+(number?' · '+number:' · 전체 결과'));
  }else choose(n);
  $('ct').value='lines';show('data');
-};
+ note((number||'전체 의뢰')+' · 원본 측정 행 '+rows.length+'건');
+}
+$('evalOpen').onclick=()=>openEvaluationRows();
+
 $('sqlDiagnostics').onclick=()=>show('sql');
 
 let markRows=null, graphMode='zoom', dockActive='rows', graphDrawVersion=0;
