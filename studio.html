@@ -25,7 +25,8 @@ html[data-vzl-mode=frame] main{min-height:100dvh}
 .vzl-ws-scope{margin-left:auto;color:#566787;font-size:10px;white-space:nowrap}
 #vzl-workspace-panes{position:relative;flex:1 1 0;min-height:0;background:#fff}
 #vzl-workspace-panes iframe{border:0;width:100%;height:100%;display:block}
-#vzl-workspace-loading{position:absolute;inset:0;display:grid;place-content:center;color:#4c6284;pointer-events:none}
+#vzl-workspace-loading{position:absolute;inset:0;display:grid;place-content:center;color:#4c6284;pointer-events:none;z-index:2;background:#f6f7f9}
+#vzl-workspace-loading:not([hidden])~iframe{visibility:hidden;pointer-events:none}
 #vzl-workspace-panes iframe.vzl-project-stage{position:absolute;inset:0;visibility:hidden;pointer-events:none}
 html:not([data-vzl-mode=shell]) .vzl-project-tools{display:none}
 html[data-vzl-mode=shell] body>header{flex-wrap:nowrap}
@@ -546,7 +547,7 @@ main :is(.bar,.actions,.dxp-box,.quick-row,.km-settings,.vt-actions,.vzp-actions
  #inspector>:is(h2,p,button,#vzx){grid-column:1/-1}
 }
 </style></head><body>
-<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><div class="vzl-project-tools" role="group" aria-label="프로젝트 파일"><button id="vzl-workspace-project-open" title="이 기기에 저장한 프로젝트 파일 열기" type="button">프로젝트 열기</button><input id="vzl-workspace-project-file" type="file" accept=".json,application/json" hidden><button id="vzl-workspace-project-save" title="모든 작업공간을 이 기기에 파일로 저장 · 합성 데이터 전용 · DRM 없음" type="button">프로젝트 저장</button></div><small class="vzl-header-build"><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.22</b></small></header>
+<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><div class="vzl-project-tools" role="group" aria-label="프로젝트 파일"><button id="vzl-workspace-project-open" title="이 기기에 저장한 프로젝트 파일 열기" type="button">프로젝트 열기</button><input id="vzl-workspace-project-file" type="file" accept=".json,application/json" hidden><button id="vzl-workspace-project-save" title="모든 작업공간을 이 기기에 파일로 저장 · 합성 데이터 전용 · DRM 없음" type="button">프로젝트 저장</button></div><small class="vzl-header-build"><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.23</b></small></header>
 
 <div id="vzl-workspace-shell" hidden>
  <div id="vzl-workspace-strip">
@@ -609,10 +610,10 @@ main :is(.bar,.actions,.dxp-box,.quick-row,.km-settings,.vt-actions,.vzp-actions
 <details class="diagnostics"><summary>고급 · 진단</summary><button id="sqlDiagnostics" data-requires-table disabled type="button">로컬 SQL 확인</button></details>
 </aside>
 
-<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results"><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h10v8H3zM5 9l2-2 2 1 2-2"/></svg></span>요약</button>
+<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">요약</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results" aria-selected="true"><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h10v8H3zM5 9l2-2 2 1 2-2"/></svg></span>요약</button>
 <button data-tab="data" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12v10H2zM2 6h12M6 6v7"/></svg></span><span class="navnum">01</span> 전체 테이블</button><button data-tab="shape" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h12l-5 5v4l-2 1V8z"/></svg></span>데이터 구조화</button><button data-tab="chart" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 2v11h12M4 10l3-4 3 2 4-5"/></svg></span><span class="navnum">03</span> 시각화</button><button data-tab="board" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h5v10H2zM9 3h5v4H9zM9 9h5v4H9z"/></svg></span>비교 보드</button><button data-tab="statistics" data-requires-table disabled><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" focusable="false" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h12M3 10c2 0 2-6 5-6s3 6 5 6"/></svg></span><span class="navnum">04</span> 통계 분석</button>
 <button data-tab="relationships"><span class="vl-icon" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M1.5 2.5h4v4h-4zM10.5 9.5h4v4h-4zM5.5 4.5H9v7h1.5"/></svg></span>테이블 관계</button>
-</nav><div class="banners muted" id="notice" role="status" aria-live="polite">작업 환경 불러오는 중…</div>
+</nav><div class="banners muted" id="notice" role="status" aria-live="polite">왼쪽에서 데이터를 불러오면 요약이 여기에 표시됩니다.</div>
 <section class="panel" id="home" hidden>
  <div class="entry-hero"><p class="kicker">VIZLINK / DATA WORKSPACE</p><h1>데이터 연결</h1><p>데이터를 불러온 다음 요약과 전체 테이블을 확인할 수 있습니다. 추천 분석은 원하는 경우에만 사용하세요.</p></div>
  <div class="entry-actions">
@@ -623,7 +624,7 @@ main :is(.bar,.actions,.dxp-box,.quick-row,.km-settings,.vt-actions,.vzp-actions
  </div>
  <div class="entry-examples"><span class="muted">예제부터 보기</span> <button id="homeOps">업무 데이터</button> <button id="homeLife">신뢰성 측정 데이터</button></div>
 </section>
-<section class="panel" id="manualPanel" hidden><div class="work-head"><h1>파일 · 수동 입력</h1></div></section><section class="panel" id="results" hidden aria-labelledby="resultsTitle">
+<section class="panel" id="manualPanel" hidden><div class="work-head"><h1>파일 · 수동 입력</h1></div></section><section class="panel" id="results" aria-labelledby="resultsTitle">
  <div class="result-header">
   <div><p class="kicker">02 / WORKSPACE</p><h1 id="resultsTitle">데이터 요약</h1><p id="evalSubtitle" class="muted">왼쪽에서 데이터를 불러오세요.</p></div>
   <span class="synthetic-tag" id="summaryType">데이터 없음</span>
@@ -648,7 +649,7 @@ main :is(.bar,.actions,.dxp-box,.quick-row,.km-settings,.vt-actions,.vzp-actions
   <div class="table-wrap" id="dxpRows"></div>
  </div>
 </section>
-<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button type="button" id="relOpen">테이블 관계</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">원본 전체 CSV</button><button type="button" data-requires-table disabled id="vzlExcelExport" title="합성 검수용 일반 XLSX 저장 · DRM 미적용">원본 XLSX</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="rel-table-tools" id="relTableTools" hidden><span id="relTableState"></span><label><input id="relFilter" type="checkbox"> 연결 선택 행만</label><button id="relDataClear" type="button">선택 해제</button><span class="muted">화면에만 적용 · 원본 CSV는 전체 행</span></div>
+<section class="panel" id="data" hidden><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button type="button" id="relOpen">테이블 관계</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">원본 전체 CSV</button><button type="button" data-requires-table disabled id="vzlExcelExport" title="합성 검수용 일반 XLSX 저장 · DRM 미적용">원본 XLSX</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="rel-table-tools" id="relTableTools" hidden><span id="relTableState"></span><label><input id="relFilter" type="checkbox"> 연결 선택 행만</label><button id="relDataClear" type="button">선택 해제</button><span class="muted">화면에만 적용 · 원본 CSV는 전체 행</span></div>
 <details id="vtSheet"><summary>컬럼 필터 <span id="vtFilterState"></span></summary>
 <div id="vtBody"><div id="vtRules"></div>
 <div class="vt-actions"><button type="button" id="vtAdd">조건 추가</button><button type="button" id="vtReset">보기 초기화</button><button type="button" id="vtResultCsv" disabled>보기 결과 CSV</button><button type="button" id="vtSnapshot" disabled>분석용 테이블 만들기</button></div>
@@ -4933,7 +4934,7 @@ const $=id=>document.getElementById(id), objects=new Map();
 const fmt=n=>n==null?'—':typeof n==='number'?Number(n.toPrecision(6)).toString():String(n);
 const label=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 const NIL='(미기입)';
-let dataset, last=null, active='data', labId=0, worker=null, jobTimer=null;
+let dataset, last=null, active='results', labId=0, worker=null, jobTimer=null;
 function note(s,error=false){$('notice').textContent=s;$('notice').classList.toggle('warn',error);}
 function show(tab){
  active=tab;
@@ -5491,7 +5492,7 @@ function blankResults(){
 function findEvaluation(){
  showEvaluationSummary();
  document.querySelector('[data-tab="results"]').hidden=false;
- blankResults();show('results');
+ blankResults();
  const f={kind:$('evalKind').value,number:$('evalRequest').value.trim().toUpperCase(),from:$('evalFrom').value,to:$('evalTo').value};
  const kind=$('evalKind').selectedOptions[0].textContent;
  $('evalSubtitle').textContent=kind+' · 예제 데이터';
@@ -5509,6 +5510,7 @@ function findEvaluation(){
   evaluation={rows,groups,kind,number:f.number,searchId:++findRun};renderRequestSummary(groups);$('evalOpen').disabled=false;refreshSummaryRecommendations(profileOf(demoFields,rows),true);updateQuick('evalQuick','evalQuickGo','evalQuickInfo',profileOf(demoFields,rows));
   note('예제 조회 완료 · '+groups.length+'개 의뢰 · 상세 측정 행 '+rows.length+'건');
  }catch(e){$('evalEmpty').textContent=e.message;$('evalEmpty').hidden=false;note(e.message,true);}
+ finally{show('results');}
 }
 $('evalForm').onsubmit=e=>{e.preventDefault();findEvaluation();};
 function requestGroups(rows){
