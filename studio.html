@@ -239,8 +239,19 @@ aside.inputs{background:#f4f5f8}
 #results [hidden],#data [hidden],#manualPanel [hidden]{display:none!important}
 @media(max-width:900px){.entry-actions{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .chart-detail-settings{margin:0 0 7px;font-size:11px}.chart-detail-settings summary{cursor:pointer;color:#435a7e}
+
+#boardCards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:8px}
+.board-panel{border:1px solid #d4deec;background:#fff;min-width:0}
+.board-panel-head{min-height:34px;display:flex;gap:5px;align-items:center;justify-content:space-between;padding:3px 6px;border-bottom:1px solid #e0e6ef}
+.board-panel-head h2{font-size:13px;margin:0;min-width:0;overflow-wrap:anywhere}
+.board-plot{width:100%;height:clamp(220px,calc((100dvh - 260px)/2),390px)}
+.board-source{border:1px solid #d7dfeb;background:white;padding:6px}
+.board-source h2{font-size:13px;margin:0 0 2px}
+#boardRows{max-height:178px}
+@media(max-width:850px){#boardCards{grid-template-columns:1fr}.board-plot{height:280px}}
+.summary-empty{border:1px solid #dce2eb;background:#fff;padding:10px 12px;color:#4c607c}.source-examples{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:4px}.source-examples button{font-size:11px;padding:3px 6px}.inputs #manual input{width:100%;font-size:11px}.inputs #manual h2{font-size:12px}.inputs #manual textarea{min-height:92px;font-size:11px}.inputs #manual p{display:block}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.14</b></small></header>
+<header><strong><i>V</i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.15</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -255,18 +266,18 @@ aside.inputs{background:#f4f5f8}
  <p class="muted small">번호와 기간을 함께 넣으면 두 조건에 모두 맞는 데이터만 조회합니다.</p>
 </form>
 <div class="input-sub">
- <div class="form-title"><h2>파일·수동 입력</h2></div><button class="source" id="addSource">＋ CSV / 직접 입력</button><button class="source" id="dxpSource">＋ DXP 가져오기</button>
+ <div class="form-title"><h2>파일·수동 입력</h2></div><button class="source" id="addSource" aria-controls="manual" aria-expanded="false">＋ CSV / 직접 입력</button><section class="card" id="manual" hidden><h2>수동 데이터 등록</h2><p class="muted small">예제나 합성 값만 넣으세요. CSV/탭 구분 붙여넣기 또는 파일을 사용합니다. 데이터는 이 탭의 메모리에서만 처리됩니다.</p><div class="bar"><input id="tableName" aria-label="테이블 이름" value="manual_trial"><input type="file" id="csvfile" accept=".csv,.tsv,text/plain" aria-label="CSV 파일"></div><textarea id="paste" aria-label="수동 데이터 입력"></textarea><button class="primary" id="import">테이블 추가</button></section><button class="source" id="dxpSource">＋ DXP 가져오기</button>
 </div>
 </div>
 <div class="input-sub datasets">
- <div class="form-title"><h2>작업 중인 테이블</h2></div><div id="sources"></div>
+ <div class="form-title"><h2>작업 중인 테이블</h2></div><div class="source-examples"><button type="button" id="sidebarOps">업무 예제</button><button type="button" id="sidebarLife">수명 예제</button></div><div id="sources"></div>
  <div class="flow" id="lineage" aria-label="데이터 작업 이력">아직 불러온 테이블이 없습니다.</div>
 </div>
 <details class="diagnostics"><summary>고급 · 진단</summary><button id="sqlDiagnostics" data-requires-table disabled type="button">로컬 SQL 확인</button></details>
 </aside>
 
-<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="home">데이터 연결</button><button data-tab="results" hidden>요약</button>
-<button data-tab="data" data-requires-table disabled><span class="navnum">01</span> 전체 테이블</button><button data-tab="shape" data-requires-table disabled>데이터 구조화</button><button data-tab="chart" data-requires-table disabled><span class="navnum">03</span> 시각화</button><button data-tab="statistics" data-requires-table disabled><span class="navnum">04</span> 통계 분석</button>
+<div class="work"><div class="statusline"><span><b>작업 공간</b> / <span id="datasetBadge">life_demo</span></span><div class="actions"><button id="openWorking" type="button">분석 파일 열기</button><input id="workingFile" type="file" accept=".json" hidden><button id="saveWorking" data-requires-table disabled type="button">분석 파일 저장</button><button id="exportRecipe" data-requires-table disabled title="현재 분석 조건을 JSON으로 저장">설정만 저장 ↓</button></div></div><nav class="nav" aria-label="분석 메뉴"><button data-tab="results">요약</button>
+<button data-tab="data" data-requires-table disabled><span class="navnum">01</span> 전체 테이블</button><button data-tab="shape" data-requires-table disabled>데이터 구조화</button><button data-tab="chart" data-requires-table disabled><span class="navnum">03</span> 시각화</button><button data-tab="board" data-requires-table disabled>비교 보드</button><button data-tab="statistics" data-requires-table disabled><span class="navnum">04</span> 통계 분석</button>
 </nav><div class="banners muted" id="notice" role="status" aria-live="polite">작업 환경 불러오는 중…</div>
 <section class="panel" id="home" hidden>
  <div class="entry-hero"><p class="kicker">VIZLINK / DATA WORKSPACE</p><h1>데이터 연결</h1><p>데이터를 불러온 다음 요약과 전체 테이블을 확인할 수 있습니다. 추천 분석은 원하는 경우에만 사용하세요.</p></div>
@@ -278,12 +289,12 @@ aside.inputs{background:#f4f5f8}
  </div>
  <div class="entry-examples"><span class="muted">예제부터 보기</span> <button id="homeOps">업무 데이터</button> <button id="homeLife">신뢰성 측정 데이터</button></div>
 </section>
-<section class="panel" id="manualPanel" hidden><div class="work-head"><h1>파일 · 수동 입력</h1></div><section class="card" id="manual"><h2>수동 데이터 등록</h2><p class="muted small">예제나 합성 값만 넣으세요. CSV/탭 구분 붙여넣기 또는 파일을 사용합니다. 데이터는 이 탭의 메모리에서만 처리됩니다.</p><div class="bar"><input id="tableName" aria-label="테이블 이름" value="manual_trial"><input type="file" id="csvfile" accept=".csv,.tsv,text/plain" aria-label="CSV 파일"></div><textarea id="paste" aria-label="수동 데이터 입력"></textarea><button class="primary" id="import">테이블 추가</button></section></section><section class="panel" id="results" hidden aria-labelledby="resultsTitle">
+<section class="panel" id="manualPanel" hidden><div class="work-head"><h1>파일 · 수동 입력</h1></div></section><section class="panel" id="results" hidden aria-labelledby="resultsTitle">
  <div class="result-header">
-  <div><p class="kicker">02 / WORKSPACE</p><h1 id="resultsTitle">평가 데이터</h1><p id="evalSubtitle" class="muted">왼쪽에서 조회할 평가 정보를 선택하세요.</p></div>
-  <span class="synthetic-tag" id="summaryType">예제 데이터 · 실서버 미연결</span>
+  <div><p class="kicker">02 / WORKSPACE</p><h1 id="resultsTitle">데이터 요약</h1><p id="evalSubtitle" class="muted">왼쪽에서 데이터를 불러오세요.</p></div>
+  <span class="synthetic-tag" id="summaryType">데이터 없음</span>
  </div>
- <details id="summaryRec"><summary>분석 카테고리 추천 <span>선택 사항</span></summary><div id="summaryRecBody"><p id="summaryWhy" class="muted small"></p><div id="summaryRecCards"></div></div></details><section class="result-sheet" id="sourceSummary" hidden><div class="result-toolbar"><div><h2 id="sourceSummaryName"></h2><p class="muted small"><span id="sourceCount"></span> · 값이 비어 있는 셀 <span id="sourceNulls"></span></p></div><button id="sourceFull" class="primary">전체 테이블 열기 →</button></div></section><div id="requestPane"><div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
+ <p id="summaryEmpty" class="summary-empty">아직 로딩한 데이터가 없습니다. 데이터를 불러오면 이곳에서 요약을 먼저 확인합니다.</p><details id="summaryRec" hidden><summary>분석 카테고리 추천 <span>선택 사항</span></summary><div id="summaryRecBody"><p id="summaryWhy" class="muted small"></p><div id="summaryRecCards"></div></div></details><section class="result-sheet" id="sourceSummary" hidden><div class="result-toolbar"><div><h2 id="sourceSummaryName"></h2><p class="muted small"><span id="sourceCount"></span> · 값이 비어 있는 셀 <span id="sourceNulls"></span></p></div><button id="sourceFull" class="primary">전체 테이블 열기 →</button></div></section><div id="requestPane" hidden><div class="result-summary" aria-label="조회 요약"><div><span>의뢰</span><b id="evalRequests">—</b></div><div><span>샘플</span><b id="evalSamples">—</b></div><div><span>측정 행</span><b id="evalRows">—</b></div><div><span>미실시·값 없음</span><b id="evalMissing">—</b></div></div>
  <div class="result-sheet">
   <div class="result-toolbar"><div><h2>의뢰 요약</h2><p id="evalCriteria" class="muted small"></p></div><button class="primary" id="evalOpen" disabled>전체 테이블 열기 <span aria-hidden="true">↗</span></button></div>
   <p id="evalEmpty" class="muted" hidden></p><div class="quick-row" hidden><label>전체 결과 분석 <select id="evalQuick" disabled><option value="">분석 선택</option></select></label><button id="evalQuickGo" type="button" disabled>적용 →</button><span id="evalQuickInfo" class="muted small"></span></div>
@@ -307,7 +318,7 @@ aside.inputs{background:#f4f5f8}
 </section>
 <section class="panel" id="sql" hidden><p class="step">02 / QUERY</p><h1>SQL 편집기</h1><p class="muted">현재 세션의 테이블에 읽기 쿼리를 실행합니다. Ctrl+Enter로 실행할 수 있어요.</p><div class="bar"><button id="rowsPreset">시험 행 조회</button><button id="groupPreset">조건별 집계</button></div><textarea id="query" aria-label="SQL 쿼리"></textarea><div class="bar"><button id="runSql" class="primary">SQL 실행</button><input id="resultName" aria-label="결과 테이블 이름" value="analysis_result"><button id="saveSql" disabled>결과를 테이블로 저장</button><span id="sqlInfo" class="muted"></span></div><div class="table-wrap" id="queryGrid"></div></section>
 <section class="panel" id="chart" hidden>
-<div class="work-head"><div><p class="kicker">VIZLINK / EXPLORE</p><h1 id="chartTitle">수명 데이터 탐색</h1></div><div class="actions"><button id="chartShape">데이터 구조화</button><button id="toggleInspector" aria-controls="inspector" aria-expanded="true">설정 접기</button></div></div>
+<div class="work-head"><div><p class="kicker">VIZLINK / EXPLORE</p><h1 id="chartTitle">수명 데이터 탐색</h1></div><div class="actions"><button id="chartShape">데이터 구조화</button><button id="pinChart" type="button">보드에 추가</button><button id="toggleInspector" aria-controls="inspector" aria-expanded="true">설정 접기</button></div></div>
 <div class="rail"><div><small>테이블</small><b id="chartSource">–</b></div><div><small>원본 행</small><b id="chartRows">–</b></div><div><small>차트 유형</small><b id="chartKind">–</b></div></div>
 <div class="workspace-tools" aria-label="그래프 탐색 도구"><label class="legend-control">범례 <select id="legendPosition"><option value="top">위</option><option value="right">오른쪽</option><option value="bottom">아래</option><option value="off">숨김</option></select></label><div class="toolset"><button type="button" id="graphZoom" aria-pressed="true">확대</button><button type="button" id="graphSelect" aria-pressed="false">영역 선택</button></div><span class="tools-hint" id="linkHint">점을 클릭하거나 영역을 그리면 원본 행이 따라옵니다.</span></div><div class="canvas" id="chartCanvas"><div class="graph"><div id="plot"></div></div><div id="inspector" class="inspector"><h2>시각화 설정</h2><details class="chart-detail-settings"><summary>그래프 세부 설정</summary><label class="legend-control">그래프 유형 <select id="ct"><option value="lines">추이</option><option value="markers">산점도</option><option value="box">상자그림</option><option value="histogram">히스토그램</option><option value="violin">바이올린 · 분포</option><option value="ecdf">누적분포 · ECDF</option><option value="bar">비교 막대 · 집계</option><option value="heatmap">히트맵 · 집계</option></select></label></details><label id="axisX">X축 <select id="cx"></select></label><label>Y축 <select id="cy"></select></label><label>그룹 / 시리즈 <select id="cg"></select></label><label id="aggregateField" hidden>집계 방식 <select id="aggregation"><option value="mean">평균</option><option value="median">중앙값</option><option value="count">측정 행 수</option></select></label><p class="muted small" id="chartGuide"></p><button class="primary" id="drawChart">차트 갱신</button><p class="muted small">범례를 누르면 해당 조건을 숨기거나 다시 표시할 수 있습니다.</p></div></div>
 <section class="analysis-dock" aria-label="분석 결과 및 근거">
@@ -362,6 +373,12 @@ aside.inputs{background:#f4f5f8}
   <div class="km-plot-wrap"><div id="kmPlot"></div></div>
   <details class="km-risk"><summary>시점별 위험집단 및 신뢰구간</summary><div id="kmRisk" class="table-wrap"></div></details>
  </div>
+</section>
+<section class="panel" id="board" hidden aria-labelledby="boardTitle">
+ <div class="work-head"><div><p class="kicker">VIZLINK / MULTI-VIEW</p><h1 id="boardTitle">시각화 비교 보드</h1></div><div class="actions"><button type="button" id="boardBack">시각화로 돌아가기</button><button type="button" id="boardClear" disabled>선택 해제</button></div></div>
+ <p class="muted small" id="boardStatus" role="status">현재 테이블의 차트를 보드에 추가하세요.</p>
+ <div id="boardCards"></div>
+ <div class="board-source"><h2>연결된 원본 행</h2><p class="muted small" id="boardRowCount"></p><div class="table-wrap" id="boardRows"></div></div>
 </section>
 </div></main>
 <script type="application/json" id="dxpSeed">{"schema_version": 1, "rows": [{"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 99.25, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 98.5, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": 97.75, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 97.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 99.22, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 98.44, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": null, "status": "NOT_RUN", "source_ref": "합성 데이터 / OLED-A02 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 96.88, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 98.55, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 97.1, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": 95.65, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 94.2, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 98.52, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 97.04, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": null, "status": "NOT_RUN", "source_ref": "합성 데이터 / OLED-A02 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 94.08, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 750h"}], "warnings": ["예제 점검: 원본 분석의 데이터 함수와 스크립트는 자동 실행하거나 복원하지 않습니다.", "예제 점검: 원본 연결 정의나 권한은 JSON과 함께 복사하지 않습니다."], "visuals": [{"title": "상대 휘도 추이 · 이관 예제", "type": "lines", "x": "time_h", "y": "value", "group": "condition"}, {"title": "확장 차트 예제", "type": "vendor_extension"}]}</script>
@@ -4253,11 +4270,12 @@ function show(tab){
  active=tab;
  $('datasetBadge').textContent=tab==='home'?'데이터 연결':tab==='results'?'요약':(dataset?.name??'');
  for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab||tab==='lifetime'&&el.dataset.tab==='statistics'));
- for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime','home','manualPanel'])$(name).hidden=name!==tab;
+ for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime','home','manualPanel','board'])$(name).hidden=name!==tab;
  if(tab==='chart')renderChart();
  if(tab==='shape')pickShape();
  if(tab==='statistics')stats();
  if(tab==='lifetime')prepareKm();
+ if(tab==='board')boardRender();
 }
 for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>show(el.dataset.tab);
 function table(dest, headers, values, limit=220){
@@ -4320,9 +4338,9 @@ function parse(input){
  return [headers,all.map(r=>r.map((v,i)=>!v.trim()?null:schema[i]?Number(v):v))];
 }
 $('paste').value='sample_id,condition,time_h,value,unit\nS01,A,100,92,%\nS02,A,100,94,%\nS03,B,100,90,%\nS04,B,100,93,%';
-$('addSource').onclick=()=>{show('manualPanel');$('tableName').focus();};
+$('addSource').onclick=()=>{const form=$('manual');form.hidden=!form.hidden;$('addSource').setAttribute('aria-expanded',String(!form.hidden));if(!form.hidden)$('tableName').focus();};
 $('csvfile').onchange=async()=>{const f=$('csvfile').files[0];if(!f)return;if(f.size>1e6)return note('CSV 파일은 1 MB 이하여야 합니다.',true);$('paste').value=await f.text();};
-$('import').onclick=()=>{try{if($('paste').value.length>1e6)throw Error('입력을 1 MB 이내로 줄여 주세요.');const n=cleanName($('tableName').value);put(n,...parse($('paste').value),'수동 입력 · 현재 세션');showSourceSummary();note(n+' 테이블을 만들었습니다. 전체 테이블이나 추천 분석을 열 수 있습니다.');}catch(e){note(e.message,true);}};
+$('import').onclick=()=>{try{if($('paste').value.length>1e6)throw Error('입력을 1 MB 이내로 줄여 주세요.');const n=cleanName($('tableName').value);put(n,...parse($('paste').value),'수동 입력 · 현재 세션');$('manual').hidden=true;$('addSource').setAttribute('aria-expanded','false');showSourceSummary();note(n+' 테이블을 만들었습니다. 전체 테이블이나 추천 분석을 열 수 있습니다.');}catch(e){note(e.message,true);}};
 $('export').onclick=()=>{
  const csv=v=>{if(v==null)return '""';let s=String(v);if(typeof v==='string'&&/^[=+@\-\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff',[dataset.columns,...dataset.values].map(r=>r.map(csv).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
@@ -4493,7 +4511,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',()=>{gridPage=0;filterGrid();});
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.14',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.15',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value,aggregation:$('aggregation').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -5199,7 +5217,7 @@ function refreshSummaryRecommendations(profile,evalMode){
 }
 function showSourceSummary(){
  if(!dataset)return;
- summaryMode='data';
+ summaryMode='data';$('summaryEmpty').hidden=true;$('summaryRec').hidden=false;
  document.querySelector('[data-tab="results"]').hidden=false;
  $('requestPane').hidden=true;$('sourceSummary').hidden=false;
  $('resultsTitle').textContent='데이터 요약';
@@ -5213,7 +5231,7 @@ function showSourceSummary(){
  show('results');note('데이터를 불러왔습니다. 추천은 선택이며 전체 테이블부터 볼 수 있습니다.');
 }
 function showEvaluationSummary(){
- summaryMode='evaluation';
+ summaryMode='evaluation';$('summaryEmpty').hidden=true;$('summaryRec').hidden=false;
  document.querySelector('[data-tab="results"]').hidden=false;
  $('requestPane').hidden=false;$('sourceSummary').hidden=true;
  $('resultsTitle').textContent='조회 요약';
@@ -5229,11 +5247,11 @@ $('homeEval').onclick=()=>{
  $('evalKind').focus();
  note('왼쪽에서 평가 종류와 의뢰번호 또는 기간을 선택한 뒤 조회하세요.');
 };
-$('homeOps').onclick=()=>{
+$('sidebarOps').onclick=$('homeOps').onclick=()=>{
  if(!objects.has('operations_demo'))analysisExamples();else choose('operations_demo');
  showSourceSummary();
 };
-$('homeLife').onclick=()=>{
+$('sidebarLife').onclick=$('homeLife').onclick=()=>{
  if(!objects.has('life_demo'))put('life_demo',seed.columns,seed.values,'합성 수명 시험');else choose('life_demo');
  showSourceSummary();
 };
@@ -5241,8 +5259,73 @@ $('gridPrev').onclick=()=>{gridPage=Math.max(0,gridPage-1);filterGrid()};
 $('gridNext').onclick=()=>{gridPage++;filterGrid()};
 $('pageRows').onchange=()=>{gridPage=0;filterGrid()};
 
+const boards=new Map();
+let boardGeneration=0,boardIds=null,boardSerial=0,activeBoardPlots=[];
+function currentCards(){
+ if(!dataset)return [];
+ if(!boards.has(dataset.name))boards.set(dataset.name,[]);
+ return boards.get(dataset.name);
+}
+function pointIds(custom){
+ return Array.isArray(custom)?custom.filter(i=>Number.isInteger(i)&&i>=0&&i<dataset.values.length):Number.isInteger(custom)&&custom>=0&&custom<dataset.values.length?[custom]:[];
+}
+function boardReadRows(){
+ const rows=boardIds===null?dataset.values:[...boardIds].sort((a,b)=>a-b).map(i=>dataset.values[i]);
+ $('boardRowCount').textContent=(boardIds===null?'전체 ':'선택 ')+rows.length+'행 · 처음 '+Math.min(rows.length,80)+'행 표시. 전체 행은 데이터 테이블에서 확인할 수 있습니다.';
+ $('boardClear').disabled=boardIds===null||!activeBoardPlots.length;
+ table($('boardRows'),dataset.columns,rows,80);
+}
+function boardApply(ids){
+ boardIds=ids;
+ boardReadRows();
+ for(const plot of activeBoardPlots){
+  if(!plot.data)continue;
+  const index=[],position=[];
+  for(const [i,t] of plot.data.entries()){
+   if(!['scatter','bar'].includes(t.type)||!Array.isArray(t.customdata))continue;
+   index.push(i);position.push(ids===null?null:t.customdata.flatMap((ref,j)=>pointIds(ref).some(id=>ids.has(id))?[j]:[]));
+  }
+  if(index.length)Plotly.restyle(plot,{selectedpoints:position},index);
+ }
+}
+function boardSelection(ev){
+ const ids=new Set((ev?.points??[]).flatMap(p=>pointIds(p.customdata)));
+ if(ids.size)boardApply(ids);
+}
+function boardRender(){
+ if(!dataset)return;
+ const version=++boardGeneration;boardIds=null;
+ activeBoardPlots.forEach(p=>Plotly.purge(p));activeBoardPlots=[];
+ $('boardCards').replaceChildren();const cards=currentCards();
+ $('boardStatus').textContent=dataset.name+' · '+cards.length+' / 4개 차트 · 같은 테이블의 원본 행으로 마킹합니다. 보드는 현재 탭에서 유지됩니다.';
+ boardReadRows();
+ if(!cards.length){$('boardCards').textContent='시각화에서 차트를 만든 뒤 “보드에 추가”를 누르세요.';return;}
+ for(const card of cards){
+  const outer=document.createElement('article');outer.className='board-panel';
+  const header=document.createElement('header');header.className='board-panel-head';const h=document.createElement('h2');h.textContent=card.title;
+  const del=document.createElement('button');del.type='button';del.textContent='제거';del.setAttribute('aria-label',card.title+' 제거');
+  del.onclick=()=>{const at=cards.findIndex(c=>c.id===card.id);if(at>=0)cards.splice(at,1);boardRender();};
+  const plot=document.createElement('div');plot.className='board-plot';header.append(h,del);outer.append(header,plot);$('boardCards').append(outer);activeBoardPlots.push(plot);
+  const details=structuredClone(card.layout);
+  delete details.width;delete details.height;
+  Plotly.newPlot(plot,structuredClone(card.data),{...details,autosize:true},{responsive:true,displaylogo:false}).then(p=>{
+   if(version!==boardGeneration)return;
+   p.on('plotly_selected',boardSelection);p.on('plotly_click',boardSelection);p.on('plotly_deselect',()=>boardApply(null));
+  }).catch(()=>note('비교 보드의 일부 차트를 그리지 못했습니다.',true));
+ }
+}
+$('pinChart').onclick=()=>{
+ const chart=$('plot');if(!dataset||!Array.isArray(chart.data)||!chart.data.length||!chart.layout)return note('표시된 차트를 먼저 만든 뒤 추가하세요.',true);
+ const cards=currentCards();if(cards.length>=4)return note('보드에는 테이블당 4개까지 추가할 수 있습니다.',true);
+ const title=$('ct').selectedOptions[0]?.textContent??'시각화';
+ cards.push({id:++boardSerial,title:title+' · '+($('cy').value||'측정값'),data:structuredClone(chart.data),layout:structuredClone(chart.layout)});
+ show('board');
+};
+$('boardBack').onclick=()=>show('chart');
+$('boardClear').onclick=()=>boardApply(null);
+
 const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
-show('home');note('데이터 소스를 선택하세요. 처음부터 데이터 테이블을 열지 않습니다.');
+show('results');note('왼쪽에서 데이터를 불러오면 요약이 여기에 표시됩니다.');
 const endpoint=document.createElement('button');endpoint.textContent='마지막 시점 표본';endpoint.onclick=()=>preset('endpoint');$('groupPreset').after(endpoint);
 
 </script></body></html>
