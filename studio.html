@@ -27,15 +27,23 @@ html[data-vzl-mode=frame] main{min-height:100dvh}
 #vzl-workspace-panes iframe{border:0;width:100%;height:100%;display:block}
 #vzl-workspace-loading{position:absolute;inset:0;display:grid;place-content:center;color:#4c6284;pointer-events:none}
 #vzl-workspace-panes iframe.vzl-project-stage{position:absolute;inset:0;visibility:hidden;pointer-events:none}
-.vzl-project-tools{display:flex;align-items:center;gap:4px;flex-shrink:0;margin-left:auto}
-.vzl-project-tools button{min-height:24px;padding:2px 7px;white-space:nowrap;font-size:11px}
+html:not([data-vzl-mode=shell]) .vzl-project-tools{display:none}
+html[data-vzl-mode=shell] body>header{flex-wrap:nowrap}
+.vzl-project-tools{display:flex;align-items:center;gap:5px;flex:0 0 auto;margin-left:auto}
+.vzl-project-tools button{min-height:28px;padding:3px 9px;white-space:nowrap;font-size:11px;color:#e7edf8;background:transparent;border:1px solid #657084;border-radius:0}
+.vzl-project-tools button#vzl-workspace-project-save{background:#344a70;border-color:#6f89b5;color:#f4f7ff}
+.vzl-project-tools button:not(:disabled):hover{background:#455b78}
+.vzl-project-tools button:focus-visible{outline:2px solid #b8cdff;outline-offset:2px}
+.vzl-project-tools button:disabled{opacity:.5;cursor:default}
+.vzl-project-tools+.vzl-header-build{margin-left:0;border-left:1px solid #495465;padding-left:12px}
+@media(max-width:480px){.vzl-project-tools+.vzl-header-build{display:none}.vzl-project-tools button{padding-inline:6px}}
 #vzl-workspace-project-status{position:absolute;bottom:12px;right:12px;font-size:11px;background:#fafcff;color:#355284;z-index:4;padding:3px 6px;border:1px solid #b8c9e5;max-width:min(370px,85vw);pointer-events:none}
 #vzl-workspace-project-status:empty{display:none}#vzl-workspace-project-status.vzl-project-error{color:#933829;border-color:#d5a098;background:#fff5ed}
 #vzl-workspace-project-dialog{width:min(440px,calc(100vw - 26px));padding:14px 16px;border:1px solid #b8c8df;border-radius:0;color:#1c2f50;background:#fff}
 #vzl-workspace-project-dialog h2{font-size:16px;margin:0 0 5px}
 #vzl-workspace-project-dialog::backdrop{background:#182b49a0}
 @media(max-width:850px){.vzl-ws-scope{display:none}}
-@media(max-width:540px){#vzl-workspace-strip{flex-wrap:wrap}.vzl-project-tools{margin-left:0}.vzl-project-tools button{padding-inline:4px}}
+@media(max-width:540px){#vzl-workspace-strip{flex-wrap:wrap}}
 #vzl-workspace-dialog{width:min(390px,calc(100vw - 26px));padding:14px 16px;border:1px solid #b8c8df;border-radius:0;color:#1c2f50;background:#fff;box-shadow:0 12px 32px #23385b44}
 #vzl-workspace-dialog::backdrop{background:#182b49a0}
 #vzl-workspace-dialog h2{margin:0 0 5px;font-size:16px}
@@ -455,7 +463,7 @@ details > summary{cursor:pointer}button,summary{touch-action:manipulation}
  #plot{height:clamp(327px,calc(100dvh - 375px),740px)}
 }
 </style></head><body>
-<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.19</b></small></header>
+<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><div class="vzl-project-tools" role="group" aria-label="프로젝트 파일"><button id="vzl-workspace-project-open" title="이 기기에 저장한 프로젝트 파일 열기" type="button">프로젝트 열기</button><input id="vzl-workspace-project-file" type="file" accept=".json,application/json" hidden><button id="vzl-workspace-project-save" title="모든 작업공간을 이 기기에 파일로 저장 · 합성 데이터 전용 · DRM 없음" type="button">프로젝트 저장</button></div><small class="vzl-header-build"><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.21</b></small></header>
 
 <div id="vzl-workspace-shell" hidden>
  <div id="vzl-workspace-strip">
@@ -466,7 +474,6 @@ details > summary{cursor:pointer}button,summary{touch-action:manipulation}
    <button id="vzl-workspace-rename" type="button">이름 변경</button>
    <button id="vzl-workspace-close" type="button" title="현재 작업공간 닫기">닫기</button>
   </div>
-  <div class="vzl-project-tools" aria-label="프로젝트 파일"><button id="vzl-workspace-project-open" type="button">프로젝트 열기</button><input id="vzl-workspace-project-file" type="file" accept=".json,application/json" hidden><button id="vzl-workspace-project-save" title="이 기기에 파일로 저장 · 합성 데이터 전용 · DRM 없음" class="primary" type="button">프로젝트 저장</button></div>
   <small class="vzl-ws-scope" title="새로고침하거나 페이지를 닫으면 작업공간이 초기화됩니다. 필요하면 분석 파일을 따로 저장하세요.">현재 세션 · 자동 저장 없음</small>
  </div>
  <div id="vzl-workspace-panes"><div id="vzl-workspace-loading" role="status" hidden>작업공간 열고 있습니다…</div><span id="vzl-workspace-project-status" role="status" aria-live="polite"></span></div>
