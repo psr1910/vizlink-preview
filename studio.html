@@ -1,5 +1,42 @@
 <!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>VIZLINK | 분석 워크벤치</title>
-<style>
+
+<script>
+document.documentElement.dataset.vzlMode=window.parent!==window&&new URLSearchParams(location.search).get('__vizlink_workspace')==='1'?'frame':'shell';
+</script>
+<style id="vzl-workspace-style">
+#vzl-workspace-shell[hidden],#vzl-workspace-shell [hidden]{display:none!important}
+html[data-vzl-mode=shell]>body>main,html[data-vzl-mode=frame]>body>header{display:none!important}
+html[data-vzl-mode=shell]>body{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+html[data-vzl-mode=shell]>body>header{flex:0 0 auto}
+html[data-vzl-mode=frame] main{min-height:100dvh}
+@media(min-width:1000px) and (min-height:590px){html[data-vzl-mode=frame] main{height:100dvh;min-height:0}}
+#vzl-workspace-shell{display:flex;flex-direction:column;flex:1 1 0;min-height:0}
+#vzl-workspace-strip{display:flex;min-height:36px;flex:0 0 auto;align-items:center;gap:9px;padding:0 10px;background:#f2f5f9;border-bottom:1px solid #cdd7e7;color:#34466a}
+.vzl-ws-kicker{font-size:10px;font-weight:750;white-space:nowrap;letter-spacing:.035em}
+#vzl-workspace-tabs{display:flex;gap:2px;align-self:stretch;min-width:0;max-width:100%;overflow:auto;scrollbar-width:thin}
+#vzl-workspace-tabs button{display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;max-width:180px;flex:0 0 auto;min-height:0;padding:5px 12px;background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;font-size:12px;font-weight:550;color:#405477}
+#vzl-workspace-tabs button:hover{background:#e7edf7;color:#234275}
+#vzl-workspace-tabs button[aria-selected=true]{background:#fff;border-bottom-color:#2858af;color:#193d84;font-weight:700}
+#vzl-workspace-tabs button:focus-visible,#vzl-workspace-strip .vzl-ws-toolbar button:focus-visible{outline:2px solid #2858af;outline-offset:-2px}
+.vzl-ws-toolbar{display:flex;align-items:center;gap:4px;flex-shrink:0}
+.vzl-ws-toolbar button{min-height:24px;padding:2px 7px;white-space:nowrap;font-size:11px;line-height:1.2}
+#vzl-workspace-new{border-color:#a9bade;color:#24488d;background:#fafcff}
+#vzl-workspace-new b{font-weight:750;margin-right:2px}
+.vzl-ws-scope{margin-left:auto;color:#566787;font-size:10px;white-space:nowrap}
+#vzl-workspace-panes{position:relative;flex:1 1 0;min-height:0;background:#fff}
+#vzl-workspace-panes iframe{border:0;width:100%;height:100%;display:block}
+#vzl-workspace-loading{position:absolute;inset:0;display:grid;place-content:center;color:#4c6284;pointer-events:none}
+#vzl-workspace-dialog{width:min(390px,calc(100vw - 26px));padding:14px 16px;border:1px solid #b8c8df;border-radius:0;color:#1c2f50;background:#fff;box-shadow:0 12px 32px #23385b44}
+#vzl-workspace-dialog::backdrop{background:#182b49a0}
+#vzl-workspace-dialog h2{margin:0 0 5px;font-size:16px}
+#vzl-workspace-dialog p{margin:0 0 8px}
+#vzl-workspace-dialog label{display:grid;gap:4px;color:#324668;font-size:12px}
+#vzl-workspace-name{width:100%;margin-bottom:6px}
+#vzl-workspace-error{font-size:11px;color:#9a352b;min-height:1.2em}
+.vzl-ws-dialog-actions{display:flex;gap:5px;justify-content:flex-end}
+#vzl-workspace-confirm[data-danger=true]{border-color:#a43731;background:#a43731;color:#fff}
+@media(max-width:740px){#vzl-workspace-strip{gap:5px;padding-inline:5px}.vzl-ws-kicker,.vzl-ws-scope{display:none}#vzl-workspace-tabs button{max-width:138px;padding-inline:7px}.vzl-ws-toolbar button{padding-inline:4px}}
+</style><style>
 :root{color-scheme:light;--ink:#20242a;--muted:#505761;--line:#d4d7db;--paper:#fff;--accent:#234d9a;--accent-bg:#edf2fc}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:#f3f4f6;color:var(--ink);font:13px/1.45 "Segoe UI","Malgun Gothic",system-ui,sans-serif}
@@ -352,8 +389,53 @@ details > summary{cursor:pointer}button,summary{touch-action:manipulation}
 
 .inspector .legend-control{align-items:stretch;margin-right:0}.inspector label{margin:5px 0;gap:1px}.inspector .muted{margin:6px 0 0}.inspector #drawChart{margin-top:5px}.inspector h2{margin-bottom:6px}.inspector #chartGuide{margin:5px 0}.inspector{padding:10px 12px}.vl-quality i{background:#dbe1ea}
 @media(min-width:1000px) and (min-height:590px){main{height:calc(100dvh - 46px);min-height:0}main>.work{min-height:0;overflow:hidden}main>aside.inputs,.work>.panel{overflow:auto}.work>.panel{flex:1;min-height:0}.work :is(.nav,.banners,.statusline){flex-shrink:0}.analysis-dock .table-wrap{max-height:clamp(82px,calc(100dvh - 692px),220px)}}
+</style><style id="vzl-table-controls">
+#vtSheet{border:1px solid var(--line);background:#fff;margin:0 0 6px;min-width:0}
+#vtSheet>summary{display:flex;align-items:center;gap:7px;background:#f0f2f6;padding:5px 9px;color:#303f56;font-weight:650;min-height:28px}
+#vtSheet>summary::-webkit-details-marker{display:none}
+#vtSheet>summary::before{content:'▸';color:#465d82}
+#vtSheet[open]>summary::before{content:'▾'}
+#vtFilterState{font-weight:450;font-size:11px;color:#566579;margin-left:auto}
+#vtBody{padding:7px 9px;border-top:1px solid var(--line)}
+#vtRules{display:grid;gap:5px}
+.vt-rule{display:grid;grid-template-columns:minmax(130px,1fr) minmax(128px,1fr) minmax(135px,2fr) auto;align-items:end;gap:5px;max-width:820px}
+.vt-rule label{display:grid;gap:2px;font-weight:600;color:#47576e;font-size:11px;min-width:0}
+.vt-rule label :is(input,select){width:100%;min-width:0;max-width:none;border:1px solid #bec8d4;color:#243144;font-size:12px}
+.vt-rule input:disabled{background:#f1f3f6}
+.vt-rule [aria-invalid=true]{outline:1px solid #ab4b1e}
+.vt-actions{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0 0}
+#vtFilterHint{margin:6px 0 0;min-height:13px;color:#53657c;font-size:11px}
+#vtFilterHint.vt-error{color:#913816}
+#grid th.vt-header{padding:0}
+#grid .vt-sort{display:flex;align-items:center;justify-content:space-between;gap:7px;min-height:26px;padding:4px 9px;border:0;background:transparent;color:#34465d;width:100%;text-align:left;font-size:12px;white-space:nowrap}
+#grid .vt-sort:hover,#grid th[aria-sort] .vt-sort{background:#e4ecff;color:#2548b0}
+#grid .vt-sort span{font-size:10px;padding-left:4px;color:#647897}
+@media(max-width:680px){.vt-rule{grid-template-columns:minmax(90px,1fr) minmax(90px,1fr) auto}.vt-rule label:nth-child(3){grid-column:1/3;grid-row:2}.vt-rule button{grid-column:3;grid-row:2}#vtFilterState{max-width:50%;text-align:right}}
 </style></head><body>
-<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.18</b></small></header>
+<header><strong><i class="vl-logo" aria-hidden="true"><svg viewBox="0 0 26 24" fill="none"><path d="M1 3h6.2l6 13.3L19.3 3h5.8L15.8 22h-5.3L1 3Z" fill="#97b4ff"/><path d="m11.2 3 2.2 5 2.3-5h-4.5Z" fill="white"/></svg></i> VIZLINK</strong><span>데이터 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.19</b></small></header>
+
+<div id="vzl-workspace-shell" hidden>
+ <div id="vzl-workspace-strip">
+  <span class="vzl-ws-kicker" aria-hidden="true">작업공간</span>
+  <div id="vzl-workspace-tabs" role="tablist" aria-label="작업공간"></div>
+  <div class="vzl-ws-toolbar" aria-label="작업공간 관리">
+   <button id="vzl-workspace-new" type="button"><b aria-hidden="true">＋</b>새 작업공간</button>
+   <button id="vzl-workspace-rename" type="button">이름 변경</button>
+   <button id="vzl-workspace-close" type="button" title="현재 작업공간 닫기">닫기</button>
+  </div>
+  <small class="vzl-ws-scope" title="새로고침하거나 페이지를 닫으면 작업공간이 초기화됩니다. 필요하면 분석 파일을 따로 저장하세요.">현재 세션 · 자동 저장 없음</small>
+ </div>
+ <div id="vzl-workspace-panes"><div id="vzl-workspace-loading" role="status" hidden>작업공간 열고 있습니다…</div></div>
+ <dialog id="vzl-workspace-dialog" aria-labelledby="vzl-workspace-dialog-title" aria-describedby="vzl-workspace-dialog-text">
+  <form id="vzl-workspace-form">
+   <h2 id="vzl-workspace-dialog-title"></h2>
+   <p class="muted" id="vzl-workspace-dialog-text"></p>
+   <label id="vzl-workspace-field">작업공간 이름 <input id="vzl-workspace-name" maxlength="42" autocomplete="off" spellcheck="false" required></label>
+   <div id="vzl-workspace-error" aria-live="polite"></div>
+   <div class="vzl-ws-dialog-actions"><button type="button" id="vzl-workspace-cancel">취소</button><button type="submit" class="primary" id="vzl-workspace-confirm">저장</button></div>
+  </form>
+ </dialog>
+</div>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -417,7 +499,12 @@ details > summary{cursor:pointer}button,summary{touch-action:manipulation}
   <div class="table-wrap" id="dxpRows"></div>
  </div>
 </section>
-<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button type="button" id="relOpen">테이블 관계</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">CSV 저장</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="rel-table-tools" id="relTableTools" hidden><span id="relTableState"></span><label><input id="relFilter" type="checkbox"> 연결 선택 행만</label><button id="relDataClear" type="button">선택 해제</button><span class="muted">화면에만 적용 · 원본 CSV는 전체 행</span></div><div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
+<section class="panel" id="data"><p class="step">01 / DATA TABLE</p><h1 id="activeTitle">데이터 테이블</h1><div class="bar"><button class="primary" id="shapeFromData">필요한 컬럼 선택</button><button id="openMulti">여러 테이블 결합</button><button type="button" id="relOpen">테이블 관계</button><button id="analyse">차트로 열기</button><button id="dxpChart" hidden>이관 차트 열기</button><button id="export">원본 전체 CSV</button><span id="tableInfo" class="muted"></span><input type="search" class="rowsearch" id="rowSearch" aria-label="행 검색" placeholder="현재 테이블 검색"></div><div class="quick-row" hidden><label>분석 바로 열기 <select id="dataQuick"></select></label><button id="dataQuickGo" type="button" disabled>적용 →</button><span id="dataQuickInfo" class="muted small"></span></div><div class="rel-table-tools" id="relTableTools" hidden><span id="relTableState"></span><label><input id="relFilter" type="checkbox"> 연결 선택 행만</label><button id="relDataClear" type="button">선택 해제</button><span class="muted">화면에만 적용 · 원본 CSV는 전체 행</span></div>
+<details id="vtSheet"><summary>컬럼 필터 <span id="vtFilterState"></span></summary>
+<div id="vtBody"><div id="vtRules"></div>
+<div class="vt-actions"><button type="button" id="vtAdd">조건 추가</button><button type="button" id="vtReset">보기 초기화</button><button type="button" id="vtResultCsv" disabled>보기 결과 CSV</button><button type="button" id="vtSnapshot" disabled>분석용 테이블 만들기</button></div>
+<p id="vtFilterHint" role="status"></p></div></details>
+<div class="table-wrap" id="grid"></div><div id="gridPager"><span id="gridRange" role="status" class="muted small"></span><div class="actions"><label>페이지당 <select id="pageRows"><option>50</option><option>100</option><option>250</option></select></label><button id="gridPrev">이전</button><button id="gridNext">다음</button></div></div>
 </section>
 <section class="panel" id="relationships" hidden aria-labelledby="relTitle">
  <div class="work-head"><div><p class="kicker">VIZLINK / DATA MODEL</p><h1 id="relTitle">테이블 관계</h1><p class="muted small">원본 테이블은 그대로 두고, 선택한 행을 공통 키로 다른 테이블에 연결합니다.</p></div><button id="relExample" type="button">관계 예제 불러오기</button></div>
@@ -532,7 +619,7 @@ details > summary{cursor:pointer}button,summary{touch-action:manipulation}
 </div></main>
 <script type="application/json" id="dxpSeed">{"schema_version": 1, "rows": [{"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 99.25, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 98.5, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": 97.75, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 97.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 99.22, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 98.44, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": null, "status": "NOT_RUN", "source_ref": "합성 데이터 / OLED-A02 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 96.88, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 98.55, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 97.1, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": 95.65, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 94.2, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 98.52, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 97.04, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": null, "status": "NOT_RUN", "source_ref": "합성 데이터 / OLED-A02 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 94.08, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 750h"}], "warnings": ["예제 점검: 원본 분석의 데이터 함수와 스크립트는 자동 실행하거나 복원하지 않습니다.", "예제 점검: 원본 연결 정의나 권한은 JSON과 함께 복사하지 않습니다."], "visuals": [{"title": "상대 휘도 추이 · 이관 예제", "type": "lines", "x": "time_h", "y": "value", "group": "condition"}, {"title": "확장 차트 예제", "type": "vendor_extension"}]}</script>
 <script type="application/json" id="seed">{"columns":["test_id","sample_id","condition","time_h","metric","unit","value","status","source_ref"],"values":[["DEMO-LIFE-02","A01","25 °C / 300 nit",0,"상대 휘도","%",99.45,"MEASURED","합성 기록 / A01 / 0h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",100,"상대 휘도","%",98.47,"MEASURED","합성 기록 / A01 / 100h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",250,"상대 휘도","%",97.49,"MEASURED","합성 기록 / A01 / 250h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",500,"상대 휘도","%",96.51,"MEASURED","합성 기록 / A01 / 500h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",750,"상대 휘도","%",95.53,"MEASURED","합성 기록 / A01 / 750h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",0,"상대 휘도","%",100.31,"MEASURED","합성 기록 / A02 / 0h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",100,"상대 휘도","%",99.33,"MEASURED","합성 기록 / A02 / 100h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",250,"상대 휘도","%",97.14,"MEASURED","합성 기록 / A02 / 250h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",500,"상대 휘도","%",96.16,"MEASURED","합성 기록 / A02 / 500h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",750,"상대 휘도","%",95.18,"MEASURED","합성 기록 / A02 / 750h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",0,"상대 휘도","%",99.96,"MEASURED","합성 기록 / A03 / 0h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",100,"상대 휘도","%",98.98,"MEASURED","합성 기록 / A03 / 100h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",250,"상대 휘도","%",98.0,"MEASURED","합성 기록 / A03 / 250h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",500,"상대 휘도","%",null,"NOT_RUN","합성 기록 / A03 / 500h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",750,"상대 휘도","%",94.83,"MEASURED","합성 기록 / A03 / 750h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",0,"상대 휘도","%",100.82,"MEASURED","합성 기록 / A04 / 0h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",100,"상대 휘도","%",98.63,"MEASURED","합성 기록 / A04 / 100h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",250,"상대 휘도","%",97.65,"MEASURED","합성 기록 / A04 / 250h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",500,"상대 휘도","%",96.67,"MEASURED","합성 기록 / A04 / 500h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",750,"상대 휘도","%",95.69,"MEASURED","합성 기록 / A04 / 750h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",0,"상대 휘도","%",100.47,"MEASURED","합성 기록 / A05 / 0h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",100,"상대 휘도","%",99.49,"MEASURED","합성 기록 / A05 / 100h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",250,"상대 휘도","%",98.51,"MEASURED","합성 기록 / A05 / 250h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",500,"상대 휘도","%",96.32,"MEASURED","합성 기록 / A05 / 500h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",750,"상대 휘도","%",95.34,"MEASURED","합성 기록 / A05 / 750h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",0,"상대 휘도","%",100.12,"MEASURED","합성 기록 / A06 / 0h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",100,"상대 휘도","%",99.14,"MEASURED","합성 기록 / A06 / 100h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",250,"상대 휘도","%",98.16,"MEASURED","합성 기록 / A06 / 250h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",500,"상대 휘도","%",97.18,"MEASURED","합성 기록 / A06 / 500h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",750,"상대 휘도","%",96.2,"MEASURED","합성 기록 / A06 / 750h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",0,"상대 휘도","%",100.98,"MEASURED","합성 기록 / A07 / 0h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",100,"상대 휘도","%",98.79,"MEASURED","합성 기록 / A07 / 100h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",250,"상대 휘도","%",97.81,"MEASURED","합성 기록 / A07 / 250h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",500,"상대 휘도","%",96.83,"MEASURED","합성 기록 / A07 / 500h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",750,"상대 휘도","%",95.85,"MEASURED","합성 기록 / A07 / 750h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",0,"상대 휘도","%",100.63,"MEASURED","합성 기록 / A08 / 0h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",100,"상대 휘도","%",99.65,"MEASURED","합성 기록 / A08 / 100h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",250,"상대 휘도","%",98.67,"MEASURED","합성 기록 / A08 / 250h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",500,"상대 휘도","%",96.48,"MEASURED","합성 기록 / A08 / 500h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",750,"상대 휘도","%",95.5,"MEASURED","합성 기록 / A08 / 750h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",0,"상대 휘도","%",99.45,"MEASURED","합성 기록 / B01 / 0h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",100,"상대 휘도","%",97.42,"MEASURED","합성 기록 / B01 / 100h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",250,"상대 휘도","%",95.39,"MEASURED","합성 기록 / B01 / 250h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",500,"상대 휘도","%",93.36,"MEASURED","합성 기록 / B01 / 500h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",750,"상대 휘도","%",91.33,"MEASURED","합성 기록 / B01 / 750h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",0,"상대 휘도","%",100.31,"MEASURED","합성 기록 / B02 / 0h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",100,"상대 휘도","%",98.28,"MEASURED","합성 기록 / B02 / 100h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",250,"상대 휘도","%",95.04,"MEASURED","합성 기록 / B02 / 250h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",500,"상대 휘도","%",93.01,"MEASURED","합성 기록 / B02 / 500h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",750,"상대 휘도","%",90.98,"MEASURED","합성 기록 / B02 / 750h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",0,"상대 휘도","%",99.96,"MEASURED","합성 기록 / B03 / 0h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",100,"상대 휘도","%",97.93,"MEASURED","합성 기록 / B03 / 100h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",250,"상대 휘도","%",95.9,"MEASURED","합성 기록 / B03 / 250h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",500,"상대 휘도","%",null,"NOT_RUN","합성 기록 / B03 / 500h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",750,"상대 휘도","%",90.63,"MEASURED","합성 기록 / B03 / 750h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",0,"상대 휘도","%",100.82,"MEASURED","합성 기록 / B04 / 0h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",100,"상대 휘도","%",97.58,"MEASURED","합성 기록 / B04 / 100h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",250,"상대 휘도","%",95.55,"MEASURED","합성 기록 / B04 / 250h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",500,"상대 휘도","%",93.52,"MEASURED","합성 기록 / B04 / 500h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",750,"상대 휘도","%",91.49,"MEASURED","합성 기록 / B04 / 750h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",0,"상대 휘도","%",100.47,"MEASURED","합성 기록 / B05 / 0h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",100,"상대 휘도","%",98.44,"MEASURED","합성 기록 / B05 / 100h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",250,"상대 휘도","%",96.41,"MEASURED","합성 기록 / B05 / 250h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",500,"상대 휘도","%",93.17,"MEASURED","합성 기록 / B05 / 500h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",750,"상대 휘도","%",91.14,"MEASURED","합성 기록 / B05 / 750h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",0,"상대 휘도","%",100.12,"MEASURED","합성 기록 / B06 / 0h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",100,"상대 휘도","%",98.09,"MEASURED","합성 기록 / B06 / 100h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",250,"상대 휘도","%",96.06,"MEASURED","합성 기록 / B06 / 250h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",500,"상대 휘도","%",94.03,"MEASURED","합성 기록 / B06 / 500h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",750,"상대 휘도","%",92.0,"MEASURED","합성 기록 / B06 / 750h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",0,"상대 휘도","%",100.98,"MEASURED","합성 기록 / B07 / 0h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",100,"상대 휘도","%",97.74,"MEASURED","합성 기록 / B07 / 100h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",250,"상대 휘도","%",95.71,"MEASURED","합성 기록 / B07 / 250h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",500,"상대 휘도","%",93.68,"MEASURED","합성 기록 / B07 / 500h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",750,"상대 휘도","%",91.65,"MEASURED","합성 기록 / B07 / 750h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",0,"상대 휘도","%",100.63,"MEASURED","합성 기록 / B08 / 0h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",100,"상대 휘도","%",98.6,"MEASURED","합성 기록 / B08 / 100h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",250,"상대 휘도","%",96.57,"MEASURED","합성 기록 / B08 / 250h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",500,"상대 휘도","%",93.33,"MEASURED","합성 기록 / B08 / 500h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",750,"상대 휘도","%",91.3,"MEASURED","합성 기록 / B08 / 750h"]]}</script>
-<script id="plotly-lib">/**
+<script id="plotly-lib" type="application/x-vizlink-code">/**
 * plotly.js v4.1.1
 * Copyright 2012-2026, Plotly, Inc.
 * All rights reserved.
@@ -4408,7 +4495,7 @@ else if (typeof exports === 'object'){
     exports["Module"] = initSqlJs;
 }
 </script>
-<script>"use strict";
+<script type="application/x-vizlink-code" id="vzl-app-code">"use strict";
 const $=id=>document.getElementById(id), objects=new Map();
 const fmt=n=>n==null?'—':typeof n==='number'?Number(n.toPrecision(6)).toString():String(n);
 const label=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
@@ -4459,7 +4546,7 @@ function choose(name){
  }));
  $('activeTitle').textContent=name;$('tableInfo').textContent=dataset.values.length+'행 · '+dataset.columns.length+'열';
  $('lineage').textContent=dataset.source+' → '+name+' → 시각화 / 통계';
- $('datasetBadge').textContent=name; $('rowSearch').value=''; gridPage=0;filterGrid();
+ $('datasetBadge').textContent=name; $('rowSearch').value=vtState().search; vtDrawRules(); gridPage=0;filterGrid();
  const cols=dataset.columns, numeric=cols.filter((_,i)=>dataset.values.some(r=>typeof r[i]==='number'));
  select('cx',cols,cols.includes('time_h')?'time_h':'period');select('cy',numeric,'value');select('cg',['',...cols],cols.includes('condition')?'condition':'group');
  select('sy',numeric,'value');select('sg',['',...cols],cols.includes('condition')?'condition':'group');
@@ -4649,24 +4736,152 @@ function stats(){
 }
 $('runStats').onclick=stats;
 
+
+const vtTableState=new WeakMap(), vtSortCollator=new Intl.Collator('ko',{numeric:true,sensitivity:'base'});
+const vtOps=[['','조건 선택'],['includes','포함 · 문자'],['equals','일치 · 문자'],['notEquals','불일치 · 문자'],['ge','이상 · 수치'],['le','이하 · 수치'],['gt','초과 · 수치'],['lt','미만 · 수치'],['blank','빈 값'],['filled','값 있음']];
+const vtNumeric=new Set(['ge','le','gt','lt']),vtValueless=new Set(['','blank','filled']);
+const vtNumber=/^[+-]?(?:[0-9]+(?:\.[0-9]*)?|\.[0-9]+)(?:e[+-]?[0-9]+)?$/i;
+const vtIsBlank=v=>v==null||(typeof v==='string'&&!v.trim());
+const vtFilterHint='여기에 조건을 추가하면 모두 일치하는 행을 표시합니다. 차트·통계에 쓰려면 분석용 테이블을 만드세요.';
+function vtState(){
+ if(!vtTableState.has(dataset))vtTableState.set(dataset,{rules:[],sort:null,search:'',ids:[]});
+ return vtTableState.get(dataset);
+}
+function vtUpdate(){
+ const s=vtState();
+ s.search=$('rowSearch').value;gridPage=0;filterGrid();
+}
+function vtDrawRules(){
+ const s=vtState(),root=$('vtRules');root.replaceChildren();
+ s.rules.forEach((rule,i)=>{
+  const row=document.createElement('div');row.className='vt-rule';
+  const col=document.createElement('select');col.setAttribute('aria-label','조건 '+(i+1)+' 컬럼');col.replaceChildren(...dataset.columns.map((c,j)=>new Option(c,String(j))));col.value=String(rule.col);
+  const op=document.createElement('select');op.setAttribute('aria-label','조건 '+(i+1)+' 방식');op.replaceChildren(...vtOps.map(([k,title])=>new Option(title,k)));op.value=rule.op;
+  const val=document.createElement('input');val.type='text';val.maxLength=160;val.setAttribute('aria-label','조건 '+(i+1)+' 값');val.value=rule.text;val.disabled=vtValueless.has(rule.op);
+  val.inputMode=vtNumeric.has(rule.op)?'decimal':'text';val.placeholder=vtNumeric.has(rule.op)?'예: 20':'비교할 값';
+  const remove=document.createElement('button');remove.type='button';remove.textContent='제거';remove.setAttribute('aria-label','조건 '+(i+1)+' 제거');
+  const field=(title,el)=>{const label=document.createElement('label');label.append(title,el);return label;};
+  col.onchange=()=>{rule.col=Number(col.value);vtUpdate()};
+  op.onchange=()=>{rule.op=op.value;rule.text='';val.value='';val.disabled=vtValueless.has(rule.op);val.inputMode=vtNumeric.has(rule.op)?'decimal':'text';val.placeholder=vtNumeric.has(rule.op)?'예: 20':'비교할 값';vtUpdate();if(!val.disabled)val.focus()};
+  val.oninput=()=>{rule.text=val.value;vtUpdate()};
+  remove.onclick=()=>{s.rules.splice(i,1);vtDrawRules();vtUpdate();$('vtAdd').focus()};
+  row.append(field('컬럼',col),field('비교',op),field('입력값',val),remove);root.append(row);
+ });
+ $('vtAdd').disabled=s.rules.length>=6;
+}
+function vtMatches(ds,available,term){
+ const s=vtState(),valid=[];let invalid=0,pending=0;
+ s.rules.forEach((r,i)=>{
+  const text=r.text.trim(), needs=!vtValueless.has(r.op), numeric=vtNumeric.has(r.op);
+  const bad=needs&&(!text||(numeric&&(!vtNumber.test(text)||!Number.isFinite(Number(text)))));
+  $('vtRules').children[i]?.querySelector('input')?.setAttribute('aria-invalid',String(Boolean(bad&&text)));
+  if(bad){if(text)invalid++;else pending++}
+  if(!r.op||bad)return;
+  valid.push([r.col,r.op,numeric?Number(text):text.toLocaleLowerCase()]);
+ });
+ const match=(v,op,target)=>{
+  if(op==='blank')return vtIsBlank(v);
+  if(op==='filled')return !vtIsBlank(v);
+  if(vtIsBlank(v))return false;
+  if(vtNumeric.has(op)){
+   if(typeof v!=='number'||!Number.isFinite(v))return false;
+   return op==='ge'?v>=target:op==='le'?v<=target:op==='gt'?v>target:v<target;
+  }
+  const str=String(v).toLocaleLowerCase();
+  return op==='includes'?str.includes(target):op==='equals'?str===target:str!==target;
+ };
+ const ids=available.filter(i=>{
+  const r=ds.values[i];
+  return (!term||r.some(v=>v!=null&&String(v).toLocaleLowerCase().includes(term)))&&valid.every(([j,op,k])=>match(r[j],op,k));
+ });
+ if(s.sort){
+  const {col,direction}=s.sort;
+  ids.sort((a,b)=>{
+   const x=ds.values[a][col],y=ds.values[b][col],xb=vtIsBlank(x),yb=vtIsBlank(y);
+   if(xb||yb)return xb===yb?a-b:xb?1:-1;
+   const order=typeof x==='number'&&typeof y==='number'?x-y:typeof x!==typeof y?(typeof x==='number'?-1:typeof y==='number'?1:vtSortCollator.compare(typeof x,typeof y)):vtSortCollator.compare(String(x),String(y));
+   return (order*direction)||(a-b);
+  });
+ }
+ s.ids=ids;
+ const subset=Boolean(valid.length||term||ids.length<ds.values.length);
+ const names=valid.length+'개 조건';$('vtFilterState').textContent=invalid?'잘못된 조건 '+invalid+'개':pending?'비교값 입력 중':subset||s.sort?ids.length.toLocaleString('ko-KR')+'행 · '+names:'';
+ $('vtFilterHint').textContent=invalid?'수치 조건에는 숫자만 입력하세요. 잘못된 조건이 있는 동안 내보내기와 새 테이블 생성은 잠깁니다.':pending?'비교값을 먼저 입력하세요. 조건을 완성할 때까지 내보내기와 새 테이블 생성은 잠깁니다.':vtFilterHint;
+ $('vtFilterHint').classList.toggle('vt-error',!!invalid);
+ $('vtResultCsv').disabled=!!(invalid||pending)||!ids.length||!(subset||s.sort);
+ $('vtSnapshot').disabled=!!(invalid||pending)||!ids.length||!subset;
+ return ids;
+}
+function vtHeadings(){
+ const tr=$('grid').querySelector('thead tr');if(!tr)return;
+ const heads=[...tr.cells].filter(th=>!th.classList.contains('rel-row-control')),s=vtState();
+ heads.forEach((th,col)=>{
+  const title=th.textContent,b=document.createElement('button'),icon=document.createElement('span');th.classList.add('vt-header');th.scope='col';b.type='button';b.className='vt-sort';b.dataset.column=col;
+  const dir=s.sort?.col===col?s.sort.direction:0;
+  if(dir)th.setAttribute('aria-sort',dir>0?'ascending':'descending');
+  b.setAttribute('aria-label',title+' '+(dir===1?'내림차순':'오름차순')+' 정렬');icon.setAttribute('aria-hidden','true');icon.textContent=dir===1?'▲':dir===-1?'▼':'↕';b.append(title,icon);
+  b.onclick=()=>{s.sort={col,direction:dir===1?-1:1};vtUpdate();$('grid').querySelector('.vt-sort[data-column="'+col+'"]')?.focus({preventScroll:true})};
+  th.replaceChildren(b);
+ });
+}
+$('vtAdd').onclick=()=>{
+ const s=vtState();if(s.rules.length>=6)return;s.rules.push({col:0,op:'',text:''});vtDrawRules();
+ $('vtRules').lastElementChild.querySelector('select').focus();
+};
+$('vtReset').onclick=()=>{
+ const s=vtState();s.search='';s.sort=null;s.rules=[];$('rowSearch').value='';vtDrawRules();vtUpdate();
+};
+$('vtResultCsv').onclick=()=>{
+ if($('vtResultCsv').disabled)return;
+ const quote=(v)=>{
+  let t=v==null?'':String(v);
+  if(typeof v==='string'&&/^(?:[\t\r\n]|[\s\uFEFF]*[=+@-])/.test(t))t="'"+t;
+  return '"'+t.replaceAll('"','""')+'"';
+ };
+ const csv=[dataset.columns,...vtState().ids.map(i=>dataset.values[i])].map(r=>r.map(quote).join(',')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download=dataset.name+'_view.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+$('vtSnapshot').onclick=()=>{
+ if($('vtSnapshot').disabled)return;
+ const source=dataset,rows=vtState().ids.map(i=>source.values[i].slice());
+ if(objects.size>=12)return note('세션 테이블 한도(12개)에 도달했습니다.',true);
+ const base=source.name.slice(0,28)+'_filtered';let name=base,n=1;while(objects.has(name))name=base+'_'+(++n);
+ try{
+  // No inherited guard may be inferred from a projection; leave that original guard intact.
+  const cols=source.columns.slice(),originKey=source.vtOriginKey??uniqueCol(cols,'viz_origin');
+  // Keep a visible source pointer when there is room; at the 50-column limit keep
+  // the row index as a sidecar for the current workspace instead.
+  if(cols.length<50&&!cols.includes(originKey)){
+   cols.push(originKey);rows.forEach((r,j)=>r.push(source.name+' / '+(vtState().ids[j]+1)+'행'));
+  }
+  const sourceIndex=vtState().ids.slice();
+  put(name,cols,rows,'조건으로 추출 · '+source.name,source.guard??null);
+  dataset.combineTag=source.combineTag;
+  dataset.vtOriginKey=cols.includes(originKey)?originKey:undefined;
+  dataset.vtSourceIndex={table:source.name,rows:sourceIndex};
+  showSourceSummary();note(rows.length+'행을 새 분석용 테이블로 만들었습니다. 원본은 그대로입니다.');
+ }catch(e){note(e.message,true)}
+};
+
 function filterGrid(){
  const term=$('rowSearch').value.toLocaleLowerCase().trim();
  const available=relGridIds(dataset);
- const ids=term?available.filter(i=>dataset.values[i].some(v=>v!=null&&String(v).toLocaleLowerCase().includes(term))):available;
+ const ids=vtMatches(dataset,available,term);
  const rows=ids.map(i=>dataset.values[i]);
  const size=Number($('pageRows').value)||50;
  gridPage=Math.max(0,Math.min(gridPage,Math.ceil(rows.length/size)-1));
  const start=gridPage*size,end=Math.min(start+size,rows.length);
  table($('grid'),dataset.columns,rows.slice(start,end),size);
  relGridControls(ids.slice(start,end));
+ vtHeadings();
  $('gridRange').textContent=rows.length?(start+1)+'–'+end+' / '+rows.length+'행':'일치하는 행 없음';
  $('gridPrev').disabled=gridPage===0;$('gridNext').disabled=end>=rows.length;
  $('tableInfo').textContent=rows.length+' / '+dataset.values.length+'행 · '+dataset.columns.length+'열';
 }
-$('rowSearch').addEventListener('input',()=>{gridPage=0;filterGrid();});
+$('rowSearch').addEventListener('input',vtUpdate);
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.18',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.19',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value,aggregation:$('aggregation').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -5894,4 +6109,123 @@ const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
 show('results');note('왼쪽에서 데이터를 불러오면 요약이 여기에 표시됩니다.');
 const endpoint=document.createElement('button');endpoint.textContent='마지막 시점 표본';endpoint.onclick=()=>preset('endpoint');$('groupPreset').after(endpoint);
 
+</script>
+<script id="vzl-workspace-bootstrap">
+(()=>{
+ 'use strict';
+ const get=n=>document.getElementById('vzl-workspace-'+n);
+ const mode=document.documentElement.dataset.vzlMode;
+ if(mode==='frame'){
+  get('shell').remove();
+  for(const id of ['plotly-lib','vzl-app-code']){
+   const source=document.getElementById(id),code=document.createElement('script');
+   code.textContent=source.textContent;
+   source.replaceWith(code);
+   code.remove();
+  }
+  window.addEventListener('message',event=>{
+   if(event.source===window.parent&&event.data?.type==='vizlink.workspace.shown'){
+    requestAnimationFrame(()=>window.dispatchEvent(new Event('resize')));
+   }
+  });
+  return;
+ }
+ for(const id of ['plotly-lib','sql-code','seed','dxpSeed','vzl-app-code'])document.getElementById(id)?.remove();
+ document.querySelector('main').remove();
+ const areas=[],max=6,tabs=get('tabs'),panes=get('panes'),loading=get('loading'),dialog=get('dialog'),input=get('name');
+ const childURL=new URL(location.href);childURL.hash='';childURL.searchParams.set('__vizlink_workspace','1');
+ let serial=0,current=null,operation=null,dialogTarget=null;
+ function onScreen(area){
+  if(current!==area||!area.loaded)return;
+  requestAnimationFrame(()=>{if(current===area)area.frame.contentWindow?.postMessage({type:'vizlink.workspace.shown'},'*');});
+ }
+ function fixScope(){
+  const newButton=get('new'),closeButton=get('close');
+  newButton.disabled=areas.length>=max;
+  newButton.title=newButton.disabled?'열 수 있는 작업공간은 최대 '+max+'개입니다. 먼저 다른 작업공간을 닫으세요.':'새 작업공간 열기';
+  closeButton.disabled=areas.length===1;
+  closeButton.title=closeButton.disabled?'마지막 작업공간은 닫을 수 없습니다.':'현재 작업공간 닫기';
+ }
+ function select(area,focus=true,scroll=true){
+  if(!area||!areas.includes(area))return;
+  current=area;
+  for(const a of areas){
+   const on=a===area;a.frame.hidden=!on;a.frame.tabIndex=on?0:-1;
+   a.tab.tabIndex=on?0:-1;a.tab.setAttribute('aria-selected',String(on));
+  }
+  loading.hidden=area.loaded;
+  if(scroll)tabs.scrollLeft=Math.max(0,Math.min(area.tab.offsetLeft-tabs.offsetLeft,tabs.scrollWidth-tabs.clientWidth));
+  if(focus)area.tab.focus({preventScroll:true});
+  fixScope();onScreen(area);
+ }
+ function setName(area,name){
+  area.name=name;area.tab.textContent=name;area.tab.title=name;area.frame.title=name+' · VIZLINK';
+ }
+ function create(name,focus=true){
+  if(areas.length>=max)return;
+  const id=++serial,tab=document.createElement('button'),frame=document.createElement('iframe');
+  tab.type='button';tab.id='vzl-ws-tab-'+id;tab.setAttribute('role','tab');tab.setAttribute('aria-controls','vzl-ws-pane-'+id);
+  frame.id='vzl-ws-pane-'+id;frame.setAttribute('aria-labelledby',tab.id);
+  const area={name,id,tab,frame,loaded:false};setName(area,name);
+  tab.onclick=()=>select(area);
+  frame.onload=()=>{area.loaded=true;if(area===current){loading.hidden=true;onScreen(area);}};
+  frame.src=childURL.href;
+  areas.push(area);tabs.append(tab);panes.append(frame);select(area,focus);
+ }
+ function proposed(){
+  let index=serial+1;
+  while(areas.some(a=>a.name==='작업공간 '+index))index++;
+  return '작업공간 '+index;
+ }
+ function open(which){
+  if(dialog.open||!current||which==='new'&&areas.length>=max||which==='close'&&areas.length===1)return;
+  operation=which;dialogTarget=current;
+  const close=which==='close',rename=which==='rename';
+  get('dialog-title').textContent=close?'작업공간 닫기':rename?'작업공간 이름 변경':'새 작업공간';
+  get('dialog-text').textContent=close?'"'+dialogTarget.name+'"의 불러온 데이터와 분석 설정이 사라집니다. 다른 작업공간에는 영향이 없습니다.':
+   rename?'이름만 바뀌고 작업 내용은 그대로 유지됩니다.':'기존 작업공간과 별도로 테이블과 분석을 엽니다.';
+  get('field').hidden=close;input.disabled=close;
+  input.value=close?'':rename?dialogTarget.name:proposed();
+  get('error').textContent='';get('confirm').textContent=close?'닫기':rename?'변경':'만들기';
+  get('confirm').dataset.danger=String(close);
+  dialog.showModal();
+  if(close)get('cancel').focus();else{input.focus();input.select();}
+ }
+ function norm(x){return x.normalize('NFKC').toLocaleLowerCase();}
+ function complete(event){
+  event.preventDefault();
+  const which=operation,target=dialogTarget;
+  if(!which||!target)return;
+  if(which==='close'){
+   const i=areas.indexOf(target);
+   if(i<0||areas.length===1)return;
+   dialog.close();areas.splice(i,1);target.tab.remove();target.frame.remove();
+   select(areas[Math.min(i,areas.length-1)]);
+   return;
+  }
+  const name=input.value.trim();
+  if(!name){get('error').textContent='작업공간 이름을 입력하세요.';input.focus();return;}
+  if(areas.some(a=>(which!=='rename'||a!==target)&&norm(a.name)===norm(name))){
+   get('error').textContent='이미 사용 중인 이름입니다.';input.focus();return;
+  }
+  dialog.close();
+  if(which==='rename'){setName(target,name);select(target);}else create(name);
+ }
+ tabs.addEventListener('keydown',event=>{
+  const at=areas.findIndex(a=>a.tab===event.target);
+  if(at<0)return;
+  const keys={ArrowLeft:(at+areas.length-1)%areas.length,ArrowRight:(at+1)%areas.length,Home:0,End:areas.length-1};
+  if(Object.hasOwn(keys,event.key)){event.preventDefault();select(areas[keys[event.key]]);}
+  if(event.key==='Delete'&&areas.length>1){event.preventDefault();open('close');}
+ });
+ get('new').onclick=()=>open('new');
+ get('rename').onclick=()=>open('rename');
+ get('close').onclick=()=>open('close');
+ get('form').onsubmit=complete;
+ get('cancel').onclick=()=>dialog.close();
+ input.addEventListener('input',()=>{get('error').textContent='';});
+ dialog.addEventListener('close',()=>{operation=null;dialogTarget=null;});
+ get('shell').hidden=false;
+ create('작업공간 1',false);
+})();
 </script></body></html>
