@@ -198,8 +198,22 @@ aside.inputs{background:#f4f5f8}
 #evalGrid td:nth-last-child(2){text-align:right}
 #evalGrid .result-open{padding:3px 8px;min-height:25px;color:#2346a7;border-color:#a9bad8;font-weight:650}
 .result-caption{margin:7px 2px 0;color:#556176;font-size:11px}
+
+.stats-nav{display:flex;gap:0;border-bottom:1px solid #d4deed;margin:0 0 8px}
+.stats-nav button{border:0;border-bottom:2px solid transparent;background:transparent;padding:5px 10px}
+.stats-nav button[aria-pressed=true]{border-bottom-color:#2346a7;color:#214395;font-weight:700}
+.km-settings{display:flex;flex-wrap:wrap;align-items:end;gap:6px 9px;border:1px solid #d1dbea;padding:6px 8px;background:#eef3fb;margin-bottom:5px}
+.km-settings label{display:grid;gap:3px;font-size:11px}
+.km-settings :is(select,button){min-width:102px}
+.km-result{border:1px solid #d6dfee;background:#fff;margin:7px 0 6px;padding:5px 7px}
+.km-result h2{font-size:14px}.km-result p{margin:4px 0 0}
+#kmSummary,#kmRisk{max-height:155px}
+.km-plot-wrap,.km-risk{border:1px solid #d6dfee;background:#fff}
+#kmPlot{height:clamp(235px,calc(100dvh - 435px),650px)}
+.km-risk{margin-top:6px}.km-risk summary{cursor:pointer;padding:5px 8px;font-weight:650;background:#eef3fb}
+@media(max-width:720px){#kmPlot{height:310px}.km-settings select{max-width:155px}}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.10</b></small></header>
+<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.11</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -293,7 +307,25 @@ aside.inputs{background:#f4f5f8}
 <div class="bar span-all"><button id="shapePreview" class="primary">결과 미리보기</button><button id="shapeCommit" disabled>새 테이블로 만들고 차트 열기</button><span id="shapeInfo" class="muted" role="status"></span></div>
 </div><div class="table-wrap" id="shapeResult"></div></details>
 </section>
-<section class="panel" id="statistics" hidden><p class="step">04 / STATISTICS</p><h1>통계 분석</h1><div class="bar"><label>측정 열 <select id="sy"></select></label><label>그룹 열 <select id="sg"></select></label><label>방법 <select id="method"><option value="summary">기술통계</option><option value="welch">두 독립 그룹 Welch t 검정</option></select></label><button class="primary" id="runStats">계산</button></div><div class="card small muted">결측은 제외하되 개수를 표시합니다. Welch는 독립 표본 두 그룹에서만 사용합니다. 동일 샘플의 반복 측정·서로 다른 단위 혼합은 제한합니다. 수명분포·검열 분석, 관리도 및 공정능력은 이 검토판에 없습니다.</div><div id="statResult" class="table-wrap"></div><p id="statInfo" class="muted small" style="margin-top:10px"></p><div id="statplot"></div></section>
+<section class="panel" id="statistics" hidden><div class="stats-nav"><button type="button" aria-pressed="true">기초 통계·검정</button><button id="kmOpen" type="button">수명 분석</button></div><p class="step">04 / STATISTICS</p><h1>통계 분석</h1><div class="bar"><label>측정 열 <select id="sy"></select></label><label>그룹 열 <select id="sg"></select></label><label>방법 <select id="method"><option value="summary">기술통계</option><option value="welch">두 독립 그룹 Welch t 검정</option></select></label><button class="primary" id="runStats">계산</button></div><div class="card small muted">결측은 제외하되 개수를 표시합니다. Welch는 독립 표본 두 그룹에서만 사용합니다. 동일 샘플의 반복 측정·서로 다른 단위 혼합은 제한합니다. 우측 검열 수명 분석은 별도 수명 분석 메뉴를 이용하세요. 관리도·공정능력은 아직 지원하지 않습니다.</div><div id="statResult" class="table-wrap"></div><p id="statInfo" class="muted small" style="margin-top:10px"></p><div id="statplot"></div></section>
+<section class="panel" id="lifetime" hidden aria-labelledby="kmTitle">
+ <div class="stats-nav"><button id="kmToStats" type="button">기초 통계·검정</button><button type="button" aria-pressed="true">수명 분석</button></div>
+ <div class="work-head"><div><p class="kicker">VIZLINK / RELIABILITY</p><h1 id="kmTitle">Kaplan–Meier 수명 분석</h1></div><button id="kmExample" type="button">우측 검열 예제 불러오기</button></div>
+ <div class="km-settings">
+  <label>시간(h) <select id="kmTime"></select></label>
+  <label>고장 여부(1/0) <select id="kmEvent"></select></label>
+  <label>샘플 ID <select id="kmId"></select></label>
+  <label>조건 그룹 <select id="kmGroup"></select></label>
+  <label>95% 신뢰구간 <select id="kmCI"><option value="linear">Greenwood · 정규 근사</option><option value="log-log">Greenwood · 로그-로그</option></select></label>
+  <button class="primary" id="kmRun" type="button">수명 분석 실행</button>
+ </div>
+ <p class="muted small" id="kmHelp">샘플당 한 행. 1은 정확한 고장 시간, 0은 해당 시간까지 고장 미발생(우측 검열)입니다. 정기 점검에서 처음 발견한 고장처럼 구간으로만 알려진 경우는 여기서 분석하지 않습니다.</p>
+ <div id="kmOutput" hidden>
+  <div class="km-result"><h2>조건별 수명 추정</h2><div id="kmSummary" class="table-wrap"></div><p id="kmInfo" class="muted small"></p></div>
+  <div class="km-plot-wrap"><div id="kmPlot"></div></div>
+  <details class="km-risk"><summary>시점별 위험집단 및 신뢰구간</summary><div id="kmRisk" class="table-wrap"></div></details>
+ </div>
+</section>
 </div></main>
 <script type="application/json" id="dxpSeed">{"schema_version": 1, "rows": [{"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 99.25, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 98.5, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": 97.75, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 97.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 99.22, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 98.44, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": null, "status": "NOT_RUN", "source_ref": "합성 데이터 / OLED-A02 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "25 °C / 300 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 96.88, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 98.55, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 97.1, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": 95.65, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A01", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 94.2, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A01 / 750h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 0, "value": 100.0, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 0h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 100, "value": 98.52, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 100h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 250, "value": 97.04, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 250h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 500, "value": null, "status": "NOT_RUN", "source_ref": "합성 데이터 / OLED-A02 / 500h"}, {"test_id": "DEMO-LIFE-01", "sample_id": "OLED-A02", "condition": "60 °C / 500 nit", "metric": "상대 휘도", "unit": "%", "time_h": 750, "value": 94.08, "status": "MEASURED", "source_ref": "합성 데이터 / OLED-A02 / 750h"}], "warnings": ["예제 점검: 원본 분석의 데이터 함수와 스크립트는 자동 실행하거나 복원하지 않습니다.", "예제 점검: 원본 연결 정의나 권한은 JSON과 함께 복사하지 않습니다."], "visuals": [{"title": "상대 휘도 추이 · 이관 예제", "type": "lines", "x": "time_h", "y": "value", "group": "condition"}, {"title": "확장 차트 예제", "type": "vendor_extension"}]}</script>
 <script type="application/json" id="seed">{"columns":["test_id","sample_id","condition","time_h","metric","unit","value","status","source_ref"],"values":[["DEMO-LIFE-02","A01","25 °C / 300 nit",0,"상대 휘도","%",99.45,"MEASURED","합성 기록 / A01 / 0h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",100,"상대 휘도","%",98.47,"MEASURED","합성 기록 / A01 / 100h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",250,"상대 휘도","%",97.49,"MEASURED","합성 기록 / A01 / 250h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",500,"상대 휘도","%",96.51,"MEASURED","합성 기록 / A01 / 500h"],["DEMO-LIFE-02","A01","25 °C / 300 nit",750,"상대 휘도","%",95.53,"MEASURED","합성 기록 / A01 / 750h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",0,"상대 휘도","%",100.31,"MEASURED","합성 기록 / A02 / 0h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",100,"상대 휘도","%",99.33,"MEASURED","합성 기록 / A02 / 100h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",250,"상대 휘도","%",97.14,"MEASURED","합성 기록 / A02 / 250h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",500,"상대 휘도","%",96.16,"MEASURED","합성 기록 / A02 / 500h"],["DEMO-LIFE-02","A02","25 °C / 300 nit",750,"상대 휘도","%",95.18,"MEASURED","합성 기록 / A02 / 750h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",0,"상대 휘도","%",99.96,"MEASURED","합성 기록 / A03 / 0h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",100,"상대 휘도","%",98.98,"MEASURED","합성 기록 / A03 / 100h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",250,"상대 휘도","%",98.0,"MEASURED","합성 기록 / A03 / 250h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",500,"상대 휘도","%",null,"NOT_RUN","합성 기록 / A03 / 500h"],["DEMO-LIFE-02","A03","25 °C / 300 nit",750,"상대 휘도","%",94.83,"MEASURED","합성 기록 / A03 / 750h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",0,"상대 휘도","%",100.82,"MEASURED","합성 기록 / A04 / 0h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",100,"상대 휘도","%",98.63,"MEASURED","합성 기록 / A04 / 100h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",250,"상대 휘도","%",97.65,"MEASURED","합성 기록 / A04 / 250h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",500,"상대 휘도","%",96.67,"MEASURED","합성 기록 / A04 / 500h"],["DEMO-LIFE-02","A04","25 °C / 300 nit",750,"상대 휘도","%",95.69,"MEASURED","합성 기록 / A04 / 750h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",0,"상대 휘도","%",100.47,"MEASURED","합성 기록 / A05 / 0h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",100,"상대 휘도","%",99.49,"MEASURED","합성 기록 / A05 / 100h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",250,"상대 휘도","%",98.51,"MEASURED","합성 기록 / A05 / 250h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",500,"상대 휘도","%",96.32,"MEASURED","합성 기록 / A05 / 500h"],["DEMO-LIFE-02","A05","25 °C / 300 nit",750,"상대 휘도","%",95.34,"MEASURED","합성 기록 / A05 / 750h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",0,"상대 휘도","%",100.12,"MEASURED","합성 기록 / A06 / 0h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",100,"상대 휘도","%",99.14,"MEASURED","합성 기록 / A06 / 100h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",250,"상대 휘도","%",98.16,"MEASURED","합성 기록 / A06 / 250h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",500,"상대 휘도","%",97.18,"MEASURED","합성 기록 / A06 / 500h"],["DEMO-LIFE-02","A06","25 °C / 300 nit",750,"상대 휘도","%",96.2,"MEASURED","합성 기록 / A06 / 750h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",0,"상대 휘도","%",100.98,"MEASURED","합성 기록 / A07 / 0h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",100,"상대 휘도","%",98.79,"MEASURED","합성 기록 / A07 / 100h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",250,"상대 휘도","%",97.81,"MEASURED","합성 기록 / A07 / 250h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",500,"상대 휘도","%",96.83,"MEASURED","합성 기록 / A07 / 500h"],["DEMO-LIFE-02","A07","25 °C / 300 nit",750,"상대 휘도","%",95.85,"MEASURED","합성 기록 / A07 / 750h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",0,"상대 휘도","%",100.63,"MEASURED","합성 기록 / A08 / 0h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",100,"상대 휘도","%",99.65,"MEASURED","합성 기록 / A08 / 100h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",250,"상대 휘도","%",98.67,"MEASURED","합성 기록 / A08 / 250h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",500,"상대 휘도","%",96.48,"MEASURED","합성 기록 / A08 / 500h"],["DEMO-LIFE-02","A08","25 °C / 300 nit",750,"상대 휘도","%",95.5,"MEASURED","합성 기록 / A08 / 750h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",0,"상대 휘도","%",99.45,"MEASURED","합성 기록 / B01 / 0h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",100,"상대 휘도","%",97.42,"MEASURED","합성 기록 / B01 / 100h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",250,"상대 휘도","%",95.39,"MEASURED","합성 기록 / B01 / 250h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",500,"상대 휘도","%",93.36,"MEASURED","합성 기록 / B01 / 500h"],["DEMO-LIFE-02","B01","60 °C / 500 nit",750,"상대 휘도","%",91.33,"MEASURED","합성 기록 / B01 / 750h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",0,"상대 휘도","%",100.31,"MEASURED","합성 기록 / B02 / 0h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",100,"상대 휘도","%",98.28,"MEASURED","합성 기록 / B02 / 100h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",250,"상대 휘도","%",95.04,"MEASURED","합성 기록 / B02 / 250h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",500,"상대 휘도","%",93.01,"MEASURED","합성 기록 / B02 / 500h"],["DEMO-LIFE-02","B02","60 °C / 500 nit",750,"상대 휘도","%",90.98,"MEASURED","합성 기록 / B02 / 750h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",0,"상대 휘도","%",99.96,"MEASURED","합성 기록 / B03 / 0h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",100,"상대 휘도","%",97.93,"MEASURED","합성 기록 / B03 / 100h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",250,"상대 휘도","%",95.9,"MEASURED","합성 기록 / B03 / 250h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",500,"상대 휘도","%",null,"NOT_RUN","합성 기록 / B03 / 500h"],["DEMO-LIFE-02","B03","60 °C / 500 nit",750,"상대 휘도","%",90.63,"MEASURED","합성 기록 / B03 / 750h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",0,"상대 휘도","%",100.82,"MEASURED","합성 기록 / B04 / 0h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",100,"상대 휘도","%",97.58,"MEASURED","합성 기록 / B04 / 100h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",250,"상대 휘도","%",95.55,"MEASURED","합성 기록 / B04 / 250h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",500,"상대 휘도","%",93.52,"MEASURED","합성 기록 / B04 / 500h"],["DEMO-LIFE-02","B04","60 °C / 500 nit",750,"상대 휘도","%",91.49,"MEASURED","합성 기록 / B04 / 750h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",0,"상대 휘도","%",100.47,"MEASURED","합성 기록 / B05 / 0h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",100,"상대 휘도","%",98.44,"MEASURED","합성 기록 / B05 / 100h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",250,"상대 휘도","%",96.41,"MEASURED","합성 기록 / B05 / 250h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",500,"상대 휘도","%",93.17,"MEASURED","합성 기록 / B05 / 500h"],["DEMO-LIFE-02","B05","60 °C / 500 nit",750,"상대 휘도","%",91.14,"MEASURED","합성 기록 / B05 / 750h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",0,"상대 휘도","%",100.12,"MEASURED","합성 기록 / B06 / 0h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",100,"상대 휘도","%",98.09,"MEASURED","합성 기록 / B06 / 100h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",250,"상대 휘도","%",96.06,"MEASURED","합성 기록 / B06 / 250h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",500,"상대 휘도","%",94.03,"MEASURED","합성 기록 / B06 / 500h"],["DEMO-LIFE-02","B06","60 °C / 500 nit",750,"상대 휘도","%",92.0,"MEASURED","합성 기록 / B06 / 750h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",0,"상대 휘도","%",100.98,"MEASURED","합성 기록 / B07 / 0h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",100,"상대 휘도","%",97.74,"MEASURED","합성 기록 / B07 / 100h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",250,"상대 휘도","%",95.71,"MEASURED","합성 기록 / B07 / 250h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",500,"상대 휘도","%",93.68,"MEASURED","합성 기록 / B07 / 500h"],["DEMO-LIFE-02","B07","60 °C / 500 nit",750,"상대 휘도","%",91.65,"MEASURED","합성 기록 / B07 / 750h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",0,"상대 휘도","%",100.63,"MEASURED","합성 기록 / B08 / 0h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",100,"상대 휘도","%",98.6,"MEASURED","합성 기록 / B08 / 100h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",250,"상대 휘도","%",96.57,"MEASURED","합성 기록 / B08 / 250h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",500,"상대 휘도","%",93.33,"MEASURED","합성 기록 / B08 / 500h"],["DEMO-LIFE-02","B08","60 °C / 500 nit",750,"상대 휘도","%",91.3,"MEASURED","합성 기록 / B08 / 750h"]]}</script>
@@ -4183,11 +4215,12 @@ function note(s,error=false){$('notice').textContent=s;$('notice').classList.tog
 function show(tab){
  active=tab;
  $('datasetBadge').textContent=tab==='results'?'평가 조회':(dataset?.name??'');
- for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab));
- for(const name of ['data','sql','chart','statistics','shape','results','dxp'])$(name).hidden=name!==tab;
+ for(const el of document.querySelectorAll('[data-tab]'))el.setAttribute('aria-selected',String(el.dataset.tab===tab||tab==='lifetime'&&el.dataset.tab==='statistics'));
+ for(const name of ['data','sql','chart','statistics','shape','results','dxp','lifetime'])$(name).hidden=name!==tab;
  if(tab==='chart')renderChart();
  if(tab==='shape')pickShape();
  if(tab==='statistics')stats();
+ if(tab==='lifetime')prepareKm();
 }
 for(const el of document.querySelectorAll('[data-tab]'))el.onclick=()=>show(el.dataset.tab);
 function table(dest, headers, values, limit=220){
@@ -4222,7 +4255,7 @@ function choose(name){
  const cols=dataset.columns, numeric=cols.filter((_,i)=>dataset.values.some(r=>typeof r[i]==='number'));
  select('cx',cols,'time_h');select('cy',numeric,'value');select('cg',['',...cols],'condition');
  select('sy',numeric,'value');select('sg',['',...cols],'condition');
- if(active==='chart')renderChart();if(active==='statistics')stats();if(active==='shape')pickShape();
+ if(active==='chart')renderChart();if(active==='statistics')stats();if(active==='shape')pickShape();if(active==='lifetime')prepareKm();
 }
 function parse(input){
  const s=input.replace(/^\uFEFF/,'').trimEnd(), sep=s.split(/\r?\n/,1)[0].includes('\t')?'\t':',';
@@ -4412,7 +4445,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',filterGrid);
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.10',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.11',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -4800,6 +4833,107 @@ $('dxpUse').onclick=()=>{
 $('dxpChart').onclick=()=>{
  if(!dataset.dxp)return;const v=dataset.dxp;
  $('ct').value=v.type;$('cx').value=v.x;$('cy').value=v.y;$('cg').value=v.group;show('chart');
+};
+
+const kmFixture=Object.freeze([
+ ['A01','기준 조건',100,0],['A02','기준 조건',120,1],['A03','기준 조건',180,1],['A04','기준 조건',220,0],['A05','기준 조건',260,1],['A06','기준 조건',300,0],
+ ['B01','가속 조건',90,1],['B02','가속 조건',110,1],['B03','가속 조건',140,0],['B04','가속 조건',160,1],['B05','가속 조건',200,0],['B06','가속 조건',240,0]
+]);
+function resetKm(){
+ $('kmOutput').hidden=true;if($('kmPlot').data)Plotly.purge('kmPlot');
+ $('kmSummary').replaceChildren();$('kmRisk').replaceChildren();
+}
+function prepareKm(){
+ resetKm();const cs=dataset.columns;
+ for(const [id,k] of [['kmTime','time_h'],['kmEvent','event'],['kmId','sample_id'],['kmGroup','condition']])select(id,['',...cs],k);
+}
+function kmInterval(s,g,method){
+ if(s===0||s===1)return [null,null];
+ const z=1.959963984540054;
+ if(method==='log-log'){
+  const L=Math.log(-Math.log(s)),d=z*Math.sqrt(g)/Math.abs(Math.log(s));
+  return [Math.exp(-Math.exp(L+d)),Math.exp(-Math.exp(L-d))];
+ }
+ const d=z*s*Math.sqrt(g);
+ return [Math.max(0,s-d),Math.min(1,s+d)];
+}
+function kaplanMeier(records,method){
+ const grouped=new Map();let n=records.length,s=1,g=0;
+ for(const r of records){
+  if(!grouped.has(r.time))grouped.set(r.time,[0,0]);
+  grouped.get(r.time)[r.event===1?0:1]++;
+ }
+ const result=[];
+ for(const [t,[events,censored]] of [...grouped.entries()].sort((a,b)=>a[0]-b[0])){
+  if(events){
+   s*=1-events/n;
+   if(n>events)g+=events/(n*(n-events));
+  }
+  const [lo,hi]=kmInterval(s,g,method);
+  result.push({t,risk:n,events,censored,s,lo,hi});
+  n-=events+censored;
+ }
+ return result;
+}
+const kmPct=p=>p==null?'—':(100*p).toFixed(2)+'%';
+function runKm(){
+ resetKm();
+ try{
+  const c=dataset.columns,ti=c.indexOf($('kmTime').value),ei=c.indexOf($('kmEvent').value),si=c.indexOf($('kmId').value),gi=c.indexOf($('kmGroup').value);
+  if(ti<0||ei<0||si<0)throw Error('시간(h), 고장 여부(1/0), 샘플 ID 열을 모두 지정하세요.');
+  const columns=[ti,ei,si,gi].filter(i=>i>=0);
+  if(new Set(columns).size!==columns.length)throw Error('각 역할에는 서로 다른 컬럼을 지정하세요.');
+  if(!dataset.values.length)throw Error('수명 데이터가 없습니다.');
+  const seen=new Set(),groups=new Map();
+  dataset.values.forEach((r,i)=>{
+   const time=r[ti],event=r[ei],sample=r[si],group=gi<0?'전체':String(r[gi]??NIL);
+   if(!finite(time)||time<0||(event!==0&&event!==1))throw Error('행 '+(i+1)+': 시간은 0 이상 숫자, 고장 여부는 숫자 0 또는 1이어야 합니다.');
+   if(sample==null||String(sample).trim()==='')throw Error('행 '+(i+1)+': 샘플 ID가 비어 있습니다.');
+   const key=String(sample).trim();
+   if(seen.has(key))throw Error('중복 샘플 ID '+key+' · 샘플당 한 행으로 정리하세요.');
+   seen.add(key);if(!groups.has(group))groups.set(group,[]);groups.get(group).push({time,event});
+  });
+  if(groups.size>12)throw Error('한 번에 비교하는 시험 조건은 12개 이하로 선택하세요.');
+  const method=$('kmCI').value, traces=[],summary=[],riskRows=[];
+  const palette=['#2a51ad','#a65a1e','#734496','#3c668a','#b33d60','#515d70'];
+  let visibleBands=0,index=0;
+  for(const [group,recs] of groups){
+   const curve=kaplanMeier(recs,method), color=palette[index++%palette.length], g=label(group);
+   const events=recs.filter(r=>r.event===1).length;
+   const b10=curve.find(p=>p.events>0&&p.s<=.9+1e-12)?.t, b50=curve.find(p=>p.events>0&&p.s<=.5+1e-12)?.t;
+   summary.push([group,recs.length,events,recs.length-events,b10??'미도달',b50??'미도달',curve.at(-1).t]);
+   riskRows.push(...curve.map(p=>[group,p.t,p.risk,p.events,p.censored,kmPct(p.s),kmPct(p.lo),kmPct(p.hi)]));
+   const usable=curve.filter(p=>p.lo!==null&&p.hi!==null);
+   if(usable.length){
+    const stop=curve.find(p=>p.s===0)?.t;
+    const band=stop!==undefined?[...usable,{t:stop,lo:usable.at(-1).lo,hi:usable.at(-1).hi}]:usable;
+    const tint=color.match(/\w\w/g).map(x=>parseInt(x,16)).join(',');
+    for(const [key,isHigh] of [['lo',false],['hi',true]])traces.push({type:'scatter',mode:'lines',x:band.map(p=>p.t),y:band.map(p=>p[key]),line:{shape:'hv',width:0},fill:isHigh?'tonexty':'none',fillcolor:'rgba('+tint+',.13)',name:g+' 신뢰구간',legendgroup:g,showlegend:false,hoverinfo:'skip'});
+    visibleBands++;
+   }
+   const c=[{t:0,s:1,risk:recs.length,events:0,censored:0},...curve];
+   traces.push({type:'scatter',mode:'lines',x:c.map(p=>p.t),y:c.map(p=>p.s),customdata:c.map(p=>[p.risk,p.events,p.censored]),line:{shape:'hv',color,width:2.25},name:g,legendgroup:g,hovertemplate:'%{x} h · 생존 %{y:.2%}<br>직전 위험집단 %{customdata[0]} / 고장 %{customdata[1]} / 검열 %{customdata[2]}<extra>%{fullData.name}</extra>'});
+   const censored=curve.filter(p=>p.censored);
+   if(censored.length)traces.push({type:'scatter',mode:'markers',x:censored.map(p=>p.t),y:censored.map(p=>p.s),customdata:censored.map(p=>p.censored),marker:{symbol:'line-ns-open',size:11,color,line:{width:2}},legendgroup:g,showlegend:false,name:g+' 검열',hovertemplate:'%{x} h · 우측 검열 %{customdata}건<extra>%{fullData.name}</extra>'});
+  }
+  $('kmOutput').hidden=false;
+  table($('kmSummary'),['시험 조건','샘플','고장','우측 검열','B10(h)','B50(h)','최종 관측(h)'],summary);
+  table($('kmRisk'),['시험 조건','시간(h)','직전 위험집단','고장','우측 검열','생존율','95% 하한','95% 상한'],riskRows,500);
+  $('kmInfo').textContent='B10/B50은 관측곡선이 90%/50% 이하에 처음 도달한 시점입니다. 외삽하지 않습니다. '+'95% 구간은 시점별 '+(method==='linear'?'Greenwood 정규 근사':'Greenwood 로그-로그')+'이며 생존율 0%·100%에서는 표시하지 않습니다.'+(visibleBands?'':' 이 자료에는 표시할 구간이 없습니다.');
+  Plotly.react('kmPlot',traces,{margin:{l:55,r:16,t:25,b:37},paper_bgcolor:'#fff',plot_bgcolor:'#fff',legend:{orientation:'h',y:1,yanchor:'bottom',groupclick:'togglegroup'},xaxis:{title:{text:'시간 (h)'},gridcolor:'#e4eaf3'},yaxis:{title:{text:'생존율'},tickformat:'.0%',range:[0,1.06],gridcolor:'#e4eaf3'}},{responsive:true,displaylogo:false});
+  note('Kaplan–Meier 계산 완료 · '+seen.size+'개 샘플 · '+groups.size+'개 조건');
+ }catch(e){note(e.message,true);}
+}
+$('kmOpen').onclick=()=>show('lifetime');
+$('kmToStats').onclick=()=>show('statistics');
+$('kmRun').onclick=runKm;
+for(const id of ['kmEvent','kmTime','kmId','kmGroup','kmCI'])$(id).onchange=resetKm;
+$('kmExample').onclick=()=>{
+ if(!objects.has('censor_demo')){
+  if(objects.size>=12)return note('세션 테이블 한도(12개)에 도달했습니다.',true);
+  put('censor_demo',['sample_id','condition','time_h','event'],kmFixture.map(row=>[...row]),'합성 수명 시험 · 정확한 고장/우측 검열 예제');
+ }else choose('censor_demo');
+ runKm();
 };
 
 const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
