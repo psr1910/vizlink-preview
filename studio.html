@@ -147,8 +147,33 @@ aside.inputs{background:#f4f5f8}
 .inputs-zone{background:#eaf0fa;border-bottom:1px solid #b8c9e1;margin:0 -11px;padding:0 11px}
 .inputs-zone .input-sub{border-bottom:0}
 .datasets,.diagnostics{border-bottom-color:#dce1e9}
+
+:root{--navline:#d2d9e7;--ink:#182234;--muted:#556176}
+#chart{padding:9px 12px 10px}
+#chart .work-head{margin-bottom:7px}#chart .work-head h1{font-size:22px}
+#chart .rail{margin-bottom:6px;border:1px solid #dce2ee;background:#f2f5fa}
+#chart .rail div{padding:3px 8px}
+.workspace-tools{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:4px 6px;background:#fff;border:1px solid #d1dbe9;border-bottom:0}
+.workspace-tools .toolset{display:flex;gap:0}.workspace-tools .toolset button+button{border-left:0}
+.workspace-tools button{padding:4px 8px;min-height:26px;font-size:12px;border-color:#c3cddd}
+.workspace-tools button[aria-pressed=true]{background:#eaf0ff;color:#1d429c;font-weight:700}
+.workspace-tools .tools-hint{margin-left:auto;font-size:11px;color:#5b667a}
+#plot{height:clamp(255px,calc(100dvh - 402px),750px)}
+.analysis-dock{margin-top:7px;background:#fff;border:1px solid #d1dbe9}
+.dock-head{background:#f3f6fb;display:flex;justify-content:space-between;flex-wrap:wrap;align-items:center;gap:4px;border-bottom:1px solid #d1dbe9}
+.dock-tabs,.dock-controls{display:flex;align-items:center;gap:0}
+.dock-tabs button{border:0;padding:5px 11px;border-bottom:2px solid transparent;background:transparent;font-weight:650}
+.dock-tabs button[aria-pressed=true]{color:#1d429c;border-bottom-color:#2c50b5;background:#fff}
+.dock-controls{padding:3px 5px;gap:4px}.dock-controls span{font-size:11px;color:#4b5c74}.dock-controls button{font-size:11px;min-height:23px;padding:2px 5px}
+.analysis-dock [hidden]{display:none!important}
+.analysis-dock .table-wrap{border:0;max-height:clamp(105px,calc(100dvh - 630px),250px)}
+.analysis-dock th{background:#e9eef8;color:#233959}
+.compare-head{display:flex;gap:5px 12px;padding:4px 8px;align-items:center;flex-wrap:wrap;border-bottom:1px solid #e0e5ee}
+.compare-head label,.compare-head span{font-size:11px;color:#41536d}
+#compareTime{min-height:23px;padding:2px 5px;font-size:11px}
+@media(max-width:720px){#chart{padding-inline:8px}.workspace-tools .tools-hint{display:none}.dock-head{align-items:flex-start}#plot{height:305px}}
 </style></head><body>
-<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.6</b></small></header>
+<header><strong><i>V</i> VIZLINK</strong><span>신뢰성·수명 분석 워크벤치</span><small><span class="live-dot"></span> SYNTHETIC LAB <b class="version">0.7</b></small></header>
 <main><aside class="inputs" aria-label="데이터 입력 및 작업 테이블">
 <div class="inputs-zone">
 <div class="zone-label"><span>01</span> 데이터 입력</div>
@@ -194,8 +219,19 @@ aside.inputs{background:#f4f5f8}
 <section class="panel" id="chart" hidden>
 <div class="work-head"><div><p class="kicker">VIZLINK / EXPLORE</p><h1 id="chartTitle">수명 데이터 탐색</h1></div><div class="actions"><button id="chartShape">데이터 구조화</button><button id="toggleInspector" aria-controls="inspector" aria-expanded="true">설정 접기</button></div></div>
 <div class="rail"><div><small>테이블</small><b id="chartSource">–</b></div><div><small>원본 행</small><b id="chartRows">–</b></div><div><small>차트 유형</small><b id="chartKind">–</b></div></div>
-<div class="canvas" id="chartCanvas"><div class="graph"><div id="plot"></div></div><div id="inspector" class="inspector"><h2>시각화 설정</h2><label>그래프 유형 <select id="ct"><option value="lines">추이</option><option value="markers">산점도</option><option value="box">상자그림</option><option value="histogram">히스토그램</option></select></label><label>X축 <select id="cx"></select></label><label>Y축 <select id="cy"></select></label><label>조건으로 구분 <select id="cg"></select></label><button class="primary" id="drawChart">차트 갱신</button><p class="muted small">범례를 누르면 해당 조건을 숨기거나 다시 표시할 수 있습니다.</p></div></div>
-<details class="data-drawer"><summary>원본 데이터 미리보기</summary><div class="table-wrap" id="chartGrid"></div></details>
+<div class="workspace-tools" aria-label="그래프 탐색 도구"><div class="toolset"><button type="button" id="graphZoom" aria-pressed="true">확대</button><button type="button" id="graphSelect" aria-pressed="false">영역 선택</button></div><span class="tools-hint">점을 클릭하거나 영역을 그리면 원본 행이 따라옵니다.</span></div><div class="canvas" id="chartCanvas"><div class="graph"><div id="plot"></div></div><div id="inspector" class="inspector"><h2>시각화 설정</h2><label>그래프 유형 <select id="ct"><option value="lines">추이</option><option value="markers">산점도</option><option value="box">상자그림</option><option value="histogram">히스토그램</option></select></label><label>X축 <select id="cx"></select></label><label>Y축 <select id="cy"></select></label><label>조건으로 구분 <select id="cg"></select></label><button class="primary" id="drawChart">차트 갱신</button><p class="muted small">범례를 누르면 해당 조건을 숨기거나 다시 표시할 수 있습니다.</p></div></div>
+<section class="analysis-dock" aria-label="분석 결과 및 근거">
+ <div class="dock-head">
+  <div class="dock-tabs" aria-label="그래프 하단 패널">
+   <button type="button" id="dockRows" aria-pressed="true">원본 행</button>
+   <button type="button" id="dockCompare" aria-pressed="false">조건 비교</button>
+  </div>
+  <div class="dock-controls" id="dockRowControls"><span id="dockCount" role="status"></span><button id="dockClear" disabled>선택 해제</button><button id="dockCsv" disabled>선택 행 CSV</button></div>
+ </div>
+ <div id="dockRowsPane"><div id="chartGrid" class="table-wrap"></div></div>
+ <div id="dockComparePane" hidden><div class="compare-head"><div><label for="compareTime">공통 비교 시점</label> <select id="compareTime"></select></div><span id="compareInfo" role="status"></span></div><div class="table-wrap" id="compareGrid"></div></div>
+</section>
+
 </section>
 <section class="panel" id="shape" hidden>
 <div class="work-head"><div><p class="kicker">VIZLINK / PREPARE</p><h1>데이터 구조화</h1></div><button id="wideExample">가로형 예제 불러오기</button></div>
@@ -4223,13 +4259,13 @@ function sameUnits(){
 function renderChart(){
  if(!dataset)return;
  $('chartSource').textContent=dataset.name;$('chartRows').textContent=dataset.values.length.toLocaleString('ko-KR')+'행';$('chartKind').textContent=$('ct').selectedOptions[0]?.textContent??'–';
- table($('chartGrid'),dataset.columns,dataset.values,6);
+ const drawVersion=++graphDrawVersion;resetBrush(false);if(dockActive==='compare')prepareCompare();
  if(!sameUnits()){Plotly.purge('plot');return note('단위가 섞여 있습니다. SQL에서 한 단위의 행만 골라 주세요.',true);}
  const x=$('cx').value,y=$('cy').value,g=$('cg').value,k=$('ct').value;
  if(!y){Plotly.purge('plot');return note('시각화 가능한 숫자 열이 없습니다.',true);}
  const xi=dataset.columns.indexOf(x), yi=dataset.columns.indexOf(y), gi=dataset.columns.indexOf(g);
  const si=dataset.columns.indexOf('sample_id');
- const panels=new Map();
+ const panels=new Map(), rowIndex=new Map(dataset.values.map((r,i)=>[r,i]));
  for(const r of dataset.values){
   const group=gi<0?'전체':String(r[gi]??NIL);
   const tag=k==='lines'&&si>=0?group+' / '+r[si]:group;
@@ -4248,9 +4284,10 @@ function renderChart(){
   const pen=colors[legendGroups.get(group)%colors.length];
   const rows=k==='lines'?[...rs].sort((a,b)=>typeof a[xi]==='number'&&typeof b[xi]==='number'?a[xi]-b[xi]:0):rs;
   return {type:'scatter',mode:k==='lines'?'lines+markers':'markers',
-   x:rows.map(r=>typeof r[xi]==='string'?label(r[xi]):r[xi]),y:rows.map(r=>typeof r[yi]==='number'?r[yi]:null),name:grouped?label(group):name,connectgaps:false,legendgroup:grouped?'condition:'+label(group):undefined,showlegend:!grouped||first,line:{color:pen,width:1.65},marker:{color:pen,size:4},text:grouped?rows.map(()=>label(sample)):undefined,hovertemplate:grouped?'%{text}<br>%{x} · %{y:.3f}<extra>%{fullData.name}</extra>':undefined};
+   x:rows.map(r=>typeof r[xi]==='string'?label(r[xi]):r[xi]),y:rows.map(r=>typeof r[yi]==='number'?r[yi]:null),name:grouped?label(group):name,connectgaps:false,customdata:rows.map(r=>rowIndex.get(r)),legendgroup:grouped?'condition:'+label(group):undefined,showlegend:!grouped||first,line:{color:pen,width:1.65},marker:{color:pen,size:4},text:grouped?rows.map(()=>label(sample)):undefined,hovertemplate:grouped?'%{text}<br>%{x} · %{y:.3f}<extra>%{fullData.name}</extra>':undefined};
  });
- Plotly.react('plot',traces,{margin:{l:56,r:16,t:30,b:48},paper_bgcolor:'#fff',plot_bgcolor:'#ffffff',colorway:['#24509b','#965619','#764da1','#557492','#a24056','#555d68'],font:{color:'#30353d'},legend:{orientation:'h',y:1.0,yanchor:'bottom',maxheight:.27,groupclick:'togglegroup'},barmode:'overlay',xaxis:{automargin:true,gridcolor:'#e7ebf2',title:{text:label(k==='histogram'?y:k==='box'?'그룹':x)}},yaxis:{automargin:true,gridcolor:'#e7ebf2',title:{text:label(k==='histogram'?'빈도':y)}}},{responsive:true,displaylogo:false});
+ const linkable=k==='lines'||k==='markers';$('graphSelect').disabled=!linkable;if(!linkable&&graphMode==='select')setGraphMode('zoom');
+ Plotly.react('plot',traces,{dragmode:graphMode,margin:{l:58,r:18,t:30,b:37},paper_bgcolor:'#fff',plot_bgcolor:'#ffffff',colorway:['#24509b','#965619','#764da1','#557492','#a24056','#555d68'],font:{color:'#30353d'},legend:{orientation:'h',y:1.0,yanchor:'bottom',maxheight:.27,groupclick:'togglegroup'},barmode:'overlay',xaxis:{automargin:true,gridcolor:'#e7ebf2',title:{text:label(k==='histogram'?y:k==='box'?'시험 조건':x==='time_h'?'경과 시간 (h)':x)}},yaxis:{automargin:true,gridcolor:'#e7ebf2',title:{text:label(k==='histogram'?'빈도':chartMeasureLabel(y))}}},{responsive:true,displaylogo:false}).then(p=>attachGraphEvents(p,drawVersion)).catch(()=>note('그래프를 그리지 못했습니다. 숫자 열과 조건을 확인하세요.',true));
  note(dataset.name+' · 원본 행 '+dataset.values.length+'건 · 빈 값 보간 없음');
 }
 $('drawChart').onclick=renderChart;
@@ -4323,7 +4360,7 @@ function filterGrid(){
 $('rowSearch').addEventListener('input',filterGrid);
 $('query').addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key==='Enter'&&!$('runSql').disabled){e.preventDefault();$('runSql').click();}});
 $('exportRecipe').onclick=()=>{
- const recipe={app:'VIZLINK',version:'0.6',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
+ const recipe={app:'VIZLINK',version:'0.7',dataset:{name:dataset.name,source:dataset.source,schema:dataset.columns.slice()},previewOnly:true,sqlDraft:$('query').value,
    visualization:{x:$('cx').value,y:$('cy').value,group:$('cg').value,type:$('ct').value},
    statistics:{measurement:$('sy').value,group:$('sg').value,method:$('method').value}};
  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(recipe,null,2)],{type:'application/json'}));
@@ -4475,6 +4512,100 @@ $('evalOpen').onclick=()=>{
  $('ct').value='lines';show('chart');
 };
 $('sqlDiagnostics').onclick=()=>show('sql');
+
+let markRows=null, graphMode='zoom', dockActive='rows', graphDrawVersion=0;
+const finite=v=>typeof v==='number'&&Number.isFinite(v);
+function showDock(view){
+ dockActive=view;
+ const isRows=view==='rows';
+ $('dockRows').setAttribute('aria-pressed',String(isRows));$('dockCompare').setAttribute('aria-pressed',String(!isRows));
+ $('dockRowsPane').hidden=$('dockRowControls').hidden=!isRows;
+ $('dockComparePane').hidden=isRows;if(!isRows)prepareCompare();
+}
+function updateSourceDock(){
+ const rows=markRows===null?dataset.values:markRows.map(i=>dataset.values[i]);
+ table($('chartGrid'),dataset.columns,rows,150);
+ $('dockCount').textContent=(markRows===null?'전체 ':'선택 ')+rows.length+'행'+(rows.length>150?' · 처음 150행 표시':'');
+ $('dockClear').disabled=markRows===null;$('dockCsv').disabled=!markRows?.length;
+}
+function brushPoints(points){
+ const ids=[...new Set(points.map(p=>p.customdata).filter(i=>Number.isInteger(i)&&i>=0&&i<dataset.values.length))].sort((a,b)=>a-b);
+ if(!ids.length)return;
+ markRows=ids;showDock('rows');updateSourceDock();
+}
+function resetBrush(clearGraph=true){
+ markRows=null;updateSourceDock();
+ if(clearGraph&&$('plot').data)Plotly.restyle($('plot'),{selectedpoints:null},$('plot').data.map((t,i)=>t.type==='scatter'?i:-1).filter(i=>i>=0));
+}
+function setGraphMode(mode){
+ graphMode=mode;
+ for(const [id,name] of [['graphZoom','zoom'],['graphSelect','select']])$(id).setAttribute('aria-pressed',String(mode===name));
+ if($('plot')._fullLayout)Plotly.relayout($('plot'),{dragmode:mode});
+}
+function attachGraphEvents(p,v){
+ if(v!==graphDrawVersion||!p.on)return;
+ for(const [event,fn] of [['plotly_selected',p=>{if(p?.points?.length)brushPoints(p.points);}],['plotly_click',p=>{if(p?.points?.length)brushPoints(p.points);}],['plotly_deselect',()=>resetBrush(false)]]){
+  if(p.linkedListeners?.[event])p.removeListener(event,p.linkedListeners[event]);
+  p.linkedListeners??={};p.linkedListeners[event]=fn;p.on(event,fn);
+ }
+}
+function prepareCompare(){
+ const c=dataset.columns,t=c.indexOf('time_h'),yi=c.indexOf($('cy').value),ci=c.indexOf($('cg').value),mi=c.indexOf('metric');
+ const previous=$('compareTime').value;
+ $('compareGrid').replaceChildren();$('compareTime').replaceChildren();$('compareTime').disabled=true;$('compareTime').compareGroups=null;
+ if(t<0||yi<0){$('compareInfo').textContent='경과 시간(time_h)과 숫자형 측정값 열이 필요합니다.';return;}
+ if(!sameUnits()||mi>=0&&new Set(dataset.values.map(r=>r[mi])).size>1){$('compareInfo').textContent='측정 항목과 단위가 같아야 비교할 수 있습니다.';return;}
+ const groups=new Map();
+ for(const row of dataset.values){
+  const h=row[t];if(!finite(h)||h<0)continue;
+  const key=ci<0?'전체':String(row[ci]??NIL);
+  if(!groups.has(key))groups.set(key,new Map());
+  const times=groups.get(key);
+  if(!times.has(h))times.set(h,[]);
+  times.get(h).push(row);
+ }
+ const all=[...groups.values()];if(!all.length||all.length>40){$('compareInfo').textContent='비교 조건은 1~40개가 필요합니다.';return;}
+ const times=[...all[0].keys()].filter(h=>all.every(g=>g.has(h))).sort((a,b)=>b-a);
+ if(!times.length){$('compareInfo').textContent='모든 조건에 공통으로 기록된 시점이 없습니다.';return;}
+ $('compareTime').replaceChildren(...times.map(h=>new Option(h+' h',String(h))));
+ if(times.map(String).includes(previous))$('compareTime').value=previous;
+ $('compareTime').disabled=false;$('compareTime').compareGroups={groups,yi};renderCompare();
+}
+function renderCompare(){
+ const context=$('compareTime').compareGroups;
+ if(!context)return;
+ const {groups,yi}=context;const time=Number($('compareTime').value),sid=dataset.columns.indexOf('sample_id'),rid=dataset.columns.indexOf('request_no');
+ const results=[];let skipped=0;
+ for(const [group,times] of groups){
+  const rows=times.get(time), measured=rows.filter(r=>finite(r[yi]));
+  const identity=r=>JSON.stringify([rid<0?null:r[rid],r[sid]]);
+  const invalid=sid>=0&&(measured.some(r=>r[sid]==null||String(r[sid]).trim()==='')||new Set(measured.map(identity)).size!==measured.length);
+  if(invalid)skipped++;
+  const d=!invalid&&measured.length?describe(measured.map(r=>r[yi])):null;
+  results.push([group,rows.length,measured.length,rows.length-measured.length,d?.m??null,d?.median??null,d?.lo??null,d?.hi??null,invalid?'샘플 ID 누락·중복':sid<0?'샘플 ID 없음':'']);
+ }
+ table($('compareGrid'),['시험 조건','기록 행','측정 행','값 없음','평균','중앙값','최소','최대','확인 필요'],results);
+ $('compareInfo').textContent='전체 데이터의 동일 시점만 비교 · 값 없음 별도 집계'+(skipped?' · ID 확인 필요 '+skipped+'조건은 통계 제외':'')+' · 기술통계';
+}
+$('dockRows').onclick=()=>showDock('rows');
+$('dockCompare').onclick=()=>showDock('compare');
+$('compareTime').onchange=renderCompare;
+$('dockClear').onclick=()=>resetBrush();
+$('graphZoom').onclick=()=>setGraphMode('zoom');
+$('graphSelect').onclick=()=>setGraphMode('select');
+$('dockCsv').onclick=()=>{
+ if(!markRows?.length)return;
+ const esc=v=>{let s=v==null?'':String(v);if(typeof v==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};
+ const csv=[dataset.columns,...markRows.map(i=>dataset.values[i])].map(r=>r.map(esc).join(',')).join('\r\n');
+ const l=document.createElement('a'),url=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));l.href=url;l.download=dataset.name+'_selected.csv';l.click();setTimeout(()=>URL.revokeObjectURL(url),5000);
+};
+
+function chartMeasureLabel(y){
+ if(y!=='value')return y;
+ const mi=dataset.columns.indexOf('metric'),ui=dataset.columns.indexOf('unit');
+ const vals=i=>i<0?[]:[...new Set(dataset.values.map(r=>r[i]).filter(x=>x!=null))];
+ const m=vals(mi),u=vals(ui);return (m.length===1?m[0]:'측정값')+(u.length===1?' ('+u[0]+')':'');
+}
 
 const seed=JSON.parse($('seed').textContent),exampleCatalog=catalogRows(seed);
 put('life_demo',seed.columns,seed.values,'합성 수명 시험');preset('rows');findEvaluation();
